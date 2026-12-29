@@ -48,17 +48,34 @@ def test_other_languages_are_not_judged_on_english_method_words():
 
 
 def test_alerts():
-    assert paper(cites_retracted=1)["level"] == "high"      # a note only
+    assert paper(cites_retracted=1)["verdict"] == "note" and paper(cites_retracted=1)["level"] == "high"
+    assert paper(recent_share=1.0)["verdict"] == "note"
     assert paper(cites_retracted=2)["level"] == "alert"
-    assert paper(retracted=True)["level"] == "alert"
+    assert paper(cites_retracted=1, recent_share=0.95)["level"] == "alert"
+    assert paper(retracted=True)["verdict"] == "alert"
     assert paper(abstract="A random woodland and an irregular woodland model.")["alerts"][0][0] == "tortured"
 
 
-def test_retracted_references_are_counted(monkeypatch):
-    monkeypatch.setattr(openalex, "_get", lambda params: {"results": [{"id": "https://openalex.org/W2"}]})
-    papers = [openalex.to_record(GOOD)]
-    openalex.mark_retracted_references(papers)
-    assert papers[0]["cites_retracted"] == 1
+def test_missing_full_text_is_unknown_and_never_a_fault():
+    p = paper()
+    assert p["verdict"] == "limited"
+    assert ("openness", "unknown", "no_fulltext", {}, None) in p["report"]
+    said = dict.fromkeys(openalex.STATEMENTS, True)
+    assert paper(statements=said)["verdict"] == "clean"
+    codes = [row[2] for row in paper(statements={**said, "ethics": False})["report"]]
+    assert "no_ethics" in codes
+    assert "no_ethics" not in [row[2] for row in paper(statements={**said, "ethics": False, "people": False})["report"]]
+
+
+def test_reference_profile(monkeypatch):
+    answers = [{"id": f"https://openalex.org/W{i}", "is_retracted": i == 2, "publication_year": 2025} for i in range(2, 14)]
+    monkeypatch.setattr(openalex, "_get", lambda params: {"results": answers})
+    p = openalex.to_record({**GOOD, "referenced_works": [w["id"] for w in answers]})
+    openalex.profile_references([p])
+    assert p["cites_retracted"] == 1 and p["recent_share"] == 1
+    short = openalex.to_record(GOOD)
+    openalex.profile_references([short])
+    assert short["recent_share"] is None
 
 
 def test_fetch_reads_every_page_once(monkeypatch):
@@ -70,7 +87,7 @@ def test_fetch_reads_every_page_once(monkeypatch):
 def test_picks_are_varied_and_clean():
     papers = [paper(id=str(i)) for i in range(5)] + [paper(id="x", topic="Other", cites_retracted=1)]
     chosen = picks(papers)
-    assert len(chosen) == 2 and all(not p["alerts"] for p in chosen)
+    assert len(chosen) == 2 and all(p["verdict"] == "limited" for p in chosen)
 
 
 def test_summary_is_stored_and_not_paid_for_twice(monkeypatch, tmp_path):
@@ -90,7 +107,7 @@ def test_site_and_csv(tmp_path):
     report.write_site([p], [p], tmp_path, date(2026, 1, 1), date(2026, 1, 7))
     text = (tmp_path / "papers.js").read_text(encoding="utf-8")
     assert json.loads(text.removeprefix("window.RADAR = ").rstrip(";\n"))["papers"][0]["id"] == p["id"]
-    assert (tmp_path / "index.html").exists()
+    assert (tmp_path / "index.html").exists() and (tmp_path / "statcheck.js").exists()
     report.write_csv([p], tmp_path / "p.csv")
     row = next(csv.DictReader((tmp_path / "p.csv").open(encoding="utf-8-sig")))
     assert row["title"].startswith("'=")
@@ -112,13 +129,19 @@ def test_every_language_has_the_same_texts():
         assert shape(lang) == shape(langs["en"]), code
 
 
-def test_every_code_from_the_score_has_words():
+def test_every_check_has_words():
     english = report.languages()["en"]
     source = inspect.getsource(score_module)
-    for group in ("reasons", "alerts"):
-        assert all(f'"{code}"' in source for code in english[group])
-    for changes in ({}, {"venue_type": "", "abstract": "", "references": 0, "has_institution": False}):
-        assert all(code in english["reasons"] for _, _, code, _ in paper(**changes)["reasons"])
+    said = dict.fromkeys(openalex.STATEMENTS, False) | {"people": True}
+    for changes in ({}, {"venue_type": "", "abstract": "", "references": 0, "has_institution": False},
+                    {"retracted": True, "hijacked": True, "statements": said, "ai_disclosure": True},
+                    {"cites_retracted": 3, "recent_share": 1.0, "statements": dict.fromkeys(said, True)}):
+        p = paper(**changes)
+        assert report.as_text(p, english)
+        for group, status, code, values, _ in p["report"]:
+            assert group in english["groups"] and status in english["status"]
+            assert "{" not in english["checks"][code].format(**values)
+    assert all(v in source for v in ('"clean"', '"limited"', '"note"', '"alert"'))
 
 
 def test_statistics():

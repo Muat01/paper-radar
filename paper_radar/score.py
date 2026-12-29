@@ -1,9 +1,13 @@
-"""Two separate answers for each paper, because one number cannot give both.
+"""Three answers for each paper, because one number cannot give them all.
 
 score    how well documented and indexed the paper is on its first day, 0 to 100.
          It says nothing about whether the data are true: in validate.py it cannot
          tell retracted papers from ordinary ones of the same journals.
 alerts   concrete warnings a reader can check, such as citing retracted work.
+report   every check with its result: ok, look (read this part yourself) or unknown.
+
+The checks follow what journals and integrity groups look at: INSPECT-SR, COPE,
+the Problematic Paper Screener and the statements that journals require.
 """
 import re
 
@@ -52,16 +56,83 @@ def alerts(paper):
     for phrase in CHATBOT:
         if phrase in text:
             found.append(("chatbot", {"phrase": phrase}))
-    n = paper["cites_retracted"]
-    if n == 1:
-        found.append(("cites_one", {}))
-    elif n:
-        found.append(("cites_many", {"n": n}))
+    # One retracted reference is common, so it needs company to become a warning.
+    n, recent = paper["cites_retracted"], (paper["recent_share"] or 0) >= RECENT
+    if n >= 2 or (n and recent):
+        found.append(("references", {}))
     return found
 
 
+RECENT = 0.9  # chosen on Industrial Engineering; validate.py tests it on other fields
+
+
+def inspect(paper, reasons, warnings):
+    """Rows of the report: (group, status, code, values, points or None)."""
+    rows = []
+
+    def add(group, status, code, points=None, **values):
+        rows.append((group, status, code, values, points))
+
+    codes = {code for code, _ in warnings}
+    for code in ("retracted", "hijacked"):
+        if code in codes:
+            add("notices", "look", code)
+    if not codes & {"retracted", "hijacked"}:
+        add("notices", "ok", "no_notice")
+    for code, values in warnings:
+        if code in ("tortured", "chatbot"):
+            add("notices", "look", code, **values)
+
+    if not paper["references"]:
+        add("references", "unknown", "references_unknown")
+    else:
+        n = paper["cites_retracted"]
+        add("references", "look" if n else "ok", "cites_retracted" if n else "none_retracted", **({"n": n} if n else {}))
+        share = paper["recent_share"]
+        if share is None:
+            add("references", "unknown", "few_references")
+        elif share >= RECENT:
+            add("references", "look", "recent", n=round(100 * share), year=paper["year"] - 3)
+        else:
+            add("references", "ok", "mixed_ages")
+
+    said = paper["statements"]
+    if paper["funders"] or (said and said["funding"]):
+        add("openness", "ok", "funding")
+    elif said:
+        add("openness", "look", "no_funding")
+    if said:
+        for name in ("interests", "data", "contributions", "limits"):
+            add("openness", "ok" if said[name] else "look", name if said[name] else f"no_{name}")
+        if said["people"]:
+            add("openness", "ok" if said["ethics"] else "look", "ethics" if said["ethics"] else "no_ethics")
+    else:
+        add("openness", "unknown", "no_fulltext")
+    if paper["ai_disclosure"]:
+        add("openness", "ok", "ai_use")
+
+    unknown = {"venue_unknown", "abstract_none", "no_references", "no_institution"}
+    for earned, possible, code, values in reasons:
+        group = "venue" if code in VENUE else "content"
+        status = "ok" if earned == possible else "unknown" if code in unknown else "look"
+        add(group, status, code, [earned, possible], **values)
+    return rows
+
+
+VENUE = {"published", "repository", "venue_unknown", "indexed", "few_indexes", "no_index",
+         "institution", "no_institution"}
+
+
+def verdict(paper, rows, warnings):
+    if warnings:
+        return "alert"
+    if any(status == "look" and group in ("notices", "references") for group, status, *_ in rows):
+        return "note"
+    return "clean" if paper["statements"] else "limited"
+
+
 def score(paper):
-    """reasons are (earned, possible, code, values); alerts are (code, values)."""
+    """The score, the warnings, the report and a one-word verdict."""
     reasons = []
 
     def add(earned, possible, code, **values):
@@ -97,16 +168,16 @@ def score(paper):
 
     total = round(100 * sum(r[0] for r in reasons) / sum(r[1] for r in reasons))
     warnings = alerts(paper)
-    # One retracted reference is common (see results/validation.json), so it is only a note.
-    serious = any(code != "cites_one" for code, _ in warnings)
-    level = "alert" if serious else "high" if total >= 75 else "medium" if total >= 50 else "low"
-    return {"score": total, "level": level, "reasons": reasons, "alerts": warnings}
+    level = "alert" if warnings else "high" if total >= 75 else "medium" if total >= 50 else "low"
+    rows = inspect(paper, reasons, warnings)
+    return {"score": total, "level": level, "alerts": warnings, "report": rows,
+            "verdict": verdict(paper, rows, warnings)}
 
 
 def picks(papers, n=10, per_topic=2):
     """A varied reading list: the best documented papers without any warning."""
     chosen, used = [], {}
-    good = [p for p in papers if p["level"] == "high" and not p["alerts"] and len(p["abstract"].split()) >= 80]
+    good = [p for p in papers if p["level"] == "high" and p["verdict"] in ("clean", "limited") and len(p["abstract"].split()) >= 80]
     for p in sorted(good, key=lambda p: (-p["score"], -p["references"], p["id"])):
         if used.get(p["topic"], 0) < per_topic:
             chosen.append(p)

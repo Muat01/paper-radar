@@ -1,37 +1,54 @@
 # Paper Radar
 
-**About 500 industrial engineering papers appear in a week. Which ones should you read first, and which need a second look?** Paper Radar collects them, explains a documentation score for each one, warns about papers that cite retracted work, and shows the result on a website in six languages: Arabic, English, German, Hindi, Indonesian and Russian.
+**About 500 industrial engineering papers appear in a week. Which ones should you read first, and which need a second look?** Paper Radar collects them, scores how well each one is documented, inspects it with checks that journals and integrity groups use, and shows the result on a website in six languages: Arabic, English, German, Hindi, Indonesian and Russian.
 
 ![A week of papers on the radar](docs/radar.png)
 
 ## What the tests showed
 
-I expected a quality score to expose bad papers. It does not. The test used 329 industrial engineering papers from 2018 to 2024 that were later retracted.
+Every number compares papers that were later retracted with ordinary papers from the same journals and years, 2018 to 2024.
 
-| Question | Retracted papers | Ordinary papers, same journals and years |
+| Test | Retracted papers | Ordinary papers |
 |---|---:|---:|
-| Mean documentation score | 80.7 | 80.4 |
-| Cite two or more retracted works | **9.6%** | **1.2%** |
-| Cite one or more retracted works | 27.0% | 9.2% |
+| Mean documentation score, industrial engineering | 80.7 | 80.4 |
+| **Reference warning, three fields not used to set it** | **10.8%** of 471 | **1.4%** of 870 |
 
-- **The score cannot detect fraud.** Within the same journals its AUC is 0.50, a coin toss. Against papers from any journal, retracted papers even score higher (80.7 against 61.1).
-- **References are a stronger warning.** That is why the radar keeps the score and the warnings apart. Still, 90% of retracted papers do not cite two retracted works, so no warning does not mean safe.
-- **The score does help to order your reading.** It follows later citations (Spearman 0.64 on 1,500 papers from 2021 to 2023). Of the papers with a low score, 0.5% reached the top 10% most cited, against 17.7% of those with a high score.
+- **A quality score cannot expose fraud.** Its AUC is 0.50, a coin toss.
+- **The reference warning is a real signal.** It appears when a paper cites two or more retracted papers, or one while at least 90% of its references are from the last three years or the current one. The limits were chosen on industrial engineering (12.4% against 2.0%) and then tested on electrical engineering, mechanics of materials and computational mechanics.
+- **It is still only a reason to look.** Retracted papers are rare, so most papers with a warning were never retracted. About nine in ten retracted papers show no warning.
+- **The score helps to order your reading.** It follows later citations (Spearman 0.64 on 1,500 papers from 2021 to 2023).
 
-Numbers: [`results/validation.json`](results/validation.json). To repeat them, run `python validate.py`. They can shift a little as OpenAlex changes.
+Numbers: [`results/validation.json`](results/validation.json), repeated with `python validate.py`. Checks that failed the test are listed in [`docs/rejected-checks.md`](docs/rejected-checks.md).
+
+## The inspection report
+
+Each paper gets a report with three possible results per check: fine, look, or unknown. Missing data is never counted as a fault.
+
+| Part | What is checked | Where the idea comes from |
+|---|---|---|
+| Notices and text | Retraction, hijacked journal, tortured phrases, chatbot leftovers | [INSPECT-SR](https://pmc.ncbi.nlm.nih.gov/articles/PMC12424918.3), [Problematic Paper Screener](https://www.irit.fr/~Guillaume.Cabanac/problematic-paper-screener) |
+| References | Retracted papers in the list, age of the references | Problematic Paper Screener, own tests |
+| Disclosure and openness | Funding, competing interests, data, author roles, limits, ethics when there are participants, use of AI | Statements that journals require, [COPE](https://publicationethics.org/node/39471) |
+| Abstract | Length, results in numbers, method, reference count | Own checks |
+| Where it appeared | Journal or repository, independent indexes, institution | Own checks |
+
+**Check a text yourself.** The website also recalculates p values from tests such as `t(28) = 2.20, p = .036`, after the idea of [statcheck](https://pmc.ncbi.nlm.nih.gov/articles/PMC5101263). It runs in the browser and sends the text nowhere. The results are tested against SciPy.
+
+These groups have not reviewed or endorsed this project.
 
 ## How it works
 
-1. **Collect.** All articles, reviews, preprints and conference papers of the last 7 days in the OpenAlex subfield *Industrial and Manufacturing Engineering*.
-2. **Score, 0 to 100.** Half for where the paper appeared (journal or repository, independent indexes). Half for what it shows (abstract, results in numbers, method, references, institutions). Every point has a written reason.
-3. **Warn.** Retracted paper, journal suspected of being hijacked, two or more retracted references, leftover chatbot text, or "tortured phrases" such as *counterfeit consciousness* for artificial intelligence ([Cabanac et al. 2021](https://arxiv.org/abs/2107.06751)).
-4. **Pick ten.** The best documented papers without warnings, at most two per topic, with a short summary in every site language.
+1. **Collect** the articles, reviews, preprints and conference papers of the last 7 days in the OpenAlex subfield *Industrial and Manufacturing Engineering*.
+2. **Score** the documentation from 0 to 100.
+3. **Inspect** the references and, where OpenAlex has the full text, the statements in it.
+4. **Pick ten** well documented papers with no warning or note, at most two per topic, with a short summary in every site language.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
-python -m paper_radar        # then open output/index.html
+python -m paper_radar                    # then open output/index.html
+python -m paper_radar --doi 10.1000/xyz  # inspect one paper; add --language ar for Arabic
 ```
 
 | Setting | Use |
@@ -58,7 +75,9 @@ Copy `site/lang/en.json` to a new file named with the language code, such as `fr
 - Missing data in OpenAlex lowers a score even when the paper itself is complete.
 - The method check reads English words only. Papers in other languages skip it.
 - Retraction is a late and incomplete label. Some "ordinary" papers in the test may be retracted one day.
-- No paper is read in full, and invented data cannot be seen from an abstract.
+- Plagiarism, manipulated images and invented raw data are not checked. They need specialist tools or a reviewer who reads the whole paper.
+- Statements are found by exact English phrases. A statement worded differently, or in another language, is missed.
+- OpenAlex has the full text of fewer than half of the new papers.
 - The translations and the first ten summaries were written by Claude. Native speakers have not checked them yet, and corrections are welcome.
 - Paper titles stay in their original language.
 
@@ -69,6 +88,7 @@ Copy `site/lang/en.json` to a new file named with the language code, such as `fr
 | `paper_radar/` | Download, score and warnings, summaries, output |
 | `site/index.html` | The website |
 | `site/lang/` | One file per language |
+| `site/statcheck.js` | Recalculates p values in the browser |
 | `validate.py`, `results/` | The tests above |
 | `data/summaries.json` | Finished summaries |
 | `tests/` | Automatic checks |

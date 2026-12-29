@@ -8,6 +8,7 @@ import requests
 API = "https://api.openalex.org/works"
 SUBFIELD = "2209"  # Industrial and Manufacturing Engineering
 TYPES = "article|review|preprint|conference-paper"
+MIN_REFERENCES = 10  # shares of a shorter list mean little
 PAGE_LIMIT = 100  # OpenAlex stops this kind of paging at 10,000 results
 
 
@@ -15,13 +16,15 @@ def _get(params):
     key = os.environ.get("OPENALEX_API_KEY")
     if key:
         params = {**params, "api_key": key}
-    for attempt in range(4):
+    for attempt in range(8):
         reply = requests.get(API, params=params, timeout=60)
         if reply.status_code == 200:
             return reply.json()
         if reply.status_code not in (429, 500, 502, 503, 504):
             break
-        time.sleep(2 ** attempt)
+        # OpenAlex spreads the free budget over time and says how long to wait.
+        wait = reply.headers.get("Retry-After", "")
+        time.sleep(max(int(wait) if wait.isdigit() else 0, min(2 ** attempt, 60)))
     # The URL holds the key, so it is never printed.
     raise RuntimeError(f"OpenAlex answered {reply.status_code}: {reply.text[:300]}")
 
@@ -39,6 +42,10 @@ def fetch(filters, limit=None, **extra):
     return unique[:limit]
 
 
+def fetch_doi(doi):
+    return fetch("doi:" + doi.strip().removeprefix("https://doi.org/").removeprefix("doi:"))
+
+
 def fetch_window(start, end, subfield=SUBFIELD):
     return fetch(
         f"primary_topic.subfield.id:{subfield},type:{TYPES},"
@@ -47,24 +54,55 @@ def fetch_window(start, end, subfield=SUBFIELD):
     )
 
 
-def retracted_among(ids):
-    """Which of these works have been retracted? Asks about 100 at a time."""
+def lookup(ids, fields):
+    """Selected fields of many works, asked for 100 at a time."""
     short = sorted({i.rsplit("/", 1)[-1] for i in ids})
     chunks = [short[i:i + 100] for i in range(0, len(short), 100)]
 
     def ask(chunk):
-        data = _get({"filter": f"openalex:{'|'.join(chunk)},is_retracted:true",
-                     "per_page": 100, "select": "id"})
-        return [w["id"] for w in data["results"]]
+        return _get({"filter": f"openalex:{'|'.join(chunk)}", "per_page": 100, "select": fields})["results"]
 
     with ThreadPoolExecutor(5) as pool:
-        return {i for found in pool.map(ask, chunks) for i in found}
+        return {w["id"]: w for found in pool.map(ask, chunks) for w in found}
 
 
-def mark_retracted_references(papers):
-    bad = retracted_among(i for p in papers for i in p["reference_ids"])
+def profile_references(papers):
+    """Look at what each paper cites: retracted work, and how old the references are."""
+    known = lookup((i for p in papers for i in p["reference_ids"]), "id,is_retracted,publication_year")
     for p in papers:
-        p["cites_retracted"] = sum(i in bad for i in p["reference_ids"])
+        refs = [known[i] for i in p["reference_ids"] if i in known]
+        p["cites_retracted"] = sum(bool(r["is_retracted"]) for r in refs)
+        if len(refs) >= MIN_REFERENCES and p["year"]:
+            p["recent_share"] = sum((r["publication_year"] or 0) >= p["year"] - 3 for r in refs) / len(refs)
+
+
+# Statements that journals ask for, as exact phrases in the full text.
+STATEMENTS = {
+    "interests": ["conflict of interest", "conflicts of interest", "competing interest",
+                  "competing interests", "declaration of interest"],
+    "data": ["data availability", "availability of data", "data are available", "data is available"],
+    "contributions": ["author contributions", "authors contributions", "credit authorship", "authorship contribution"],
+    "limits": ["limitations", "limitation of this study"],
+    "funding": ["funding", "financial support", "funded by"],
+    "ethics": ["informed consent", "ethics committee", "institutional review board", "ethical approval"],
+    "people": ["respondents", "interviewees", "questionnaire"],
+}
+
+
+def find_statements(papers):
+    """Ask OpenAlex which full texts contain each statement. No text is downloaded."""
+    ids = [p["id"].rsplit("/", 1)[-1] for p in papers]
+    chunks = [ids[i:i + 100] for i in range(0, len(ids), 100)]
+
+    def having(condition):
+        return {w["id"] for c in chunks for w in _get({
+            "filter": f"openalex:{'|'.join(c)},{condition}", "per_page": 100, "select": "id"})["results"]}
+
+    readable = having("has_fulltext:true")
+    found = {name: having("fulltext.search.exact:" + " OR ".join(f'"{t}"' for t in phrases))
+             for name, phrases in STATEMENTS.items()}
+    for p in papers:
+        p["statements"] = {n: p["id"] in ids for n, ids in found.items()} if p["id"] in readable else None
 
 
 def rebuild_abstract(index):
@@ -97,6 +135,10 @@ def to_record(work):
         "references": work.get("referenced_works_count") or 0,
         "reference_ids": work.get("referenced_works") or [],
         "cites_retracted": 0,
+        "recent_share": None,
+        "statements": None,  # stays None when OpenAlex has no full text
+        "funders": bool(work.get("funders")),
+        "ai_disclosure": bool(work.get("has_ai_disclosure")),
         "keywords": [k["display_name"] for k in (work.get("keywords") or [])[:4]],
         "link": work.get("doi") or location.get("landing_page_url") or work["id"],
         "abstract": rebuild_abstract(work.get("abstract_inverted_index")),

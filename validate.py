@@ -3,7 +3,8 @@
 1. Retracted papers against ordinary papers of the same journals and years, with the
    retraction flag hidden. AUC 0.5 is a coin toss; higher means ordinary papers score better.
    Repeated without matching the journals, to show how misleading that comparison is.
-2. How often each group cites work that is retracted today.
+2. How often the reference warning appears in each group. Its limits were chosen on
+   Industrial Engineering, so the fair test is on fields that were not used for that.
 3. Rank correlation between the score and later citations, compared within the same
    field and year by OpenAlex. Citations are not used by the score.
 """
@@ -13,8 +14,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from paper_radar.openalex import SUBFIELD, fetch, mark_retracted_references, to_record
-from paper_radar.score import score
+from paper_radar.openalex import SUBFIELD, fetch, profile_references, to_record
+from paper_radar.score import RECENT, alerts, score
 
 YEARS = range(2018, 2025)
 BASE = f"primary_topic.subfield.id:{SUBFIELD},type:article"
@@ -98,14 +99,38 @@ def ordinary_any(retracted):
     return out
 
 
-def citing(works):
-    """Papers with a known reference list, and how many cite 1+ or 2+ retracted works."""
-    papers = [p for p in map(to_record, works) if p["reference_ids"]]
-    mark_retracted_references(papers)
-    n = len(papers)
-    one, two = (sum(p["cites_retracted"] >= k for p in papers) for k in (1, 2))
-    return {"papers": n, "one_or_more": one, "one_or_more_percent": round(100 * one / n, 1),
-            "two_or_more": two, "two_or_more_percent": round(100 * two / n, 1)}
+HELD_OUT = {"2208": "Electrical and Electronic Engineering", "2211": "Mechanics of Materials",
+            "2206": "Computational Mechanics"}
+
+
+def warned(works):
+    """How many papers with a known reference list get the reference warning."""
+    papers = [{**p, "retracted": False} for p in map(to_record, works) if p["reference_ids"]]
+    profile_references(papers)
+    marks = {
+        "warning": [any(code == "references" for code, _ in alerts(p)) for p in papers],
+        "two_retracted_references": [p["cites_retracted"] >= 2 for p in papers],
+        "one_retracted_reference": [p["cites_retracted"] >= 1 for p in papers],
+        "very_recent_references": [(p["recent_share"] or 0) >= RECENT for p in papers],
+    }
+    return {"papers": len(papers), **{k: sum(v) for k, v in marks.items()}}
+
+
+def percents(group):
+    return {**group, **{k + "_percent": round(100 * v / group["papers"], 1) for k, v in group.items() if k != "papers"}}
+
+
+def held_out(size=200):
+    global BASE
+    keep, total = BASE, {"retracted": Counter(), "ordinary": Counter()}
+    for field in HELD_OUT:
+        BASE = f"primary_topic.subfield.id:{field},type:article"
+        retracted = [w for w in fetch(f"{BASE},is_retracted:true,publication_year:2018-2024",
+                                      limit=size, sample=size, seed=4) if usable(w) and source(w)]
+        total["retracted"].update(warned(retracted))
+        total["ordinary"].update(warned(ordinary_like(retracted)))
+    BASE = keep
+    return {"fields": list(HELD_OUT.values()), **{k: percents(dict(v)) for k, v in total.items()}}
 
 
 def main():
@@ -132,7 +157,9 @@ def main():
                               "auc": round(auc(same, bad), 3), "auc_95": interval(auc, same, bad)},
             "any_journal": {"ordinary": len(other), "mean_score": mean(other),
                             "auc": round(auc(other, bad), 3), "auc_95": interval(auc, other, bad)}},
-        "citing_retracted_work": {"retracted": citing(retracted), "ordinary_same_journals": citing(matched)},
+        "reference_warning": {
+            "chosen_on": {"retracted": percents(warned(retracted)), "ordinary": percents(warned(matched))},
+            "held_out": held_out()},
         "score_vs_later_citations": {
             "papers": len(s), "spearman": round(spearman(s, c), 3),
             "spearman_95": interval(spearman, s, c, paired=True), "by_level": groups},

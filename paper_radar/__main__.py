@@ -1,4 +1,4 @@
-"""Build the website for the last days:  python -m paper_radar"""
+"""Build the website for the last days, or inspect one paper with --doi."""
 import argparse
 from datetime import date, timedelta
 from pathlib import Path
@@ -9,7 +9,8 @@ from .score import picks, score
 
 def build(works):
     papers = [openalex.to_record(w) for w in works]
-    openalex.mark_retracted_references(papers)
+    openalex.profile_references(papers)
+    openalex.find_statements(papers)
     for p in papers:
         p.update(score(p))
     return sorted(papers, key=lambda p: (-p["score"], p["title"]))
@@ -21,7 +22,16 @@ def main():
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--subfield", default=openalex.SUBFIELD, help="OpenAlex subfield number")
     parser.add_argument("--out", type=Path, default=Path("output"))
+    parser.add_argument("--doi", help="inspect this one paper and print the report")
+    parser.add_argument("--language", default="en", choices=sorted(report.languages()))
     args = parser.parse_args()
+
+    if args.doi:
+        papers = build(openalex.fetch_doi(args.doi))
+        if not papers:
+            raise SystemExit("OpenAlex has no paper with this DOI.")
+        print(report.as_text(papers[0], report.languages()[args.language]))
+        return
 
     end = date.today()
     start = end - timedelta(days=args.days - 1)

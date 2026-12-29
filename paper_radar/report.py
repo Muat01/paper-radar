@@ -4,14 +4,15 @@ import json
 import shutil
 from pathlib import Path
 
+from .score import CHATBOT, TORTURED
+
 ROOT = Path(__file__).resolve().parent.parent
-PAGE = ROOT / "site" / "index.html"
 LANG = ROOT / "site" / "lang"
 VALIDATION = ROOT / "results" / "validation.json"
 SITE_FIELDS = ("id", "title", "date", "type", "topic", "venue", "authors", "link", "language",
-               "score", "level", "reasons", "alerts", "keywords")
+               "score", "level", "verdict", "report", "keywords")
 CSV_COLUMNS = ["score", "level", "title", "topic", "venue", "date", "type", "language",
-               "link", "summary", "reasons", "alerts"]
+               "link", "summary", "verdict", "to_check", "unknown"]
 
 
 def languages():
@@ -29,13 +30,30 @@ def write_site(papers, reading_list, out, start, end):
     data = {
         "start": str(start), "end": str(end),
         "picks": [{"id": p["id"], "summary": p.get("summary", {})} for p in reading_list],
+        "phrases": {"tortured": TORTURED, "chatbot": CHATBOT},
         "validation": json.loads(VALIDATION.read_text()) if VALIDATION.exists() else None,
         "papers": [{**{k: p[k] for k in SITE_FIELDS}, "authors": p["authors"][:4],
                     "more_authors": max(0, len(p["authors"]) - 4)} for p in papers],
     }
     _script(out / "papers.js", "RADAR", data)
     _script(out / "lang.js", "LANGS", languages())
-    shutil.copy(PAGE, out / "index.html")
+    for page in ("index.html", "statcheck.js"):
+        shutil.copy(ROOT / "site" / page, out / page)
+
+
+def describe(paper, wanted, words):
+    return " | ".join(words["checks"][code].format(**values)
+                      for _, status, code, values, _ in paper["report"] if status == wanted)
+
+
+def as_text(paper, words):
+    lines = [paper["title"], paper["link"], "",
+             f"{words['verdict'][paper['verdict']]}", words["score_line"].format(score=paper["score"]), ""]
+    for group, title in words["groups"].items():
+        lines.append(title)
+        lines += [f"  [{words['status'][status]}] {words['checks'][code].format(**values)}"
+                  for g, status, code, values, _ in paper["report"] if g == group]
+    return "\n".join(lines + ["", words["cannot_p"]])
 
 
 def _cell(value):
@@ -51,6 +69,6 @@ def write_csv(papers, path):
         writer.writerow(CSV_COLUMNS)
         for p in papers:
             row = {**p, "summary": p.get("summary", {}).get("en", ""),
-                   "reasons": " | ".join(f"{words['reasons'][c].format(**v)} ({e}/{m})" for e, m, c, v in p["reasons"]),
-                   "alerts": " | ".join(words["alerts"][c].format(**v) for c, v in p["alerts"])}
+                   "verdict": words["verdict"][p["verdict"]],
+                   "to_check": describe(p, "look", words), "unknown": describe(p, "unknown", words)}
             writer.writerow([_cell(row[c]) for c in CSV_COLUMNS])

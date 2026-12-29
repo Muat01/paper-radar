@@ -21,20 +21,59 @@
       ]
     }
   },
-  "citing_retracted_work": {
-    "retracted": {
-      "papers": 322,
-      "one_or_more": 87,
-      "one_or_more_percent": 27.0,
-      "two_or_more": 31,
-      "two_or_more_percent": 9.6
+  "reference_warning": {
+    "chosen_on": {
+      "retracted": {
+        "papers": 322,
+        "warning": 40,
+        "two_retracted_references": 31,
+        "one_retracted_reference": 87,
+        "very_recent_references": 38,
+        "warning_percent": 12.4,
+        "two_retracted_references_percent": 9.6,
+        "one_retracted_reference_percent": 27.0,
+        "very_recent_references_percent": 11.8
+      },
+      "ordinary": {
+        "papers": 498,
+        "warning": 10,
+        "two_retracted_references": 6,
+        "one_retracted_reference": 46,
+        "very_recent_references": 12,
+        "warning_percent": 2.0,
+        "two_retracted_references_percent": 1.2,
+        "one_retracted_reference_percent": 9.2,
+        "very_recent_references_percent": 2.4
+      }
     },
-    "ordinary_same_journals": {
-      "papers": 498,
-      "one_or_more": 46,
-      "one_or_more_percent": 9.2,
-      "two_or_more": 6,
-      "two_or_more_percent": 1.2
+    "held_out": {
+      "fields": [
+        "Electrical and Electronic Engineering",
+        "Mechanics of Materials",
+        "Computational Mechanics"
+      ],
+      "retracted": {
+        "papers": 471,
+        "warning": 51,
+        "two_retracted_references": 46,
+        "one_retracted_reference": 98,
+        "very_recent_references": 20,
+        "warning_percent": 10.8,
+        "two_retracted_references_percent": 9.8,
+        "one_retracted_reference_percent": 20.8,
+        "very_recent_references_percent": 4.2
+      },
+      "ordinary": {
+        "papers": 870,
+        "warning": 12,
+        "two_retracted_references": 11,
+        "one_retracted_reference": 45,
+        "very_recent_references": 11,
+        "warning_percent": 1.4,
+        "two_retracted_references_percent": 1.3,
+        "one_retracted_reference_percent": 5.2,
+        "very_recent_references_percent": 1.3
+      }
     }
   },
   "score_vs_later_citations": {
