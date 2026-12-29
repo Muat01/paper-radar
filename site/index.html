@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رادار الأبحاث</title>
+<meta name="claude:search" content="An Arabic website that shows a week of new industrial engineering papers as dots on a blue radar. Dots near the centre are better documented. The reader opens a short Arabic reading list, then searches, filters and sorts all papers and sees why each got its score. Also called a paper radar, research digest or literature alert.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#14182b,#eceef4);--soft:light-dark(#555c74,#a9afc0);--rule:light-dark(#d5d9e6,#343947);--zone:light-dark(#eaf0ff,#1e2331);--blue:light-dark(#1b3fc4,#9db2ff);--hero:light-dark(#1b3fc4,#16309a);--yellow:#ffd43b;--red:light-dark(#c42b12,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;font-weight:700;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,34px)}p{margin:0;max-width:66ch}a{color:inherit}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding-block:clamp(22px,3vw,40px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);align-items:center}
+.brand{font:700 17px Alexandria,Tahoma,sans-serif;margin-bottom:clamp(16px,3vw,36px)}
+.hero h1{font-size:clamp(29px,4.3vw,50px);line-height:1.28;margin-bottom:16px}
+.hero p{font-size:17px}
+.key{margin-top:18px;display:grid;gap:6px;font-size:15px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:9px;vertical-align:-1px}
+#radar{display:block;width:100%;height:clamp(280px,48vw,570px);cursor:pointer;touch-action:manipulation}
+#radar text{font:600 13px "IBM Plex Sans Arabic",Tahoma,sans-serif;fill:#fff}
+#sweep{animation:spin 9s linear infinite;transform-box:view-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+#hit{min-height:64px;padding:10px 14px;background:#0003;border-radius:6px;font-size:15px;line-height:1.5}
+#hit a{font-weight:600;color:#fff;text-underline-offset:4px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.brand{margin-bottom:12px}}
+</style>
+<header class="hero band"><div class="in">
+  <div>
+    <div class="brand">رادار الأبحاث</div>
+    <h1 id="headline"></h1>
+    <p id="dek"></p>
+    <div class="key">
+      <span><i style="background:var(--yellow)"></i>توثيق قوي، وكلما اقتربت النقطة من المركز زاد</span>
+      <span><i style="background:#fff9"></i>توثيق متوسط أو ضعيف</span>
+      <span><i style="background:#ff7a5c;border:2px solid #fff"></i>عليه تنبيه يستحق الفحص</span>
+    </div>
+  </div>
+  <div>
+    <svg id="radar" role="img" aria-label="رادار يوزع أبحاث الأسبوع حسب الموضوع ودرجة التوثيق. القائمة الكاملة في الأسفل."></svg>
+    <div id="hit" aria-live="polite">اضغط أي نقطة لترى بحثها، أو اسم موضوع لتعرض أبحاثه.</div>
+  </div>
+</div></header>
+
+<style>
+#picks{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+#picks li{border-top:2px solid var(--ink);padding:16px 0 28px}
+#picks small{color:var(--blue);font-weight:600;font-size:14px}
+#picks p{font-size:17px;margin:6px 0 12px}
+#picks a{display:block;font-size:14px;line-height:1.5;color:var(--soft);direction:ltr;text-align:left;text-underline-offset:3px}
+@media(max-width:760px){#picks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band" id="start"><div class="in">
+  <h2>ابدأ من هنا</h2>
+  <p style="color:var(--soft);margin-top:8px">أبحاث موثقة جيدًا من مواضيع مختلفة وبلا تنبيهات. الملخصات كتبها نموذج ذكاء اصطناعي من ملخص البحث وحده، فارجع إلى الأصل قبل الاستشهاد.</p>
+  <ol id="picks"></ol>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1fr;gap:10px;margin:22px 0 14px}
+.tools label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.tools input,.tools select{width:100%;height:46px;padding:0 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:400 16px "IBM Plex Sans Arabic",Tahoma,sans-serif}
+#count{color:var(--soft)}
+#list{list-style:none;margin:10px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 18px;padding:18px 0;border-top:1px solid var(--rule)}
+.num{font:700 30px/1.1 Alexandria,Tahoma,sans-serif}.num span{display:block;height:5px;margin-top:8px;background:var(--rule);border-radius:3px;overflow:hidden}.num span i{display:block;height:100%;background:var(--blue)}
+.ttl{display:block;font-weight:600;font-size:17px;line-height:1.5;text-underline-offset:4px;text-decoration-color:var(--rule);unicode-bidi:plaintext;text-align:start}
+.meta{font-size:14px;color:var(--soft);margin-top:4px}.meta bdi{color:var(--ink)}
+.warn{color:var(--red);font-weight:600;font-size:15px}
+.new{background:var(--yellow);color:#14182b;font-size:13px;font-weight:600;border-radius:4px;padding:1px 8px;margin-inline-end:8px}
+summary{cursor:pointer;color:var(--blue);font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary::after{content:"+";margin-inline-start:8px;font-size:19px}details[open] summary::after{content:"−"}
+.why{list-style:none;margin:0 0 6px;padding:12px 16px;background:var(--zone);border-radius:6px;font-size:15px}
+.why div{display:flex;justify-content:space-between;gap:12px}.why b{white-space:nowrap}
+button{min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(--hero);color:#fff;font:600 16px "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+@media(max-width:860px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}}
+@media(max-width:480px){#list li{grid-template-columns:52px minmax(0,1fr);column-gap:12px}.num{font-size:24px}}
+</style>
+<section class="band" id="all" style="border-top:1px solid var(--rule)"><div class="in">
+  <h2>كل أبحاث الأسبوع</h2>
+  <div class="tools">
+    <label for="q">ابحث في العناوين والمجلات<input id="q" type="search" placeholder="مثال: scheduling" autocomplete="off"></label>
+    <label for="topic">الموضوع<select id="topic"></select></label>
+    <label for="level">التوثيق<select id="level"><option value="">الكل</option><option value="high">قوي (75 فأكثر)</option><option value="medium">متوسط (50 إلى 74)</option><option value="low">ضعيف (أقل من 50)</option><option value="warned">عليه تنبيه أو ملاحظة</option></select></label>
+    <label for="sort">الترتيب<select id="sort"><option value="score">الدرجة</option><option value="date">الأحدث</option></select></label>
+  </div>
+  <div id="count" aria-live="polite"></div>
+  <ol id="list"></ol>
+  <button id="more" type="button">اعرض المزيد</button>
+</div></section>
+
+<style>
+.truth{background:var(--zone)}
+.truth .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:26px}
+.truth h3{font-size:20px;margin-bottom:10px}
+.bar{margin-top:16px;font-size:15px}.bar div{display:flex;align-items:center;gap:12px}
+.bar i{display:block;height:30px;background:var(--blue)}.bar.r i{background:var(--red)}.bar b{font:700 24px Alexandria,Tahoma,sans-serif}
+.note{color:var(--soft);font-size:15px;margin-top:16px}
+@media(max-width:760px){.truth .two{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--hero);color:#fff;font-size:15px}
+footer p+p{margin-top:8px}
+</style>
+<section class="band truth" id="method" hidden><div class="in">
+  <h2>الدرجة تقيس التوثيق، لا صدق البيانات</h2>
+  <p style="margin-top:10px">اختبرنا الرادار على أبحاث قديمة نعرف مصيرها، من 2018 إلى 2024.</p>
+  <div class="two">
+    <div><h3>الدرجة لا تكشف البحث المغشوش</h3>
+      <p id="blind"></p>
+      <div class="note">تفيدك الدرجة في ترتيب القراءة: مكان النشر، وتوفر الملخص والمراجع والأرقام. ولا تحكم بها على باحث أو بحث.</div></div>
+    <div><h3>المراجع المسحوبة إشارة أقوى</h3>
+      <p>نسبة الأبحاث التي تستشهد ببحثين مسحوبين أو أكثر:</p>
+      <div id="bars"></div>
+      <div class="note">هي إشارة تستدعي الفحص وليست دليل إدانة. معظم الأبحاث المسحوبة لا تظهر عليها هذه الإشارة أصلًا.</div></div>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+  <p id="range"></p>
+  <p>البيانات من <a href="https://openalex.org">OpenAlex</a>. قد تتأخر بعض الأبحاث أيامًا قبل أن تظهر، ولذلك يعرض الرادار آخر أسبوع كاملًا.</p>
+</div></footer>
+
+<script src="papers.js"></script>
+<script>
+{
+const D = window.RADAR, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const url = s => /^https?:\/\//.test(s) ? esc(s) : "#";
+const AR = {
+  "Digital Transformation in Industry":["التحول الرقمي في الصناعة","المصنع الرقمي"],
+  "Additive Manufacturing and 3D Printing Technologies":["الطباعة ثلاثية الأبعاد","الطباعة 3D"],
+  "Industrial Vision Systems and Defect Detection":["الرؤية الصناعية وكشف العيوب","كشف العيوب"],
+  "Maritime Ports and Logistics":["الموانئ والنقل البحري","الموانئ"],
+  "Transport and Logistics Innovations":["ابتكارات النقل واللوجستيات","النقل"],
+  "Vehicle Routing Optimization Methods":["تحسين مسارات المركبات","المسارات"],
+  "Quality and Supply Management":["الجودة وسلاسل الإمداد","الجودة"],
+  "Scheduling and Optimization Algorithms":["الجدولة وخوارزميات التحسين","الجدولة"],
+  "Laser Material Processing Techniques":["معالجة المواد بالليزر","الليزر"],
+  "Manufacturing Process and Optimization":["عمليات التصنيع وتحسينها","التصنيع"],
+  "Advanced Manufacturing and Logistics Optimization":["المستودعات والتصنيع المتقدم","المستودعات"],
+  "Advanced Surface Polishing Techniques":["صقل الأسطح","الصقل"],
+  "Advanced Machining and Optimization Techniques":["التشغيل الآلي المتقدم","التشغيل"],
+  "Mining Techniques and Economics":["التعدين واقتصادياته","التعدين"],
+  "Engineering Technology and Methodologies":["تقنيات هندسية","تقنيات"],
+  "Diverse Industrial Engineering Technologies":["هندسة صناعية متنوعة","متنوعة"],
+  "Material Properties and Processing":["خواص المواد","المواد"],
+  "Optimization and Packing Problems":["مسائل التعبئة والتحسين","التعبئة"],
+  "Sustainable Industrial Ecology":["الاستدامة الصناعية","الاستدامة"],
+  "Flexible and Reconfigurable Manufacturing Systems":["التصنيع المرن","التصنيع المرن"],
+  "Assembly Line Balancing Optimization":["موازنة خطوط التجميع","التجميع"]};
+const TYPE = {article:"بحث",review:"مراجعة",preprint:"نسخة أولية","conference-paper":"ورقة مؤتمر"};
+const long = t => (AR[t] || [t])[0], short = t => (AR[t] || [t, t])[1];
+const byId = new Map(D.papers.map(p => [p.id, p]));
+const n = D.papers.length, strong = D.papers.filter(p => p.level === "high").length,
+      warned = D.papers.filter(p => p.level === "alert").length;
+// Arabic plural: 3 to 10 take أبحاث, the rest take the singular.
+const count = k => { const r = k % 100; return k === 1 ? "بحث واحد" : k === 2 ? "بحثان" : r >= 3 && r <= 10 ? `${k} أبحاث` : r >= 11 ? `${k} بحثًا` : `${k} بحث`; };
+
+$("headline").textContent = `${count(n)} في أسبوع، والموثق جيدًا منها ${strong}`;
+$("dek").textContent = "كل نقطة بحث جديد في الهندسة الصناعية. " + (warned ? `عدد الأبحاث التي عليها تنبيه: ${warned}.` : "لم يظهر هذا الأسبوع بحث عليه تنبيه.");
+$("range").innerHTML = `الفترة من <bdi>${esc(D.start)}</bdi> إلى <bdi>${esc(D.end)}</bdi>`;
+
+// Radar
+const totals = {};
+D.papers.forEach(p => totals[p.topic] = (totals[p.topic] || 0) + 1);
+const topics = Object.keys(totals).sort((a, b) => totals[b] - totals[a]);
+const sectors = topics.slice(0, 8), OTHER = "أخرى";
+if (topics.length > 8) sectors.push(OTHER);
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+let dots = [], marked = null;
+const colour = p => p.level === "alert" ? "#ff7a5c" : p.level === "high" ? "#ffd43b" : "#ffffff99";
+const draw = () => {
+  const el = $("radar"), w = el.clientWidth, h = el.clientHeight;
+  if (!w) return;
+  const R = Math.min(w / 2 - 86, h / 2 - 34), cx = w / 2, cy = h / 2, step = 2 * Math.PI / sectors.length;
+  const at = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  let s = [1, .75, .5, .25].map(k => `<circle cx="${cx}" cy="${cy}" r="${R * k}" fill="${k === 1 ? "#ffffff14" : "none"}" stroke="#ffffff55"/>`).join("");
+  const [tx, ty] = at(-.55, R);
+  s += `<path id="sweep" style="transform-origin:${cx}px ${cy}px" d="M${cx} ${cy}L${tx} ${ty}A${R} ${R} 0 0 1 ${cx + R} ${cy}Z" fill="#ffffff1c"/>`;
+  sectors.forEach((t, i) => {
+    const a = i * step - Math.PI / 2, [x, y] = at(a, R), m = a + step / 2, [lx, ly] = at(m, R + 12), c = Math.cos(m);
+    // In a right-to-left page "start" is the right edge of the text.
+    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ffffff40"/>
+      <text data-t="${esc(t)}" x="${lx}" y="${ly + 5 + 7 * Math.sin(m)}" direction="rtl" text-anchor="${Math.abs(c) < .25 ? "middle" : c > 0 ? "end" : "start"}">${esc(t === OTHER ? t : short(t))}</text>`;
+  });
+  dots = D.papers.map(p => {
+    const i = sectors.includes(p.topic) ? sectors.indexOf(p.topic) : sectors.length - 1, q = hash(p.id);
+    const a = (i + .08 + .84 * (q % 997) / 997) * step - Math.PI / 2;
+    const r = R * Math.min(.98, Math.max(.05, 1 - p.score / 108 + ((q >> 10) % 100 - 50) / 900));
+    const [x, y] = at(a, r);
+    return {p, x, y};
+  });
+  const size = w < 420 ? 2.3 : 3.6, rank = {low: 0, medium: 1, high: 2, alert: 3};
+  s += [...dots].sort((a, b) => rank[a.p.level] - rank[b.p.level]).map(d => `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.p.level === "alert" ? size + 2 : size}" fill="${colour(d.p)}"${d.p.level === "alert" ? ' stroke="#fff" stroke-width="2"' : ""}/>`).join("");
+  const m = dots.find(d => d.p === marked);
+  if (m) s += `<circle cx="${m.x}" cy="${m.y}" r="${size + 6}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+  el.innerHTML = s;
+};
+$("radar").addEventListener("click", e => {
+  const t = e.target.dataset?.t;
+  if (t) { $("topic").value = t === OTHER ? "" : t; reset(); $("all").scrollIntoView(); return; }
+  const b = $("radar").getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  const near = dots.reduce((a, d) => { const k = Math.hypot(d.x - x, d.y - y); return k < a.k ? {k, d} : a; }, {k: 26});
+  if (!near.d) return;
+  marked = near.d.p; draw();
+  $("hit").innerHTML = `<a href="${url(marked.link)}" dir="auto">${esc(marked.title)}</a><br>درجة التوثيق ${marked.score} · ${esc(long(marked.topic))}`;
+});
+const seeRadar = new ResizeObserver(draw); seeRadar.observe($("radar"));
+
+// Reading list
+const picks = D.picks.map(k => ({...k, p: byId.get(k.id)})).filter(k => k.p);
+$("picks").innerHTML = picks.map(({p, summary}) => `<li><small>${esc(long(p.topic))} · ${TYPE[p.type] || ""}</small>
+  <p>${summary ? esc(summary) : "الملخص العربي غير متوفر بعد."}</p><a href="${url(p.link)}">${esc(p.title)}</a></li>`).join("");
+if (!picks.length) $("start").hidden = true;
+
+// What is new since this reader's last visit on an earlier day
+let old = null;
+try {
+  const saved = JSON.parse(localStorage.getItem("radar-seen") || "null");
+  old = saved && (saved.day === D.end ? saved.old : saved.ids);
+  localStorage.setItem("radar-seen", JSON.stringify({day: D.end, old, ids: D.papers.map(p => p.id)}));
+} catch {}
+const seen = old && new Set(old);
+
+// List
+$("topic").innerHTML = `<option value="">كل المواضيع</option>` + topics.map(t => `<option value="${esc(t)}">${esc(long(t))} (${totals[t]})</option>`).join("");
+let shown = 25;
+const row = p => `<li><div class="num">${p.score}<span><i style="width:${p.score}%"></i></span></div><div>
+  <a class="ttl" href="${url(p.link)}">${esc(p.title)}</a>
+  <div class="meta">${seen && !seen.has(p.id) ? '<span class="new">جديد</span>' : ""}<bdi>${esc(p.venue || "جهة نشر غير مسجلة")}</bdi> · ${TYPE[p.type] || esc(p.type)} · <bdi>${esc(p.date)}</bdi></div>
+  ${p.alerts.map(a => `<div class="warn">${esc(a[1])}</div>`).join("")}
+  <details><summary>لماذا هذه الدرجة؟</summary><div class="why">${p.reasons.map(([e, m, t]) => `<div><span>${esc(t)}</span><b>${e} من ${m}</b></div>`).join("")}</div>
+  <div class="meta">${esc(long(p.topic))}${p.authors.length ? ` · <bdi>${esc(p.authors.join(", "))}</bdi>${p.more_authors ? ` و${p.more_authors} غيرهم` : ""}` : ""}</div></details></div></li>`;
+const render = () => {
+  const q = $("q").value.trim().toLowerCase(), t = $("topic").value, l = $("level").value;
+  const hits = D.papers.filter(p => (!t || p.topic === t)
+    && (!l || (l === "warned" ? p.alerts.length : p.level === l))
+    && (!q || `${p.title} ${p.venue} ${p.authors.join(" ")} ${p.keywords.join(" ")}`.toLowerCase().includes(q)));
+  if ($("sort").value === "date") hits.sort((a, b) => b.date.localeCompare(a.date) || b.score - a.score);
+  $("count").textContent = hits.length ? count(hits.length) : "لا يوجد بحث يطابق هذا الاختيار. جرّب كلمة أخرى أو موضوعًا آخر.";
+  $("list").innerHTML = hits.slice(0, shown).map(row).join("");
+  $("more").hidden = hits.length <= shown;
+};
+const reset = () => { shown = 25; render(); };
+for (const id of ["q", "topic", "level", "sort"]) $(id).addEventListener("input", reset);
+$("more").addEventListener("click", () => { shown += 25; render(); });
+render();
+
+// Evidence
+const V = D.validation;
+if (V) {
+  const s = V.score_vs_retraction, c = V.citing_retracted_work;
+  $("method").hidden = false;
+  $("blind").textContent = `قارنّا ${count(s.retracted)} سُحبت لاحقًا مع ${s.same_journals.ordinary} من نفس المجلات والسنوات. متوسط درجة المسحوبة ${s.mean_score_retracted} والعادية ${s.same_journals.mean_score}، أي لا فرق يُذكر.`;
+  const rows = [["أبحاث سُحبت لاحقًا", c.retracted.two_or_more_percent, "r"], ["أبحاث عادية من نفس المجلات", c.ordinary_same_journals.two_or_more_percent, ""]];
+  $("bars").innerHTML = rows.map(([t, v, k]) => `<div class="bar ${k}">${t}<div><i style="width:${72 * v / rows[0][1]}%"></i><b>${v}%</b></div></div>`).join("");
+}
+}
+</script>
+</body>
+</html>

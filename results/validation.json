@@ -1,0 +1,62 @@
+{
+  "score_vs_retraction": {
+    "retracted": 329,
+    "mean_score_retracted": 80.7,
+    "same_journals": {
+      "ordinary": 504,
+      "mean_score": 80.4,
+      "auc": 0.497,
+      "auc_95": [
+        0.459,
+        0.534
+      ]
+    },
+    "any_journal": {
+      "ordinary": 658,
+      "mean_score": 61.1,
+      "auc": 0.281,
+      "auc_95": [
+        0.252,
+        0.312
+      ]
+    }
+  },
+  "citing_retracted_work": {
+    "retracted": {
+      "papers": 322,
+      "one_or_more": 87,
+      "one_or_more_percent": 27.0,
+      "two_or_more": 31,
+      "two_or_more_percent": 9.6
+    },
+    "ordinary_same_journals": {
+      "papers": 498,
+      "one_or_more": 46,
+      "one_or_more_percent": 9.2,
+      "two_or_more": 6,
+      "two_or_more_percent": 1.2
+    }
+  },
+  "score_vs_later_citations": {
+    "papers": 1500,
+    "spearman": 0.64,
+    "spearman_95": [
+      0.607,
+      0.67
+    ],
+    "by_level": {
+      "high": {
+        "papers": 572,
+        "in_top_10_percent_cited": 17.7
+      },
+      "medium": {
+        "papers": 526,
+        "in_top_10_percent_cited": 13.1
+      },
+      "low": {
+        "papers": 402,
+        "in_top_10_percent_cited": 0.5
+      }
+    }
+  }
+}
