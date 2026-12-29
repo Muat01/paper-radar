@@ -40,7 +40,7 @@ def main():
     papers = build(w for w in openalex.fetch_window(start, end, args.subfield) if w["id"] not in hidden)
     if not papers:
         raise SystemExit("No papers found, so the old site is kept.")
-    reading_list = picks(papers)
+    reading_list = picks(papers, explained=summaries.load())
     summaries.add_summaries(reading_list)
     args.out.mkdir(parents=True, exist_ok=True)
     report.write_site(papers, reading_list, args.out, start, end)

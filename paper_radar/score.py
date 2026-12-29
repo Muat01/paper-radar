@@ -174,11 +174,13 @@ def score(paper):
             "verdict": verdict(paper, rows, warnings)}
 
 
-def picks(papers, n=10, per_topic=2):
-    """A varied reading list: the best documented papers without any warning."""
+def picks(papers, n=10, per_topic=2, explained=()):
+    """A varied reading list: well documented papers without any warning.
+
+    Papers that already have a diagram (`explained`) come first while they are in the window."""
     chosen, used = [], {}
     good = [p for p in papers if p["level"] == "high" and p["verdict"] in ("clean", "limited") and len(p["abstract"].split()) >= 80]
-    for p in sorted(good, key=lambda p: (-p["score"], -p["references"], p["id"])):
+    for p in sorted(good, key=lambda p: (p["id"] not in explained, -p["score"], -p["references"], p["id"])):
         if used.get(p["topic"], 0) < per_topic:
             chosen.append(p)
             used[p["topic"]] = used.get(p["topic"], 0) + 1

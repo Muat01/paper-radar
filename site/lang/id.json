@@ -17,8 +17,7 @@
  "radar_hint": "Tekan titik untuk melihat artikelnya, atau nama topik untuk menampilkan daftarnya.",
  "score_line": "Skor dokumentasi {score}",
  "start_h": "Mulai dari sini",
- "start_p": "Artikel yang terdokumentasi baik dari berbagai topik, tanpa peringatan. Ringkasan ditulis oleh model AI hanya dari abstrak, jadi baca artikel aslinya sebelum mengutip.",
- "no_summary": "Ringkasan dalam bahasa ini belum tersedia.",
+ "start_p": "Sepuluh artikel yang terdokumentasi baik dari berbagai topik, tanpa peringatan. Diagram ditulis model AI hanya dari abstrak, jadi baca artikel aslinya sebelum mengutip.",
  "all_h": "Semua artikel pekan ini",
  "search": "Cari judul dan jurnal",
  "search_ph": "Contoh: scheduling",
@@ -242,5 +241,35 @@
  "busy": "Sedang memeriksa…",
  "offline": "Halaman ini tidak dapat menghubungi basis data. Periksa koneksi Anda lalu coba lagi.",
  "limit": "Batas gratis sudah tercapai. Coba lagi nanti atau besok.",
- "report_error": "Laporkan kesalahan dalam laporan ini"
+ "report_error": "Laporkan kesalahan dalam laporan ini",
+ "flow_problem": "Masalah",
+ "flow_method": "Metode",
+ "flow_result": "Hasil",
+ "flow_note": "Perlu diingat",
+ "charts_h": "Pekan ini dalam grafik",
+ "charts_p": "Tekan bagian mana pun untuk melihat artikelnya di daftar.",
+ "sankey_h": "Dari jenis artikel ke skor dokumentasi",
+ "sankey_p": "Artikel tanpa telaah sejawat yang terlihat, di repositori atau penerbit tidak jelas: {a} dari {b}.",
+ "net_h": "Kata yang muncul bersama",
+ "net_p": "Setiap lingkaran adalah kata kunci, ukurannya jumlah artikel. Garis menghubungkan dua kata yang muncul bersama di sedikitnya dua artikel.",
+ "country_h": "Asal artikel",
+ "country_p": "Artikel lintas negara dihitung untuk setiap negara. Artikel tanpa negara tercatat: {n}.",
+ "filtered": "Saringan: {x}",
+ "clear": "Hapus saringan",
+ "show_table": "Tampilkan angka dalam tabel",
+ "table_from": "Dari",
+ "table_to": "Ke",
+ "table_n": "Artikel",
+ "ring_note": "Setiap potongan cincin adalah satu bagian laporan pemeriksaan, terisi menurut porsi hasil baik. Angkanya adalah skor dokumentasi.",
+ "places": {
+  "known": "Jurnal dikenal",
+  "little": "Jurnal minim indeks",
+  "repository": "Repositori terbuka",
+  "unclear": "Penerbit tak jelas"
+ },
+ "levels": {
+  "high": "Kuat",
+  "medium": "Sedang",
+  "low": "Lemah"
+ }
 }

@@ -4,7 +4,11 @@
 
 About 500 industrial engineering papers appear in a week. Which ones should you read first, and which need a second look? Paper Radar collects them, scores how well each one is documented, inspects it with checks that journals and integrity groups use, and shows the result on a website in six languages: Arabic, English, German, Hindi, Indonesian and Russian.
 
+**[Open the website](https://muat01.github.io/paper-radar/)**
+
 ![A week of papers on the radar](docs/radar.png)
+
+![How the papers flow from type to journal to score](docs/charts.png)
 
 ## Check your own paper
 
@@ -55,7 +59,8 @@ These groups have not reviewed or endorsed this project.
 1. **Collect** the articles, reviews, preprints and conference papers of the last 7 days in the OpenAlex subfield *Industrial and Manufacturing Engineering*.
 2. **Score** the documentation from 0 to 100.
 3. **Inspect** the references and, where OpenAlex has the full text, the statements in it.
-4. **Pick ten** well documented papers with no warning or note, at most two per topic, with a short summary in every site language.
+4. **Pick ten** well documented papers with no warning or note, at most two per topic. A small flow diagram explains each one: problem, method, result, and one caution.
+5. **Draw the week**: how papers flow from type to journal to score, which keywords share papers, and which countries they come from. A click on any part filters the list.
 
 ## Run it
 
@@ -68,7 +73,7 @@ python -m paper_radar --doi 10.1000/xyz  # inspect one paper; add --language ar 
 | Setting | Use |
 |---|---|
 | `OPENALEX_API_KEY` | Free key from [openalex.org/settings/api](https://openalex.org/settings/api), needed for regular use |
-| `ANTHROPIC_API_KEY` | Optional and paid. Writes summaries for new picks in every site language. Without it, new picks have no summary |
+| `ANTHROPIC_API_KEY` | Optional and paid. Writes the flow diagrams for new picks in every site language. Without it, new picks show their report ring and keywords instead |
 | `--days 14` | Longer window |
 | `--subfield 2210` | Another OpenAlex subfield. Topic names are translated only for 2209 |
 
@@ -96,7 +101,7 @@ Every report has a link to tell us about an error. If a report is wrong or unfai
 - Plagiarism, manipulated images and invented raw data are not checked. They need specialist tools or a reviewer who reads the whole paper.
 - Statements are found by exact English phrases. A statement worded differently, or in another language, is missed.
 - OpenAlex has the full text of fewer than half of the new papers.
-- The translations and the first ten summaries were written by Claude. Native speakers have not checked them yet, and corrections are welcome.
+- The translations and the first ten flow diagrams were written by Claude, the diagrams from the abstracts alone. Native speakers have not checked them yet, and corrections are welcome.
 - Paper titles stay in their original language.
 
 ## Files
@@ -106,9 +111,10 @@ Every report has a link to tell us about an error. If a report is wrong or unfai
 | `paper_radar/` | Download, score and warnings, summaries, output |
 | `site/index.html` | The website |
 | `site/lang/` | One file per language |
+| `site/charts.js` | The interactive charts, with no library |
 | `site/tools.js`, `site/statcheck.js` | The tools that run in the browser. Tests keep their verdicts equal to the Python ones |
 | `validate.py`, `results/` | The tests above |
-| `data/summaries.json` | Finished summaries |
+| `data/summaries.json` | Finished flow diagrams |
 | `tests/` | Automatic checks |
 
 Data: [OpenAlex](https://openalex.org) (CC0). Code: MIT. Built with an AI assistant (Claude).

@@ -1,112 +1,422 @@
 {
  "https://openalex.org/W7254595418": {
   "by": "Claude",
-  "text": {
-   "ar": "راجع الباحثون 113 دراسة عن التوائم الرقمية في معدات طاقة الرياح والماء والبحر، وصنّفوها حسب النضج وقوة الدليل. وجدوا أن 97.3% منها ما زالت في أدنى مستويين من النضج، ودراستين فقط بلغتا أعلاه. الخلاصة: الاختبار الميداني لا يعني أن النظام صار متصلًا ويتحكم فعلًا.",
-   "en": "The authors reviewed 113 studies of digital twins in wind, hydro and marine energy machinery and graded each for maturity and strength of evidence. They placed 97.3% in the two lowest maturity levels; only two studies reached the top. The lesson: a field test does not mean the system is connected and in control.",
-   "id": "Penulis meninjau 113 studi tentang kembaran digital pada mesin energi angin, air, dan laut, lalu menilai kematangan dan kekuatan buktinya. Sebanyak 97,3% masih di dua tingkat kematangan terendah, dan hanya dua studi yang mencapai tingkat tertinggi. Pelajarannya: uji lapangan belum berarti sistemnya sudah terhubung dan mengendalikan.",
-   "de": "Die Autoren prüften 113 Studien zu digitalen Zwillingen in Wind-, Wasser- und Meeresenergieanlagen nach Reifegrad und Beweiskraft. 97,3 % lagen auf den beiden niedrigsten Reifestufen, nur zwei Studien erreichten die höchste. Die Lehre: Ein Feldtest heißt noch nicht, dass das System vernetzt ist und wirklich steuert.",
-   "ru": "Авторы рассмотрели 113 исследований цифровых двойников в ветровой, гидро- и морской энергетике и оценили их зрелость и доказательность. 97,3% остались на двух низших уровнях зрелости, высшего достигли лишь два. Вывод: полевое испытание ещё не означает, что система подключена и действительно управляет.",
-   "hi": "लेखकों ने पवन, जल और समुद्री ऊर्जा मशीनों के डिजिटल ट्विन पर 113 अध्ययनों को परिपक्वता और प्रमाण की मज़बूती के आधार पर परखा। 97.3% अध्ययन सबसे निचले दो स्तरों पर थे और केवल दो सबसे ऊँचे स्तर तक पहुँचे। सीख यह है कि मैदानी परीक्षण का मतलब यह नहीं कि प्रणाली जुड़ी हुई है और नियंत्रण कर रही है।"
+  "figure": "97.3%",
+  "flow": {
+   "ar": [
+    "تُستخدم التوائم الرقمية كثيرًا في طاقة الرياح والماء والبحر، لكن لا يُعرف كم منها ناضج فعلًا",
+    "مراجعة 113 دراسة وتصنيفها حسب النضج وقوة الدليل",
+    "من الدراسات في أدنى مستويين من النضج",
+    "الاختبار الميداني لا يعني أن النظام متصل ويتحكم فعلًا"
+   ],
+   "en": [
+    "Digital twins are widely used in wind, hydro and marine energy, but how mature are they?",
+    "A review of 113 studies, graded for maturity and strength of evidence",
+    "of the studies sit in the two lowest maturity levels",
+    "A field test does not mean the system is connected and in control"
+   ],
+   "id": [
+    "Kembaran digital banyak dipakai pada energi angin, air, dan laut, tetapi seberapa matang?",
+    "Tinjauan 113 studi, dinilai menurut kematangan dan kekuatan bukti",
+    "studi berada di dua tingkat kematangan terendah",
+    "Uji lapangan belum berarti sistem terhubung dan mengendalikan"
+   ],
+   "de": [
+    "Digitale Zwillinge sind bei Wind-, Wasser- und Meeresenergie verbreitet, aber wie reif sind sie?",
+    "Übersicht über 113 Studien, bewertet nach Reife und Beweiskraft",
+    "der Studien liegen auf den zwei niedrigsten Reifestufen",
+    "Ein Feldtest heißt nicht, dass das System vernetzt ist und steuert"
+   ],
+   "ru": [
+    "Цифровые двойники популярны в ветровой, гидро- и морской энергетике, но насколько они зрелые?",
+    "Обзор 113 исследований с оценкой зрелости и доказательности",
+    "исследований на двух низших уровнях зрелости",
+    "Полевое испытание не означает, что система подключена и управляет"
+   ],
+   "hi": [
+    "पवन, जल और समुद्री ऊर्जा में डिजिटल ट्विन आम हैं, पर वे कितने परिपक्व हैं?",
+    "113 अध्ययनों की समीक्षा, परिपक्वता और प्रमाण के आधार पर",
+    "अध्ययन परिपक्वता के सबसे निचले दो स्तरों पर हैं",
+    "मैदानी परीक्षण का अर्थ यह नहीं कि प्रणाली जुड़ी है और नियंत्रण करती है"
+   ]
   }
  },
  "https://openalex.org/W7254837398": {
   "by": "Claude",
-  "text": {
-   "ar": "مراجعة منهجية لاستخدام تعلّم الآلة في المستودعات، من توقع الطلب إلى الروبوتات. في 62.1% من السجلات لا يوجد وصف لبيئة التحقق، و5.5% فقط فيها ما يدل على تجربة أو تشغيل صناعي. أبرز العوائق: الثقة في النماذج، وتأقلم العاملين، والكلفة.",
-   "en": "A systematic review of machine learning in warehouses, from demand forecasting to robots. In 62.1% of the records no validation setting is described, and only 5.5% show signs of a pilot or real industrial use. The main barriers are trust in the models, workforce adaptation and cost.",
-   "id": "Tinjauan sistematis tentang pembelajaran mesin di gudang, dari peramalan permintaan hingga robot. Pada 62,1% catatan tidak ada keterangan lingkungan validasi, dan hanya 5,5% yang menunjukkan uji coba atau pemakaian industri nyata. Hambatan utamanya adalah kepercayaan pada model, penyesuaian tenaga kerja, dan biaya.",
-   "de": "Eine systematische Übersicht über maschinelles Lernen im Lager, von der Bedarfsprognose bis zu Robotern. Bei 62,1 % der Einträge fehlt eine Angabe zur Validierungsumgebung, nur 5,5 % deuten auf Pilotbetrieb oder echten Industrieeinsatz hin. Haupthürden sind Vertrauen in die Modelle, Anpassung der Belegschaft und Kosten.",
-   "ru": "Систематический обзор машинного обучения на складах: от прогноза спроса до роботов. В 62,1% записей условия проверки не описаны, и только 5,5% указывают на пилотное или реальное промышленное применение. Главные препятствия: доверие к моделям, адаптация персонала и затраты.",
-   "hi": "गोदामों में मशीन लर्निंग की व्यवस्थित समीक्षा, माँग के पूर्वानुमान से लेकर रोबोट तक। 62.1% अभिलेखों में सत्यापन का परिवेश नहीं बताया गया और केवल 5.5% में पायलट या वास्तविक औद्योगिक उपयोग के संकेत हैं। मुख्य बाधाएँ हैं मॉडल पर भरोसा, कर्मचारियों का अनुकूलन और लागत।"
+  "figure": "5.5%",
+  "flow": {
+   "ar": [
+    "كثرت أبحاث تعلّم الآلة في المستودعات، فكم منها وصل إلى الواقع؟",
+    "مراجعة منهجية تغطي عشرة مجالات من توقع الطلب إلى الروبوتات",
+    "فقط من السجلات فيها ما يدل على تجربة أو تشغيل صناعي",
+    "أبرز العوائق: الثقة في النماذج وتأقلم العاملين والكلفة"
+   ],
+   "en": [
+    "Research on machine learning in warehouses is booming, but how much reaches practice?",
+    "A systematic review of ten areas, from demand forecasting to robots",
+    "only of the records show a pilot or industrial use",
+    "Main barriers: trust in the models, workforce adaptation and cost"
+   ],
+   "id": [
+    "Riset pembelajaran mesin di gudang melonjak, tetapi berapa yang sampai ke praktik?",
+    "Tinjauan sistematis sepuluh bidang, dari peramalan permintaan hingga robot",
+    "catatan saja yang menunjukkan uji coba atau pemakaian industri",
+    "Hambatan utama: kepercayaan pada model, adaptasi pekerja, dan biaya"
+   ],
+   "de": [
+    "Forschung zu maschinellem Lernen im Lager boomt, aber wie viel kommt in der Praxis an?",
+    "Systematische Übersicht über zehn Bereiche, von Prognose bis Robotik",
+    "der Einträge zeigen einen Pilotbetrieb oder Industrieeinsatz",
+    "Haupthürden: Vertrauen in die Modelle, Anpassung der Belegschaft, Kosten"
+   ],
+   "ru": [
+    "Исследований машинного обучения на складах всё больше, но что доходит до практики?",
+    "Систематический обзор десяти областей, от прогноза спроса до роботов",
+    "записей указывают на пилот или промышленное применение",
+    "Главные препятствия: доверие к моделям, адаптация персонала, затраты"
+   ],
+   "hi": [
+    "गोदामों में मशीन लर्निंग पर शोध बढ़ रहा है, पर कितना व्यवहार में आता है?",
+    "दस क्षेत्रों की व्यवस्थित समीक्षा, माँग पूर्वानुमान से रोबोट तक",
+    "अभिलेखों में ही पायलट या औद्योगिक उपयोग के संकेत हैं",
+    "मुख्य बाधाएँ: मॉडल पर भरोसा, कर्मचारियों का अनुकूलन, लागत"
+   ]
   }
  },
  "https://openalex.org/W7202246744": {
   "by": "Claude",
-  "text": {
-   "ar": "جدولة خمس مطاحن في مصنع بلاط سيراميك حين يتغير سعر الكهرباء خلال اليوم. الطريقة المقترحة خفضت كلفة الطاقة 14.19% وزمن الإنجاز 6.36% مقارنة بما يطبقه المصنع. النتيجة من حالة واحدة بثلاثين أمر إنتاج.",
-   "en": "Scheduling five ball mills in a ceramic tile plant when the price of electricity changes during the day. Compared with current factory practice, the proposed method cut mean energy cost by 14.19% and completion time by 6.36%. The evidence is one case with thirty production orders.",
-   "id": "Penjadwalan lima ball mill di pabrik ubin keramik ketika tarif listrik berubah sepanjang hari. Dibandingkan praktik pabrik saat ini, metode yang diusulkan menurunkan rata-rata biaya energi 14,19% dan waktu penyelesaian 6,36%. Buktinya berasal dari satu kasus dengan tiga puluh pesanan produksi.",
-   "de": "Ablaufplanung für fünf Kugelmühlen in einem Fliesenwerk, wenn sich der Strompreis im Tagesverlauf ändert. Gegenüber der heutigen Praxis des Werks senkte die vorgeschlagene Methode die mittleren Energiekosten um 14,19 % und die Durchlaufzeit um 6,36 %. Grundlage ist ein einziger Fall mit dreißig Aufträgen.",
-   "ru": "Расписание для пяти шаровых мельниц на заводе керамической плитки, когда цена электричества меняется в течение дня. По сравнению с нынешней практикой завода метод снизил среднюю стоимость энергии на 14,19%, а время выполнения на 6,36%. Это один случай с тридцатью заказами.",
-   "hi": "सिरेमिक टाइल कारखाने की पाँच बॉल मिलों की शेड्यूलिंग, जब बिजली की दर दिन भर बदलती है। कारखाने के मौजूदा तरीके की तुलना में नई विधि ने औसत ऊर्जा लागत 14.19% और काम पूरा होने का समय 6.36% घटाया। यह तीस उत्पादन ऑर्डर वाले एक ही मामले का परिणाम है।"
+  "figure": "14.19%",
+  "flow": {
+   "ar": [
+    "كيف تُجدول خمس مطاحن في مصنع بلاط حين يتغير سعر الكهرباء خلال اليوم؟",
+    "خوارزمية تطورية تتعلم أثناء البحث وتوازن بين الوقت والطاقة",
+    "أقل في كلفة الطاقة، و6.36% أقل في زمن الإنجاز، مقارنة بالمصنع",
+    "حالة واحدة بثلاثين أمر إنتاج"
+   ],
+   "en": [
+    "How do you schedule five mills in a tile plant when the power price changes during the day?",
+    "An evolutionary algorithm that learns as it searches, balancing time and energy",
+    "lower energy cost and 6.36% shorter completion time than the plant today",
+    "One case with thirty production orders"
+   ],
+   "id": [
+    "Bagaimana menjadwalkan lima mill di pabrik ubin saat harga listrik berubah sepanjang hari?",
+    "Algoritma evolusioner yang belajar sambil mencari, menyeimbangkan waktu dan energi",
+    "biaya energi lebih rendah dan waktu selesai 6,36% lebih singkat dari praktik pabrik",
+    "Satu kasus dengan tiga puluh pesanan produksi"
+   ],
+   "de": [
+    "Wie plant man fünf Mühlen im Fliesenwerk, wenn der Strompreis über den Tag schwankt?",
+    "Evolutionärer Algorithmus, der beim Suchen lernt und Zeit und Energie abwägt",
+    "weniger Energiekosten und 6,36 % kürzere Durchlaufzeit als heute im Werk",
+    "Ein einziger Fall mit dreißig Aufträgen"
+   ],
+   "ru": [
+    "Как составить расписание пяти мельниц на заводе плитки, если цена энергии меняется за день?",
+    "Эволюционный алгоритм, который учится при поиске и балансирует время и энергию",
+    "экономии на энергии, а время выполнения на 6,36% меньше, чем сейчас на заводе",
+    "Один случай с тридцатью заказами"
+   ],
+   "hi": [
+    "जब बिजली की दर दिन भर बदले, तो टाइल कारखाने की पाँच मिलों की शेड्यूलिंग कैसे हो?",
+    "खोज के दौरान सीखने वाला विकासवादी एल्गोरिद्म, जो समय और ऊर्जा में संतुलन रखता है",
+    "कम ऊर्जा लागत और कारखाने की तुलना में 6.36% कम समय",
+    "तीस उत्पादन ऑर्डर वाला एक ही मामला"
+   ]
   }
  },
  "https://openalex.org/W7254706858": {
   "by": "Claude",
-  "text": {
-   "ar": "مقارنة الجاهزية الرقمية لثلاثة موانئ أوروبية وثلاثة تركية عبر 18 مؤشرًا. تقدمت الموانئ الأوروبية في كل الأبعاد، لكن فجوة الحوكمة والتنسيق لا تقل عن فجوة البنية التحتية. التقييم مبني على وثائق منشورة، لا على بيانات من داخل الموانئ.",
-   "en": "A comparison of digital readiness in three EU ports and three Turkish ports, using 18 indicators. The EU ports led on every dimension, but the gap in governance and coordination was at least as wide as the gap in infrastructure. The ratings rest on published documents, not on data from inside the ports.",
-   "id": "Perbandingan kesiapan digital tiga pelabuhan Uni Eropa dan tiga pelabuhan Turki dengan 18 indikator. Pelabuhan Uni Eropa unggul di semua dimensi, tetapi kesenjangan tata kelola dan koordinasi setidaknya sama lebar dengan kesenjangan infrastruktur. Penilaian memakai dokumen terbitan, bukan data dari dalam pelabuhan.",
-   "de": "Ein Vergleich der digitalen Reife von drei EU-Häfen und drei türkischen Häfen anhand von 18 Indikatoren. Die EU-Häfen lagen in jeder Dimension vorn, doch der Rückstand bei Steuerung und Abstimmung war mindestens so groß wie der bei der Infrastruktur. Die Bewertung stützt sich auf veröffentlichte Dokumente, nicht auf Daten aus den Häfen.",
-   "ru": "Сравнение цифровой готовности трёх портов ЕС и трёх портов Турции по 18 показателям. Порты ЕС впереди по всем измерениям, но разрыв в управлении и координации не меньше разрыва в инфраструктуре. Оценки основаны на опубликованных документах, а не на внутренних данных портов.",
-   "hi": "18 संकेतकों से यूरोपीय संघ के तीन और तुर्किये के तीन बंदरगाहों की डिजिटल तैयारी की तुलना। यूरोपीय बंदरगाह हर आयाम में आगे रहे, पर संचालन और समन्वय का अंतर बुनियादी ढाँचे के अंतर से कम नहीं था। मूल्यांकन प्रकाशित दस्तावेज़ों पर आधारित है, बंदरगाहों के भीतरी डेटा पर नहीं।"
+  "figure": "30.4%",
+  "flow": {
+   "ar": [
+    "هل ينقص الموانئ التركية البنية التحتية، أم التنسيق؟",
+    "مقارنة ستة موانئ بـ18 مؤشرًا على أربعة أبعاد",
+    "وزن بُعد الامتثال، وهو الأعلى. وفجوة الحوكمة لا تقل عن فجوة البنية التحتية",
+    "التقييم من وثائق منشورة، لا من داخل الموانئ"
+   ],
+   "en": [
+    "Do Turkish ports lack infrastructure, or coordination?",
+    "Six ports compared with 18 indicators on four dimensions",
+    "weight for compliance, the largest. The governance gap is at least as wide as the infrastructure gap",
+    "Ratings come from published documents, not from inside the ports"
+   ],
+   "id": [
+    "Apakah pelabuhan Turki kekurangan infrastruktur, atau koordinasi?",
+    "Enam pelabuhan dibandingkan dengan 18 indikator pada empat dimensi",
+    "bobot kepatuhan, yang terbesar. Kesenjangan tata kelola setidaknya selebar kesenjangan infrastruktur",
+    "Penilaian dari dokumen terbitan, bukan dari dalam pelabuhan"
+   ],
+   "de": [
+    "Fehlt es türkischen Häfen an Infrastruktur oder an Abstimmung?",
+    "Vergleich von sechs Häfen mit 18 Indikatoren in vier Dimensionen",
+    "Gewicht für Regelkonformität, das höchste. Der Rückstand bei der Steuerung ist mindestens so groß wie bei der Infrastruktur",
+    "Bewertet nach veröffentlichten Dokumenten, nicht von innen"
+   ],
+   "ru": [
+    "Чего не хватает портам Турции: инфраструктуры или координации?",
+    "Сравнение шести портов по 18 показателям в четырёх измерениях",
+    "вес соответствия нормам, самый большой. Разрыв в управлении не меньше разрыва в инфраструктуре",
+    "Оценки по опубликованным документам, а не изнутри портов"
+   ],
+   "hi": [
+    "तुर्किये के बंदरगाहों में कमी बुनियादी ढाँचे की है या समन्वय की?",
+    "चार आयामों पर 18 संकेतकों से छह बंदरगाहों की तुलना",
+    "भार अनुपालन का है, सबसे अधिक। संचालन का अंतर बुनियादी ढाँचे के अंतर से कम नहीं",
+    "मूल्यांकन प्रकाशित दस्तावेज़ों से है, बंदरगाहों के भीतर से नहीं"
+   ]
   }
  },
  "https://openalex.org/W7254331384": {
   "by": "Claude",
-  "text": {
-   "ar": "نظام يخطط للمناجم المفتوحة مع مراعاة عدم اليقين الجيولوجي، ويعمل على معالج رسومي. كان أسرع من CPLEX بـ12 إلى 81 مرة في الحالات الست المقارنة. البيانات اصطناعية، والتحقق على مناجم بحجم صناعي ما زال عملًا قادمًا بقول المؤلفين.",
-   "en": "A system that plans open-pit mines under geological uncertainty and runs on a graphics processor. It was 12 to 81 times faster than CPLEX in the six cases compared. The ore data are synthetic, and the authors say that tests at industrial scale are still to come.",
-   "id": "Sistem untuk merencanakan tambang terbuka di bawah ketidakpastian geologi, dijalankan pada prosesor grafis. Kecepatannya 12 sampai 81 kali CPLEX pada enam kasus yang dibandingkan. Data bijihnya sintetis, dan menurut penulis pengujian skala industri masih harus dilakukan.",
-   "de": "Ein System, das Tagebaue unter geologischer Unsicherheit plant und auf einem Grafikprozessor läuft. In den sechs verglichenen Fällen war es 12- bis 81-mal so schnell wie CPLEX. Die Erzdaten sind synthetisch, und Tests im industriellen Maßstab stehen laut den Autoren noch aus.",
-   "ru": "Система планирует открытые карьеры с учётом геологической неопределённости и работает на графическом процессоре. В шести сравнениях она была в 12–81 раз быстрее CPLEX. Данные о руде синтетические, а проверка в промышленном масштабе, по словам авторов, ещё впереди.",
-   "hi": "भूवैज्ञानिक अनिश्चितता के बीच खुली खदानों की योजना बनाने वाली प्रणाली, जो ग्राफ़िक्स प्रोसेसर पर चलती है। तुलना के छह मामलों में यह CPLEX से 12 से 81 गुना तेज़ रही। अयस्क का डेटा कृत्रिम है और लेखकों के अनुसार औद्योगिक स्तर की जाँच अभी बाकी है।"
+  "figure": "12–81×",
+  "flow": {
+   "ar": [
+    "تخطيط المناجم المفتوحة بطيء حين تكون الجيولوجيا غير مؤكدة",
+    "نموذج توليدي وخوارزميات هجينة تعمل على معالج رسومي",
+    "أسرع من CPLEX في الحالات الست المقارنة",
+    "البيانات اصطناعية، والتحقق الصناعي لم يتم بعد"
+   ],
+   "en": [
+    "Planning open-pit mines is slow when the geology is uncertain",
+    "A generative model and hybrid search running on a graphics processor",
+    "faster than CPLEX in the six cases compared",
+    "Synthetic data; industrial-scale tests are still to come"
+   ],
+   "id": [
+    "Perencanaan tambang terbuka lambat bila geologinya tidak pasti",
+    "Model generatif dan pencarian hibrida pada prosesor grafis",
+    "lebih cepat dari CPLEX pada enam kasus yang dibandingkan",
+    "Data sintetis; uji skala industri belum dilakukan"
+   ],
+   "de": [
+    "Tagebauplanung dauert lange, wenn die Geologie unsicher ist",
+    "Generatives Modell und hybride Suche auf einem Grafikprozessor",
+    "so schnell wie CPLEX in den sechs verglichenen Fällen",
+    "Synthetische Daten; Tests im Industriemaßstab stehen aus"
+   ],
+   "ru": [
+    "Планирование карьеров идёт медленно, когда геология неопределённа",
+    "Генеративная модель и гибридный поиск на графическом процессоре",
+    "быстрее CPLEX в шести сравнениях",
+    "Данные синтетические, промышленная проверка впереди"
+   ],
+   "hi": [
+    "भूविज्ञान अनिश्चित हो तो खुली खदानों की योजना धीमी होती है",
+    "ग्राफ़िक्स प्रोसेसर पर जनरेटिव मॉडल और मिश्रित खोज",
+    "CPLEX से तेज़, तुलना के छह मामलों में",
+    "डेटा कृत्रिम है; औद्योगिक स्तर की जाँच बाकी है"
+   ]
   }
  },
  "https://openalex.org/W7106678653": {
   "by": "Claude",
-  "text": {
-   "ar": "حين تتكدس الموارد في مواقع وتنقص في أخرى، كيف تستبدل بعضها ببعض بأقل عدد من التغييرات وبعدالة بين المجدولين؟ يجمع البحث بين بحوث العمليات لحل المسألة وتعلّم الآلة لفهم التفضيلات السابقة. وقد طُبّق على شبكة شركة عالمية كبرى لتوصيل الطرود.",
-   "en": "When resources pile up in some places and run short in others, how can they be swapped with the fewest changes and fairly for the schedulers? The paper combines operations research to solve the problem with machine learning to learn past preferences. It was applied to the network of a very large parcel company.",
-   "id": "Ketika sumber daya menumpuk di satu tempat dan kurang di tempat lain, bagaimana menukarnya dengan perubahan sesedikit mungkin dan adil bagi para penjadwal? Penelitian ini memadukan riset operasi untuk menyelesaikan masalah dan pembelajaran mesin untuk mempelajari preferensi sebelumnya. Kerangkanya diterapkan pada jaringan perusahaan paket yang sangat besar.",
-   "de": "Wenn sich Ressourcen an manchen Orten stauen und anderswo fehlen: Wie tauscht man sie mit möglichst wenigen Änderungen und fair für die Disponenten? Die Arbeit verbindet Operations Research für die Lösung mit maschinellem Lernen für frühere Vorlieben. Angewendet wurde sie auf das Netz eines sehr großen Paketdienstes.",
-   "ru": "Когда ресурсы скапливаются в одних местах и не хватает их в других, как заменить их с минимумом изменений и справедливо для планировщиков? Работа соединяет исследование операций для решения задачи и машинное обучение для учёта прежних предпочтений. Подход применили к сети очень крупной службы доставки посылок.",
-   "hi": "जब संसाधन कहीं जमा हो जाएँ और कहीं कम पड़ें, तो सबसे कम बदलाव के साथ और योजनाकारों के लिए निष्पक्ष ढंग से अदला-बदली कैसे हो? शोधपत्र हल के लिए संक्रिया विज्ञान और पुरानी पसंद समझने के लिए मशीन लर्निंग को जोड़ता है। इसे एक बहुत बड़ी पार्सल कंपनी के नेटवर्क पर लागू किया गया।"
+  "figure": "",
+  "flow": {
+   "ar": [
+    "موارد تتكدس في مواقع وتنقص في أخرى داخل شبكة نقل ضخمة",
+    "بحوث العمليات لحل المسألة، وتعلّم الآلة لفهم التفضيلات السابقة",
+    "حلول متنوعة تقلل التبديلات وتراعي العدالة بين المجدولين",
+    "طُبّق على شبكة شركة طرود عالمية واحدة"
+   ],
+   "en": [
+    "Resources pile up in some places and run short in others across a huge transport network",
+    "Operations research solves the problem; machine learning learns past preferences",
+    "A set of good solutions with few swaps, fair to the schedulers",
+    "Applied to the network of one global parcel company"
+   ],
+   "id": [
+    "Sumber daya menumpuk di satu tempat dan kurang di tempat lain dalam jaringan besar",
+    "Riset operasi menyelesaikan masalah; pembelajaran mesin mempelajari preferensi lama",
+    "Sejumlah solusi baik dengan sedikit pertukaran dan adil bagi penjadwal",
+    "Diterapkan pada jaringan satu perusahaan paket global"
+   ],
+   "de": [
+    "In einem riesigen Transportnetz stauen sich Ressourcen hier und fehlen dort",
+    "Operations Research löst das Problem, maschinelles Lernen lernt frühere Vorlieben",
+    "Mehrere gute Lösungen mit wenigen Tauschen, fair für die Disponenten",
+    "Angewendet auf das Netz eines einzigen globalen Paketdienstes"
+   ],
+   "ru": [
+    "В огромной транспортной сети ресурсы скапливаются в одних местах и не хватает их в других",
+    "Исследование операций решает задачу, машинное обучение учитывает прежние предпочтения",
+    "Набор хороших решений с малым числом замен, справедливых для планировщиков",
+    "Применено к сети одной мировой службы доставки"
+   ],
+   "hi": [
+    "विशाल परिवहन नेटवर्क में संसाधन कहीं जमा होते हैं और कहीं कम पड़ते हैं",
+    "हल के लिए संक्रिया विज्ञान, पुरानी पसंद के लिए मशीन लर्निंग",
+    "कम अदला-बदली वाले कई अच्छे हल, योजनाकारों के लिए निष्पक्ष",
+    "एक वैश्विक पार्सल कंपनी के नेटवर्क पर लागू"
+   ]
   }
  },
  "https://openalex.org/W7254266628": {
   "by": "Claude",
-  "text": {
-   "ar": "كشف العيوب السطحية في الصناعة بدمج نموذجين: واحد يفهم الصورة كاملة وآخر يلتقط التفاصيل الدقيقة. بلغ مقياس AUROC على مستوى الصورة 99.5% في مجموعة MVTec-AD، وهو قريب من أفضل الطرق الموجودة. الفائدة الأوضح: تحسن 5.5 نقطة عن استخدام النموذج الأول وحده.",
-   "en": "Detecting surface defects by joining two models: one understands the whole image, the other catches fine detail. Image-level AUROC reached 99.5% on MVTec-AD, close to the best existing methods. The clearest gain is 5.5 points over using the first model alone.",
-   "id": "Deteksi cacat permukaan dengan menggabungkan dua model: satu memahami seluruh gambar, satu lagi menangkap detail halus. AUROC tingkat gambar mencapai 99,5% pada MVTec-AD, setara dengan metode terbaik yang ada. Manfaat paling jelas adalah kenaikan 5,5 poin dibanding model pertama saja.",
-   "de": "Erkennung von Oberflächenfehlern mit zwei verbundenen Modellen: Eines erfasst das ganze Bild, das andere feine Details. Auf MVTec-AD erreichte der AUROC auf Bildebene 99,5 % und liegt damit nahe an den besten Verfahren. Am deutlichsten ist der Gewinn von 5,5 Punkten gegenüber dem ersten Modell allein.",
-   "ru": "Поиск дефектов поверхности с помощью двух моделей: одна понимает изображение целиком, другая улавливает мелкие детали. На MVTec-AD показатель AUROC для изображений достиг 99,5%, что близко к лучшим методам. Самый заметный выигрыш: 5,5 пункта по сравнению с одной первой моделью.",
-   "hi": "दो मॉडल जोड़कर सतह के दोष पहचानना: एक पूरी तस्वीर समझता है, दूसरा बारीक विवरण पकड़ता है। MVTec-AD पर तस्वीर स्तर का AUROC 99.5% रहा, जो मौजूदा सबसे अच्छी विधियों के करीब है। सबसे साफ़ फ़ायदा केवल पहले मॉडल की तुलना में 5.5 अंक की बढ़त है।"
+  "figure": "99.5%",
+  "flow": {
+   "ar": [
+    "النماذج التي تفهم الصورة كاملة قد تفوّت العيوب الدقيقة",
+    "دمج نموذجين: واحد للصورة كاملة وآخر للتفاصيل",
+    "مقياس AUROC للصور على MVTec-AD، قريب من أفضل الطرق",
+    "الأرقام من مجموعات اختبار قياسية"
+   ],
+   "en": [
+    "Models that read the whole image can miss fine defects",
+    "Two models joined: one for the whole image, one for detail",
+    "image AUROC on MVTec-AD, close to the best methods",
+    "The figures come from standard test sets"
+   ],
+   "id": [
+    "Model yang membaca seluruh gambar bisa melewatkan cacat halus",
+    "Dua model digabung: satu untuk seluruh gambar, satu untuk detail",
+    "AUROC gambar pada MVTec-AD, setara metode terbaik",
+    "Angka berasal dari set uji standar"
+   ],
+   "de": [
+    "Modelle für das ganze Bild übersehen leicht feine Fehler",
+    "Zwei Modelle kombiniert: eines fürs Ganze, eines fürs Detail",
+    "AUROC auf Bildebene bei MVTec-AD, nahe an den besten Verfahren",
+    "Die Zahlen stammen aus Standard-Testdaten"
+   ],
+   "ru": [
+    "Модели, которые видят изображение целиком, упускают мелкие дефекты",
+    "Две модели вместе: одна для целого, другая для деталей",
+    "AUROC изображений на MVTec-AD, близко к лучшим методам",
+    "Цифры получены на стандартных тестовых наборах"
+   ],
+   "hi": [
+    "पूरी तस्वीर पढ़ने वाले मॉडल बारीक दोष चूक सकते हैं",
+    "दो मॉडल साथ: एक पूरी तस्वीर के लिए, एक बारीकी के लिए",
+    "MVTec-AD पर तस्वीर AUROC, सबसे अच्छी विधियों के करीब",
+    "आँकड़े मानक परीक्षण सेट से हैं"
+   ]
   }
  },
  "https://openalex.org/W7254911116": {
   "by": "Claude",
-  "text": {
-   "ar": "حساب دقيق لما يضيع في الطباعة ثلاثية الأبعاد، من برج زراعة مكوّن من 1155 قطعة. وصل 79.3% فقط من الخيوط إلى المنتج، وكانت الطبعات الفاشلة أكبر سبب للهدر. كل 10 ساعات إضافية في الطبعة تضاعف أرجحية الفشل نحو أربع مرات. الدراسة على نموذج واحد.",
-   "en": "A careful account of what 3D printing wastes, from a farming tower made of 1,155 parts. Only 79.3% of the filament ended up in the product, and failed prints were the largest loss. Each extra 10 hours in a print raised the odds of failure about fourfold. The study covers one prototype.",
-   "id": "Perhitungan rinci tentang pemborosan cetak 3D, dari menara tanam yang terdiri atas 1.155 komponen. Hanya 79,3% filamen menjadi produk, dan cetakan gagal adalah kerugian terbesar. Setiap tambahan 10 jam cetak menaikkan peluang (odds) gagal sekitar empat kali. Studi ini mencakup satu prototipe.",
-   "de": "Eine genaue Bilanz der Verluste beim 3D-Druck, am Beispiel eines Anbauturms aus 1.155 Teilen. Nur 79,3 % des Filaments landeten im Produkt, Fehldrucke waren der größte Verlust. Je 10 Stunden mehr Druckzeit stieg die Chance (Odds) eines Fehldrucks auf etwa das Vierfache. Untersucht wurde ein einziger Prototyp.",
-   "ru": "Подробный учёт потерь при 3D-печати на примере башни для выращивания растений из 1155 деталей. В изделие попало лишь 79,3% филамента, а главной потерей стали неудачные печати. Каждые дополнительные 10 часов печати повышали шансы сбоя примерно в четыре раза. Исследован один прототип.",
-   "hi": "1,155 हिस्सों वाले खेती टावर के आधार पर 3D प्रिंटिंग की बर्बादी का बारीक हिसाब। केवल 79.3% फ़िलामेंट उत्पाद में लगा और असफल प्रिंट सबसे बड़ा नुकसान रहे। प्रिंट में हर अतिरिक्त 10 घंटे पर असफल होने की संभाव्यता (odds) लगभग चार गुना हुई। अध्ययन एक ही प्रोटोटाइप पर है।"
+  "figure": "79.3%",
+  "flow": {
+   "ar": [
+    "كم يضيع من المادة في الطباعة ثلاثية الأبعاد؟",
+    "سجل إنتاج برج زراعة من 1155 قطعة و83 جلسة طباعة",
+    "فقط من الخيوط وصلت إلى المنتج، والطبعات الفاشلة أكبر هدر",
+    "نموذج أولي واحد"
+   ],
+   "en": [
+    "How much material does 3D printing waste?",
+    "The production record of a farming tower: 1,155 parts, 83 print sessions",
+    "of the filament reached the product; failed prints were the largest loss",
+    "One prototype"
+   ],
+   "id": [
+    "Berapa banyak material terbuang dalam cetak 3D?",
+    "Catatan produksi menara tanam: 1.155 komponen, 83 sesi cetak",
+    "filamen menjadi produk; cetakan gagal adalah kerugian terbesar",
+    "Satu prototipe"
+   ],
+   "de": [
+    "Wie viel Material verschwendet der 3D-Druck?",
+    "Produktionsprotokoll eines Anbauturms: 1.155 Teile, 83 Druckläufe",
+    "des Filaments landeten im Produkt; Fehldrucke waren der größte Verlust",
+    "Ein einziger Prototyp"
+   ],
+   "ru": [
+    "Сколько материала теряется при 3D-печати?",
+    "Журнал производства башни для растений: 1155 деталей, 83 сеанса печати",
+    "филамента попало в изделие; главная потеря — неудачные печати",
+    "Один прототип"
+   ],
+   "hi": [
+    "3D प्रिंटिंग में कितनी सामग्री बर्बाद होती है?",
+    "खेती टावर का उत्पादन रिकॉर्ड: 1,155 हिस्से, 83 प्रिंट सत्र",
+    "फ़िलामेंट ही उत्पाद में लगा; असफल प्रिंट सबसे बड़ा नुकसान",
+    "एक ही प्रोटोटाइप"
+   ]
   }
  },
  "https://openalex.org/W7254209905": {
   "by": "Claude",
-  "text": {
-   "ar": "استبيان لـ787 من العاملين في سلسلة إمداد الخضار والفواكه في ولايتين هنديتين. ارتبط التكامل والتعاون واستخدام التقنية بتقليل الفاقد بعد الحصاد. الدراسة مقطعية، فهي تُظهر ارتباطًا ولا تثبت السبب.",
-   "en": "A survey of 787 people in fruit and vegetable supply chains in two Indian states. Integration, collaboration and technology use went together with lower losses after harvest. The survey was taken at one point in time, so it shows links and cannot prove causes.",
-   "id": "Survei terhadap 787 pelaku rantai pasok buah dan sayur di dua negara bagian India. Integrasi, kolaborasi, dan pemakaian teknologi berkaitan dengan kehilangan pascapanen yang lebih rendah. Survei dilakukan pada satu waktu, jadi menunjukkan hubungan dan tidak membuktikan sebab.",
-   "de": "Eine Befragung von 787 Beteiligten an Obst- und Gemüselieferketten in zwei indischen Bundesstaaten. Integration, Zusammenarbeit und Technikeinsatz gingen mit geringeren Verlusten nach der Ernte einher. Befragt wurde nur zu einem Zeitpunkt, daher zeigt die Studie Zusammenhänge und belegt keine Ursachen.",
-   "ru": "Опрос 787 участников цепочек поставок овощей и фруктов в двух штатах Индии. Интеграция, сотрудничество и применение технологий связаны с меньшими потерями после сбора урожая. Опрос проведён один раз, поэтому он показывает связь, но не доказывает причину.",
-   "hi": "भारत के दो राज्यों में फल-सब्ज़ी आपूर्ति शृंखला के 787 लोगों का सर्वेक्षण। एकीकरण, सहयोग और तकनीक का उपयोग कटाई के बाद कम नुकसान से जुड़ा मिला। सर्वेक्षण एक ही समय पर हुआ, इसलिए यह संबंध दिखाता है, कारण सिद्ध नहीं करता।"
+  "figure": "36.4%",
+  "flow": {
+   "ar": [
+    "ما الذي يقلل فاقد الخضار والفواكه بعد الحصاد؟",
+    "استبيان 787 من العاملين في ولايتين هنديتين",
+    "من التباين في تقليل الفاقد يفسره النموذج، والتعاون مرتبط بفاقد أقل",
+    "ارتباط لا سبب، لأن الاستبيان في وقت واحد"
+   ],
+   "en": [
+    "What lowers fruit and vegetable losses after harvest?",
+    "A survey of 787 people in two Indian states",
+    "of the variation in loss reduction is explained; collaboration goes with lower losses",
+    "A link, not a cause: the survey was taken once"
+   ],
+   "id": [
+    "Apa yang mengurangi kehilangan buah dan sayur pascapanen?",
+    "Survei 787 pelaku di dua negara bagian India",
+    "variasi pengurangan kehilangan dijelaskan model; kolaborasi berkaitan dengan kehilangan lebih rendah",
+    "Hubungan, bukan sebab: survei hanya sekali"
+   ],
+   "de": [
+    "Was senkt Verluste bei Obst und Gemüse nach der Ernte?",
+    "Befragung von 787 Beteiligten in zwei indischen Bundesstaaten",
+    "der Streuung bei der Verlustsenkung erklärt das Modell; Zusammenarbeit geht mit weniger Verlust einher",
+    "Zusammenhang, keine Ursache: nur ein Zeitpunkt"
+   ],
+   "ru": [
+    "Что снижает потери овощей и фруктов после сбора?",
+    "Опрос 787 участников в двух штатах Индии",
+    "разброса в снижении потерь объясняет модель; сотрудничество связано с меньшими потерями",
+    "Связь, а не причина: опрос проведён один раз"
+   ],
+   "hi": [
+    "कटाई के बाद फल-सब्ज़ी का नुकसान किससे घटता है?",
+    "भारत के दो राज्यों में 787 लोगों का सर्वेक्षण",
+    "नुकसान घटने का अंतर मॉडल समझाता है; सहयोग कम नुकसान से जुड़ा है",
+    "संबंध है, कारण नहीं: सर्वेक्षण एक ही बार हुआ"
+   ]
   }
  },
  "https://openalex.org/W7254850182": {
   "by": "Claude",
-  "text": {
-   "ar": "طريقة لكشف عيوب المنتجات بالكاميرا دون تدريب جديد، تكتفي بصور لقطع سليمة. حققت متوسط AUROC قدره 98.98% على MVTec AD و96.81% على VisA. مناسبة للمصانع التي لا تملك صورًا كافية للعيوب، لكن الأرقام من مجموعات اختبار قياسية.",
-   "en": "A way to spot product defects by camera without new training, using only images of good parts. Mean image AUROC was 98.98% on MVTec AD and 96.81% on VisA. It suits plants that have few pictures of defects, though the figures come from standard test sets.",
-   "id": "Cara menemukan cacat produk lewat kamera tanpa pelatihan baru, cukup dengan gambar komponen yang baik. Rata-rata AUROC gambar 98,98% pada MVTec AD dan 96,81% pada VisA. Cocok untuk pabrik yang punya sedikit gambar cacat, tetapi angkanya berasal dari set uji standar.",
-   "de": "Ein Verfahren, das Produktfehler per Kamera ohne neues Training findet und nur Bilder fehlerfreier Teile braucht. Der mittlere AUROC auf Bildebene betrug 98,98 % auf MVTec AD und 96,81 % auf VisA. Es passt zu Werken mit wenigen Fehlerbildern, doch die Zahlen stammen aus Standard-Testdaten.",
-   "ru": "Способ находить дефекты изделий камерой без нового обучения: нужны только снимки исправных деталей. Средний AUROC для изображений составил 98,98% на MVTec AD и 96,81% на VisA. Подходит заводам, где мало снимков дефектов, но цифры получены на стандартных тестовых наборах.",
-   "hi": "बिना नए प्रशिक्षण के, केवल अच्छे पुर्ज़ों की तस्वीरों से कैमरे द्वारा दोष पहचानने की विधि। तस्वीर स्तर का औसत AUROC MVTec AD पर 98.98% और VisA पर 96.81% रहा। यह उन कारखानों के लिए उपयोगी है जिनके पास दोषों की तस्वीरें कम हैं, हालाँकि आँकड़े मानक परीक्षण सेट से हैं।"
+  "figure": "98.98%",
+  "flow": {
+   "ar": [
+    "مصانع كثيرة لا تملك صورًا كافية للعيوب لتدريب نموذج",
+    "مقارنة كل صورة بذاكرة من صور القطع السليمة، دون تدريب",
+    "متوسط AUROC للصور على MVTec AD، و96.81% على VisA",
+    "الأرقام من مجموعات اختبار قياسية"
+   ],
+   "en": [
+    "Many plants lack enough pictures of defects to train a model",
+    "Each image is compared with a memory of good parts, with no training",
+    "mean image AUROC on MVTec AD, and 96.81% on VisA",
+    "The figures come from standard test sets"
+   ],
+   "id": [
+    "Banyak pabrik tidak punya cukup gambar cacat untuk melatih model",
+    "Setiap gambar dibandingkan dengan memori komponen baik, tanpa pelatihan",
+    "rata-rata AUROC gambar pada MVTec AD, dan 96,81% pada VisA",
+    "Angka berasal dari set uji standar"
+   ],
+   "de": [
+    "Vielen Werken fehlen Fehlerbilder, um ein Modell zu trainieren",
+    "Jedes Bild wird mit einem Speicher guter Teile verglichen, ohne Training",
+    "mittlerer AUROC auf MVTec AD und 96,81 % auf VisA",
+    "Die Zahlen stammen aus Standard-Testdaten"
+   ],
+   "ru": [
+    "Многим заводам не хватает снимков дефектов для обучения модели",
+    "Каждый снимок сравнивается с памятью исправных деталей, без обучения",
+    "средний AUROC на MVTec AD и 96,81% на VisA",
+    "Цифры получены на стандартных тестовых наборах"
+   ],
+   "hi": [
+    "कई कारखानों के पास मॉडल सिखाने लायक दोषों की तस्वीरें नहीं होतीं",
+    "हर तस्वीर की तुलना अच्छे पुर्ज़ों की स्मृति से, बिना प्रशिक्षण",
+    "MVTec AD पर औसत AUROC, और VisA पर 96.81%",
+    "आँकड़े मानक परीक्षण सेट से हैं"
+   ]
   }
  }
 }

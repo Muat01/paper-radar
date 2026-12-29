@@ -4,6 +4,8 @@ import json
 import re
 from datetime import date
 
+import pytest
+
 from paper_radar import openalex, report, summaries
 from paper_radar import score as score_module
 from paper_radar.score import picks, score
@@ -84,22 +86,60 @@ def test_fetch_reads_every_page_once(monkeypatch):
     assert len(openalex.fetch("x")) == 150
 
 
+def test_a_used_up_budget_stops_the_run(monkeypatch):
+    class Reply:
+        status_code, headers, text = 429, {"Retry-After": "28858"}, ""
+
+    monkeypatch.setattr(openalex.requests, "get", lambda *a, **k: Reply())
+    monkeypatch.setattr(openalex.time, "sleep", lambda s: pytest.fail("it must not wait for hours"))
+    with pytest.raises(RuntimeError, match="8.0 hours"):
+        openalex._get({})
+
+
 def test_picks_are_varied_and_clean():
     papers = [paper(id=str(i)) for i in range(5)] + [paper(id="x", topic="Other", cites_retracted=1)]
     chosen = picks(papers)
     assert len(chosen) == 2 and all(p["verdict"] == "limited" for p in chosen)
 
 
-def test_summary_is_stored_and_not_paid_for_twice(monkeypatch, tmp_path):
+def test_explained_papers_stay_on_the_reading_list():
+    papers = [paper(id=str(i), topic=str(i)) for i in range(20)]
+    assert "19" not in [p["id"] for p in picks(papers)]
+    assert picks(papers, explained={"19"})[0]["id"] == "19"
+
+
+def test_diagram_is_stored_and_not_paid_for_twice(monkeypatch, tmp_path):
     calls = []
     monkeypatch.setattr(summaries, "STORE", tmp_path / "s.json")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
-    monkeypatch.setattr(summaries, "ask", lambda p, codes, key: calls.append(codes) or {c: c for c in codes})
+    monkeypatch.setattr(summaries, "ask", lambda p, codes, key: calls.append(codes) or ("14%", {c: list("abcd") for c in codes}))
     for _ in range(2):
         p = paper()
         summaries.add_summaries([p])
-        assert set(p["summary"]) == set(report.languages())
+        assert set(p["summary"]["flow"]) == set(report.languages())
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize("figure, accepted", [("14%", True), ("99%", False), ("", True)])
+def test_a_figure_must_be_in_the_abstract(monkeypatch, figure, accepted):
+    text = json.dumps({"figure": figure, "flow": {"en": ["a", "b", "c", "d"], "ar": ["only one"]}})
+
+    class Reply:
+        def raise_for_status(self): pass
+        def json(self): return {"content": [{"type": "text", "text": text}]}
+
+    monkeypatch.setattr(summaries.requests, "post", lambda *a, **k: Reply())
+    if accepted:
+        assert summaries.ask(paper(), ["en", "ar"], "key") == (figure, {"en": ["a", "b", "c", "d"]})
+    else:
+        with pytest.raises(ValueError):
+            summaries.ask(paper(), ["en", "ar"], "key")
+
+
+def test_stored_diagrams_are_complete():
+    for entry in summaries.load().values():
+        assert set(entry["flow"]) == set(report.languages())
+        assert all(len(steps) == 4 and all(steps) for steps in entry["flow"].values())
 
 
 def test_site_and_csv(tmp_path):

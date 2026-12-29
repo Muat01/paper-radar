@@ -18,8 +18,7 @@
  "radar_hint": "Tippen Sie auf einen Punkt, um die Arbeit zu sehen, oder auf ein Thema, um seine Arbeiten aufzulisten.",
  "score_line": "Dokumentationswert {score}",
  "start_h": "Hier anfangen",
- "start_p": "Gut dokumentierte Arbeiten aus verschiedenen Themen, ohne Warnungen. Ein KI-Modell hat die Zusammenfassungen nur aus den Abstracts geschrieben. Lesen Sie das Original, bevor Sie es zitieren.",
- "no_summary": "Noch keine Zusammenfassung in dieser Sprache.",
+ "start_p": "Zehn gut dokumentierte Arbeiten aus verschiedenen Themen, ohne Warnungen. Ein KI-Modell hat die Diagramme nur aus den Abstracts geschrieben. Lesen Sie das Original, bevor Sie es zitieren.",
  "all_h": "Alle Arbeiten der Woche",
  "search": "Titel und Zeitschriften durchsuchen",
  "search_ph": "Zum Beispiel: scheduling",
@@ -243,5 +242,35 @@
  "busy": "Wird geprüft…",
  "offline": "Diese Seite konnte die Datenbanken nicht erreichen. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
  "limit": "Das kostenlose Limit ist erreicht. Versuchen Sie es später oder morgen wieder.",
- "report_error": "Fehler in diesem Bericht melden"
+ "report_error": "Fehler in diesem Bericht melden",
+ "flow_problem": "Problem",
+ "flow_method": "Methode",
+ "flow_result": "Ergebnis",
+ "flow_note": "Zu beachten",
+ "charts_h": "Die Woche in Grafiken",
+ "charts_p": "Tippen Sie auf einen Teil, um seine Arbeiten in der Liste zu sehen.",
+ "sankey_h": "Von der Art der Arbeit zum Dokumentationswert",
+ "sankey_p": "Arbeiten ohne erkennbare Begutachtung, im Repositorium oder mit unklarem Verlag: {a} von {b}.",
+ "net_h": "Wörter, die zusammen auftreten",
+ "net_p": "Jeder Kreis ist ein Schlagwort, seine Größe die Zahl der Arbeiten. Eine Linie verbindet Wörter mit mindestens zwei gemeinsamen Arbeiten.",
+ "country_h": "Woher die Arbeiten kommen",
+ "country_p": "Eine Arbeit aus mehreren Ländern zählt für jedes Land. Arbeiten ohne erfasstes Land: {n}.",
+ "filtered": "Filter: {x}",
+ "clear": "Filter aufheben",
+ "show_table": "Zahlen als Tabelle zeigen",
+ "table_from": "Von",
+ "table_to": "Nach",
+ "table_n": "Arbeiten",
+ "ring_note": "Jedes Stück des Rings ist ein Teil des Prüfberichts, gefüllt nach dem Anteil guter Ergebnisse. Die Zahl ist der Dokumentationswert.",
+ "places": {
+  "known": "Bekannte Zeitschrift",
+  "little": "Wenig erfasste Zeitschrift",
+  "repository": "Offenes Repositorium",
+  "unclear": "Verlag unklar"
+ },
+ "levels": {
+  "high": "Stark",
+  "medium": "Mittel",
+  "low": "Schwach"
+ }
 }

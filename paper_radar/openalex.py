@@ -9,6 +9,7 @@ API = "https://api.openalex.org/works"
 SUBFIELD = "2209"  # Industrial and Manufacturing Engineering
 TYPES = "article|review|preprint|conference-paper"
 MIN_REFERENCES = 10  # shares of a shorter list mean little
+LONGEST_WAIT = 600  # seconds
 PAGE_LIMIT = 100  # OpenAlex stops this kind of paging at 10,000 results
 
 
@@ -24,7 +25,10 @@ def _get(params):
             break
         # OpenAlex spreads the free budget over time and says how long to wait.
         wait = reply.headers.get("Retry-After", "")
-        time.sleep(max(int(wait) if wait.isdigit() else 0, min(2 ** attempt, 60)))
+        wait = max(int(wait) if wait.isdigit() else 0, min(2 ** attempt, 60))
+        if wait > LONGEST_WAIT:
+            raise RuntimeError(f"The free OpenAlex budget for today is used up. It returns in {wait / 3600:.1f} hours.")
+        time.sleep(wait)
     # The URL holds the key, so it is never printed.
     raise RuntimeError(f"OpenAlex answered {reply.status_code}: {reply.text[:300]}")
 
@@ -130,6 +134,7 @@ def to_record(work):
         "hijacked": bool(source.get("is_suspected_hijacked")),
         "retracted": bool(work.get("is_retracted")),
         "authors": [(p.get("author") or {}).get("display_name") or "" for p in people],
+        "countries": sorted({c for p in people for c in p.get("countries") or []}),
         "has_institution": any(p.get("institutions") for p in people),
         "language": work.get("language") or "",
         "references": work.get("referenced_works_count") or 0,
@@ -139,7 +144,7 @@ def to_record(work):
         "statements": None,  # stays None when OpenAlex has no full text
         "funders": bool(work.get("funders")),
         "ai_disclosure": bool(work.get("has_ai_disclosure")),
-        "keywords": [k["display_name"] for k in (work.get("keywords") or [])[:4]],
+        "keywords": [k["display_name"] for k in (work.get("keywords") or [])[:8]],
         "link": work.get("doi") or location.get("landing_page_url") or work["id"],
         "abstract": rebuild_abstract(work.get("abstract_inverted_index")),
     }

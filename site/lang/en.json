@@ -18,8 +18,7 @@
  "radar_hint": "Press a dot to see its paper, or a topic name to list its papers.",
  "score_line": "Documentation score {score}",
  "start_h": "Start here",
- "start_p": "Well documented papers from different topics, with no warnings. An AI model wrote the summaries from the abstracts alone, so read the original before you cite it.",
- "no_summary": "No summary in this language yet.",
+ "start_p": "Ten well documented papers from different topics, with no warnings. An AI model wrote the diagrams from the abstracts alone, so read the original before you cite it.",
  "all_h": "All papers this week",
  "search": "Search titles and journals",
  "search_ph": "For example: scheduling",
@@ -243,5 +242,35 @@
  "busy": "Checking…",
  "offline": "This page could not reach the databases. Check your connection and try again.",
  "limit": "You have reached the free limit. Try again later or tomorrow.",
- "report_error": "Report an error in this report"
+ "report_error": "Report an error in this report",
+ "flow_problem": "Problem",
+ "flow_method": "Method",
+ "flow_result": "Result",
+ "flow_note": "Keep in mind",
+ "charts_h": "The week in charts",
+ "charts_p": "Press any part to see its papers in the list.",
+ "sankey_h": "From type of paper to documentation score",
+ "sankey_p": "Papers with no visible peer review, in a repository or with an unclear publisher: {a} of {b}.",
+ "net_h": "Words that appear together",
+ "net_p": "Each circle is a keyword, sized by its number of papers. A line joins two words that share at least two papers.",
+ "country_h": "Where the papers come from",
+ "country_p": "A paper shared by several countries counts for each. Papers with no recorded country: {n}.",
+ "filtered": "Filter: {x}",
+ "clear": "Clear filter",
+ "show_table": "Show the numbers in a table",
+ "table_from": "From",
+ "table_to": "To",
+ "table_n": "Papers",
+ "ring_note": "Each piece of the ring is one part of the inspection report, filled by its share of fine results. The number is the documentation score.",
+ "places": {
+  "known": "Known journal",
+  "little": "Little-indexed journal",
+  "repository": "Open repository",
+  "unclear": "Publisher unclear"
+ },
+ "levels": {
+  "high": "Strong",
+  "medium": "Medium",
+  "low": "Weak"
+ }
 }
