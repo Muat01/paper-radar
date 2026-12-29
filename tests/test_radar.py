@@ -1,8 +1,11 @@
 import csv
+import inspect
 import json
+import re
 from datetime import date
 
-from paper_radar import arabic, openalex, report
+from paper_radar import openalex, report, summaries
+from paper_radar import score as score_module
 from paper_radar.score import picks, score
 from validate import auc, spearman
 
@@ -72,13 +75,13 @@ def test_picks_are_varied_and_clean():
 
 def test_summary_is_stored_and_not_paid_for_twice(monkeypatch, tmp_path):
     calls = []
-    monkeypatch.setattr(arabic, "STORE", tmp_path / "s.json")
+    monkeypatch.setattr(summaries, "STORE", tmp_path / "s.json")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
-    monkeypatch.setattr(arabic, "ask", lambda p, key: calls.append(p["id"]) or "ملخص")
+    monkeypatch.setattr(summaries, "ask", lambda p, codes, key: calls.append(codes) or {c: c for c in codes})
     for _ in range(2):
         p = paper()
-        arabic.add_summaries([p])
-        assert p["summary"] == "ملخص"
+        summaries.add_summaries([p])
+        assert set(p["summary"]) == set(report.languages())
     assert len(calls) == 1
 
 
@@ -91,6 +94,31 @@ def test_site_and_csv(tmp_path):
     report.write_csv([p], tmp_path / "p.csv")
     row = next(csv.DictReader((tmp_path / "p.csv").open(encoding="utf-8-sig")))
     assert row["title"].startswith("'=")
+
+
+def test_every_language_has_the_same_texts():
+    def shape(value):
+        if isinstance(value, dict):
+            return {k: shape(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [shape(v) for v in value]
+        assert value.strip()
+        return sorted(re.findall(r"{\w+}", value))
+
+    langs = report.languages()
+    for lang in langs.values():
+        assert "other" in lang.pop("papers") and lang["dir"] in ("ltr", "rtl")
+    for code, lang in langs.items():
+        assert shape(lang) == shape(langs["en"]), code
+
+
+def test_every_code_from_the_score_has_words():
+    english = report.languages()["en"]
+    source = inspect.getsource(score_module)
+    for group in ("reasons", "alerts"):
+        assert all(f'"{code}"' in source for code in english[group])
+    for changes in ({}, {"venue_type": "", "abstract": "", "references": 0, "has_institution": False}):
+        assert all(code in english["reasons"] for _, _, code, _ in paper(**changes)["reasons"])
 
 
 def test_statistics():

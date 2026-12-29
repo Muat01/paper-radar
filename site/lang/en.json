@@ -1,0 +1,176 @@
+{
+ "name": "English",
+ "dir": "ltr",
+ "language": "Language",
+ "title": "Paper Radar",
+ "papers": {
+  "one": "{n} paper",
+  "other": "{n} papers"
+ },
+ "headline": "{papers} in one week, {strong} of them well documented",
+ "dek": "Each dot is a new industrial engineering paper.",
+ "dek_alert": "Papers with a warning: {n}.",
+ "dek_clear": "No paper has a warning this week.",
+ "key_high": "Well documented; the closer to the centre, the better",
+ "key_rest": "Medium or weak documentation",
+ "key_alert": "Has a warning worth checking",
+ "radar_label": "A radar that places this week's papers by topic and documentation score. The full list is below.",
+ "radar_hint": "Press a dot to see its paper, or a topic name to list its papers.",
+ "score_line": "Documentation score {score}",
+ "start_h": "Start here",
+ "start_p": "Well documented papers from different topics, with no warnings. An AI model wrote the summaries from the abstracts alone, so read the original before you cite it.",
+ "no_summary": "No summary in this language yet.",
+ "all_h": "All papers this week",
+ "search": "Search titles and journals",
+ "search_ph": "For example: scheduling",
+ "topic": "Topic",
+ "all_topics": "All topics",
+ "level": "Documentation",
+ "level_any": "Any",
+ "level_high": "Strong (75 or more)",
+ "level_medium": "Medium (50 to 74)",
+ "level_low": "Weak (below 50)",
+ "level_warned": "Has a warning or note",
+ "sort": "Sort by",
+ "sort_score": "Score",
+ "sort_date": "Newest",
+ "none": "No paper matches. Try another word or topic.",
+ "more": "Show more",
+ "new": "New",
+ "no_venue": "Publisher not recorded",
+ "why": "Why this score?",
+ "points": "{e} of {m}",
+ "others": "and {n} more",
+ "other": "Other",
+ "truth_h": "The score measures documentation, not truth",
+ "truth_p": "We tested the radar on older papers whose fate is known, from 2018 to 2024.",
+ "blind_h": "The score does not expose fraud",
+ "blind_p": "Papers retracted later: {a}. Ordinary papers from the same journals and years: {b}. Mean score: {c} for retracted and {d} for ordinary papers, almost no difference.",
+ "blind_note": "Use the score to order your reading. It reflects where a paper appeared and whether it has an abstract, references and figures. Do not judge a researcher or a paper by it.",
+ "refs_h": "Retracted references are a stronger signal",
+ "refs_p": "Share of papers that cite two or more retracted works:",
+ "bar_retracted": "Papers retracted later",
+ "bar_ordinary": "Ordinary papers, same journals",
+ "refs_note": "It is a reason to check, not proof of misconduct. Most retracted papers do not show this signal at all.",
+ "range": "From {start} to {end}",
+ "source": "Data from {link}. Some papers take days to appear, so the radar always shows the whole last week. Paper titles stay in their original language.",
+ "types": {
+  "article": "Article",
+  "review": "Review",
+  "preprint": "Preprint",
+  "conference-paper": "Conference paper"
+ },
+ "topics": {
+  "Digital Transformation in Industry": [
+   "Digital Transformation in Industry",
+   "Digital plant"
+  ],
+  "Additive Manufacturing and 3D Printing Technologies": [
+   "Additive Manufacturing and 3D Printing Technologies",
+   "3D printing"
+  ],
+  "Industrial Vision Systems and Defect Detection": [
+   "Industrial Vision Systems and Defect Detection",
+   "Defects"
+  ],
+  "Maritime Ports and Logistics": [
+   "Maritime Ports and Logistics",
+   "Ports"
+  ],
+  "Transport and Logistics Innovations": [
+   "Transport and Logistics Innovations",
+   "Transport"
+  ],
+  "Vehicle Routing Optimization Methods": [
+   "Vehicle Routing Optimization Methods",
+   "Routing"
+  ],
+  "Quality and Supply Management": [
+   "Quality and Supply Management",
+   "Quality"
+  ],
+  "Scheduling and Optimization Algorithms": [
+   "Scheduling and Optimization Algorithms",
+   "Scheduling"
+  ],
+  "Laser Material Processing Techniques": [
+   "Laser Material Processing Techniques",
+   "Laser"
+  ],
+  "Manufacturing Process and Optimization": [
+   "Manufacturing Process and Optimization",
+   "Process"
+  ],
+  "Advanced Manufacturing and Logistics Optimization": [
+   "Advanced Manufacturing and Logistics Optimization",
+   "Warehouses"
+  ],
+  "Advanced Surface Polishing Techniques": [
+   "Advanced Surface Polishing Techniques",
+   "Polishing"
+  ],
+  "Advanced Machining and Optimization Techniques": [
+   "Advanced Machining and Optimization Techniques",
+   "Machining"
+  ],
+  "Mining Techniques and Economics": [
+   "Mining Techniques and Economics",
+   "Mining"
+  ],
+  "Engineering Technology and Methodologies": [
+   "Engineering Technology and Methodologies",
+   "Methods"
+  ],
+  "Diverse Industrial Engineering Technologies": [
+   "Diverse Industrial Engineering Technologies",
+   "Diverse"
+  ],
+  "Material Properties and Processing": [
+   "Material Properties and Processing",
+   "Materials"
+  ],
+  "Optimization and Packing Problems": [
+   "Optimization and Packing Problems",
+   "Packing"
+  ],
+  "Sustainable Industrial Ecology": [
+   "Sustainable Industrial Ecology",
+   "Sustainable"
+  ],
+  "Flexible and Reconfigurable Manufacturing Systems": [
+   "Flexible and Reconfigurable Manufacturing Systems",
+   "Flexible"
+  ],
+  "Assembly Line Balancing Optimization": [
+   "Assembly Line Balancing Optimization",
+   "Assembly"
+  ]
+ },
+ "reasons": {
+  "published": "Published in a journal or at a conference",
+  "repository": "In an open repository, no visible peer review",
+  "venue_unknown": "Publisher unclear",
+  "indexed": "Journal is known in independent indexes",
+  "few_indexes": "Journal is in few indexes",
+  "no_index": "Journal is not in the indexes we check",
+  "abstract_full": "Full abstract",
+  "abstract_short": "Short abstract",
+  "abstract_none": "No abstract available",
+  "numbers": "Abstract reports results in numbers",
+  "no_numbers": "No numeric results in the abstract",
+  "method": "Abstract names the method",
+  "no_method": "Method unclear in the abstract",
+  "references": "Recorded references: {n}",
+  "no_references": "No recorded references (data may be missing)",
+  "institution": "Authors' institution is known",
+  "no_institution": "Authors' institution is not recorded"
+ },
+ "alerts": {
+  "retracted": "This paper has been retracted",
+  "hijacked": "The journal is suspected of being hijacked",
+  "tortured": "Tortured phrase: “{phrase}” instead of “{normal}”",
+  "chatbot": "Leftover chatbot text: “{phrase}”",
+  "cites_one": "Cites one retracted paper",
+  "cites_many": "Retracted papers among its references: {n}"
+ }
+}

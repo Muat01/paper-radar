@@ -3,7 +3,7 @@ import argparse
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import arabic, openalex, report
+from . import openalex, report, summaries
 from .score import picks, score
 
 
@@ -29,7 +29,7 @@ def main():
     if not papers:
         raise SystemExit("No papers found, so the old site is kept.")
     reading_list = picks(papers)
-    arabic.add_summaries(reading_list)
+    summaries.add_summaries(reading_list)
     args.out.mkdir(parents=True, exist_ok=True)
     report.write_site(papers, reading_list, args.out, start, end)
     report.write_csv(papers, args.out / "papers.csv")

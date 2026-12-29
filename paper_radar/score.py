@@ -39,59 +39,61 @@ RESULT_NUMBER = re.compile(r"\d+(?:[.,]\d+)?\s*(?:%|percent|times|fold|mpa|°c|k
 
 
 def alerts(paper):
-    """Serious warnings. Each is (code, Arabic text)."""
+    """Warnings as (code, values). The words are in site/lang."""
     text = f"{paper['title']} {paper['abstract']}".lower()
     found = []
     if paper["retracted"]:
-        found.append(("retracted", "البحث مسحوب رسميًا"))
+        found.append(("retracted", {}))
     if paper["hijacked"]:
-        found.append(("hijacked", "يُشتبه أن المجلة مخطوفة"))
+        found.append(("hijacked", {}))
     for phrase, normal in TORTURED.items():
         if phrase in text:
-            found.append(("tortured", f"عبارة محرّفة: «{phrase}» بدل «{normal}»"))
+            found.append(("tortured", {"phrase": phrase, "normal": normal}))
     for phrase in CHATBOT:
         if phrase in text:
-            found.append(("chatbot", f"بقايا نص من روبوت محادثة: «{phrase}»"))
+            found.append(("chatbot", {"phrase": phrase}))
     n = paper["cites_retracted"]
     if n == 1:
-        found.append(("cites_one", "يستشهد ببحث مسحوب واحد"))
+        found.append(("cites_one", {}))
     elif n:
-        found.append(("cites_many", f"عدد الأبحاث المسحوبة بين مراجعه: {n}"))
+        found.append(("cites_many", {"n": n}))
     return found
 
 
 def score(paper):
-    """reasons are (earned, possible, text); alerts are (code, text)."""
+    """reasons are (earned, possible, code, values); alerts are (code, values)."""
     reasons = []
 
-    def add(earned, possible, text):
-        reasons.append((earned, possible, text))
+    def add(earned, possible, code, **values):
+        reasons.append((earned, possible, code, values))
 
     # Where it appeared: 50 points
     if paper["venue_type"] in ("journal", "conference"):
-        add(20, 20, "منشور في مجلة أو مؤتمر")
+        add(20, 20, "published")
     elif paper["venue_type"] == "repository":
-        add(0, 20, "في مستودع مفتوح، والتحكيم غير ظاهر")
+        add(0, 20, "repository")
     else:
-        add(0, 20, "جهة النشر غير واضحة")
+        add(0, 20, "venue_unknown")
     recognised = min(30, 20 * paper["core"] + 10 * paper["doaj"] + 10 * (paper["lists"] >= 3))
-    add(recognised, 30, "المجلة معروفة في فهارس مستقلة" if recognised >= 20
-        else "المجلة في فهارس قليلة" if recognised else "المجلة ليست في الفهارس التي نفحصها")
+    add(recognised, 30, "indexed" if recognised >= 20
+        else "few_indexes" if recognised else "no_index")
 
     # What it shows: 50 points
     words = len(paper["abstract"].split())
     add(10 if words >= 80 else 5 if words >= 30 else 0, 10,
-        "ملخص كافٍ" if words >= 80 else "ملخص قصير" if words >= 30 else "الملخص غير متوفر")
+        "abstract_full" if words >= 80 else "abstract_short" if words >= 30 else "abstract_none")
     has_numbers = bool(RESULT_NUMBER.search(paper["abstract"]))
-    add(10 * has_numbers, 10, "الملخص يذكر نتائج بأرقام" if has_numbers else "لا أرقام للنتائج في الملخص")
+    add(10 * has_numbers, 10, "numbers" if has_numbers else "no_numbers")
     if paper["language"] == "en":  # the method words are English, so others are not judged on them
         has_method = bool(METHOD.search(paper["abstract"]))
-        add(10 * has_method, 10, "الطريقة مذكورة في الملخص" if has_method else "الطريقة غير واضحة في الملخص")
+        add(10 * has_method, 10, "method" if has_method else "no_method")
     refs = paper["references"]
-    add(10 if refs >= 15 else 5 if refs else 0, 10,
-        f"{refs} مرجعًا مسجلًا" if refs else "لا مراجع مسجلة (قد يكون نقصًا في البيانات)")
+    if refs:
+        add(10 if refs >= 15 else 5, 10, "references", n=refs)
+    else:
+        add(0, 10, "no_references")
     add(10 * paper["has_institution"], 10,
-        "جهة المؤلفين معروفة" if paper["has_institution"] else "جهة المؤلفين غير مسجلة")
+        "institution" if paper["has_institution"] else "no_institution")
 
     total = round(100 * sum(r[0] for r in reasons) / sum(r[1] for r in reasons))
     warnings = alerts(paper)

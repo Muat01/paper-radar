@@ -1,0 +1,176 @@
+{
+ "name": "Deutsch",
+ "dir": "ltr",
+ "language": "Sprache",
+ "title": "Paper-Radar",
+ "papers": {
+  "one": "{n} Arbeit",
+  "other": "{n} Arbeiten"
+ },
+ "headline": "{papers} in einer Woche, davon {strong} gut dokumentiert",
+ "dek": "Jeder Punkt ist eine neue Arbeit aus dem Wirtschaftsingenieurwesen.",
+ "dek_alert": "Arbeiten mit Warnung: {n}.",
+ "dek_clear": "Diese Woche gibt es keine Arbeit mit Warnung.",
+ "key_high": "Gut dokumentiert; je näher an der Mitte, desto besser",
+ "key_rest": "Mittlere oder schwache Dokumentation",
+ "key_alert": "Warnung, die eine Prüfung verdient",
+ "radar_label": "Ein Radar, das die Arbeiten der Woche nach Thema und Dokumentationswert anordnet. Die vollständige Liste steht unten.",
+ "radar_hint": "Tippen Sie auf einen Punkt, um die Arbeit zu sehen, oder auf ein Thema, um seine Arbeiten aufzulisten.",
+ "score_line": "Dokumentationswert {score}",
+ "start_h": "Hier anfangen",
+ "start_p": "Gut dokumentierte Arbeiten aus verschiedenen Themen, ohne Warnungen. Ein KI-Modell hat die Zusammenfassungen nur aus den Abstracts geschrieben. Lesen Sie das Original, bevor Sie es zitieren.",
+ "no_summary": "Noch keine Zusammenfassung in dieser Sprache.",
+ "all_h": "Alle Arbeiten der Woche",
+ "search": "Titel und Zeitschriften durchsuchen",
+ "search_ph": "Zum Beispiel: scheduling",
+ "topic": "Thema",
+ "all_topics": "Alle Themen",
+ "level": "Dokumentation",
+ "level_any": "Alle",
+ "level_high": "Stark (ab 75)",
+ "level_medium": "Mittel (50 bis 74)",
+ "level_low": "Schwach (unter 50)",
+ "level_warned": "Mit Warnung oder Hinweis",
+ "sort": "Sortieren",
+ "sort_score": "Wert",
+ "sort_date": "Neueste",
+ "none": "Keine passende Arbeit. Versuchen Sie ein anderes Wort oder Thema.",
+ "more": "Mehr anzeigen",
+ "new": "Neu",
+ "no_venue": "Verlag nicht erfasst",
+ "why": "Warum dieser Wert?",
+ "points": "{e} von {m}",
+ "others": "und {n} weitere",
+ "other": "Andere",
+ "truth_h": "Der Wert misst Dokumentation, nicht Wahrheit",
+ "truth_p": "Wir haben das Radar an älteren Arbeiten von 2018 bis 2024 getestet, deren Schicksal bekannt ist.",
+ "blind_h": "Der Wert deckt keinen Betrug auf",
+ "blind_p": "Später zurückgezogene Arbeiten: {a}. Gewöhnliche Arbeiten aus denselben Zeitschriften und Jahren: {b}. Mittlerer Wert: {c} für zurückgezogene und {d} für gewöhnliche Arbeiten, also kaum ein Unterschied.",
+ "blind_note": "Nutzen Sie den Wert, um Ihre Lektüre zu ordnen. Er zeigt, wo eine Arbeit erschienen ist und ob Abstract, Quellen und Zahlen vorliegen. Beurteilen Sie damit keine Person und keine Arbeit.",
+ "refs_h": "Zurückgezogene Quellen sind ein stärkeres Signal",
+ "refs_p": "Anteil der Arbeiten, die zwei oder mehr zurückgezogene Arbeiten zitieren:",
+ "bar_retracted": "Später zurückgezogene Arbeiten",
+ "bar_ordinary": "Gewöhnliche Arbeiten, gleiche Zeitschriften",
+ "refs_note": "Das ist ein Anlass zur Prüfung, kein Beweis für Fehlverhalten. Die meisten zurückgezogenen Arbeiten zeigen dieses Signal gar nicht.",
+ "range": "Vom {start} bis zum {end}",
+ "source": "Daten von {link}. Manche Arbeiten erscheinen dort erst nach Tagen, deshalb zeigt das Radar immer die ganze letzte Woche. Die Titel bleiben in ihrer Originalsprache.",
+ "types": {
+  "article": "Artikel",
+  "review": "Übersichtsarbeit",
+  "preprint": "Preprint",
+  "conference-paper": "Konferenzbeitrag"
+ },
+ "topics": {
+  "Digital Transformation in Industry": [
+   "Digitale Transformation der Industrie",
+   "Digitalfabrik"
+  ],
+  "Additive Manufacturing and 3D Printing Technologies": [
+   "Additive Fertigung und 3D-Druck",
+   "3D-Druck"
+  ],
+  "Industrial Vision Systems and Defect Detection": [
+   "Industrielle Bildverarbeitung und Fehlererkennung",
+   "Fehler"
+  ],
+  "Maritime Ports and Logistics": [
+   "Häfen und maritime Logistik",
+   "Häfen"
+  ],
+  "Transport and Logistics Innovations": [
+   "Innovationen in Transport und Logistik",
+   "Transport"
+  ],
+  "Vehicle Routing Optimization Methods": [
+   "Optimierung der Tourenplanung",
+   "Touren"
+  ],
+  "Quality and Supply Management": [
+   "Qualitäts- und Lieferkettenmanagement",
+   "Qualität"
+  ],
+  "Scheduling and Optimization Algorithms": [
+   "Ablaufplanung und Optimierungsalgorithmen",
+   "Planung"
+  ],
+  "Laser Material Processing Techniques": [
+   "Materialbearbeitung mit Laser",
+   "Laser"
+  ],
+  "Manufacturing Process and Optimization": [
+   "Fertigungsprozesse und ihre Optimierung",
+   "Fertigung"
+  ],
+  "Advanced Manufacturing and Logistics Optimization": [
+   "Optimierung von Lager und Fertigung",
+   "Lager"
+  ],
+  "Advanced Surface Polishing Techniques": [
+   "Oberflächenpolitur",
+   "Politur"
+  ],
+  "Advanced Machining and Optimization Techniques": [
+   "Moderne Zerspanung",
+   "Zerspanung"
+  ],
+  "Mining Techniques and Economics": [
+   "Bergbautechnik und Bergbauökonomie",
+   "Bergbau"
+  ],
+  "Engineering Technology and Methodologies": [
+   "Ingenieurtechnik und Methoden",
+   "Methoden"
+  ],
+  "Diverse Industrial Engineering Technologies": [
+   "Verschiedene Techniken des Industrial Engineering",
+   "Vielfalt"
+  ],
+  "Material Properties and Processing": [
+   "Materialeigenschaften und Verarbeitung",
+   "Material"
+  ],
+  "Optimization and Packing Problems": [
+   "Pack- und Optimierungsprobleme",
+   "Packen"
+  ],
+  "Sustainable Industrial Ecology": [
+   "Nachhaltige Industrieökologie",
+   "Ökologie"
+  ],
+  "Flexible and Reconfigurable Manufacturing Systems": [
+   "Flexible Fertigungssysteme",
+   "Flexibel"
+  ],
+  "Assembly Line Balancing Optimization": [
+   "Austaktung von Montagelinien",
+   "Montage"
+  ]
+ },
+ "reasons": {
+  "published": "In einer Zeitschrift oder auf einer Konferenz erschienen",
+  "repository": "In einem offenen Repositorium, keine Begutachtung erkennbar",
+  "venue_unknown": "Verlag unklar",
+  "indexed": "Zeitschrift ist in unabhängigen Verzeichnissen bekannt",
+  "few_indexes": "Zeitschrift steht in wenigen Verzeichnissen",
+  "no_index": "Zeitschrift steht in keinem der geprüften Verzeichnisse",
+  "abstract_full": "Ausführlicher Abstract",
+  "abstract_short": "Kurzer Abstract",
+  "abstract_none": "Kein Abstract verfügbar",
+  "numbers": "Abstract nennt Ergebnisse in Zahlen",
+  "no_numbers": "Keine Zahlenergebnisse im Abstract",
+  "method": "Abstract nennt die Methode",
+  "no_method": "Methode im Abstract unklar",
+  "references": "Erfasste Quellen: {n}",
+  "no_references": "Keine erfassten Quellen (Daten können fehlen)",
+  "institution": "Institution der Autoren bekannt",
+  "no_institution": "Institution der Autoren nicht erfasst"
+ },
+ "alerts": {
+  "retracted": "Diese Arbeit wurde zurückgezogen",
+  "hijacked": "Verdacht auf eine gekaperte Zeitschrift",
+  "tortured": "Verdrehter Begriff: „{phrase}“ statt „{normal}“",
+  "chatbot": "Textrest eines Chatbots: „{phrase}“",
+  "cites_one": "Zitiert eine zurückgezogene Arbeit",
+  "cites_many": "Zurückgezogene Arbeiten unter den Quellen: {n}"
+ }
+}

@@ -4,7 +4,7 @@ on:
     - cron: "17 21 * * *"   # 04:17 in Jakarta
   workflow_dispatch:
 permissions:
-  contents: write            # to keep finished Arabic summaries
+  contents: write            # to keep finished summaries
   pages: write
   id-token: write
 concurrency: {group: site, cancel-in-progress: false}
@@ -27,10 +27,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Keep new summaries
         run: |
-          git diff --quiet -- data/summaries_ar.json && exit 0
+          git diff --quiet -- data/summaries.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Add Arabic summaries" -- data/summaries_ar.json
+          git commit -m "Add summaries" -- data/summaries.json
           git push
       - uses: actions/upload-pages-artifact@v3
         with: {path: output}

@@ -1,0 +1,175 @@
+{
+ "name": "Bahasa Indonesia",
+ "dir": "ltr",
+ "language": "Bahasa",
+ "title": "Radar Riset",
+ "papers": {
+  "other": "{n} artikel"
+ },
+ "headline": "{papers} dalam sepekan, {strong} di antaranya terdokumentasi baik",
+ "dek": "Setiap titik adalah artikel baru di bidang teknik industri.",
+ "dek_alert": "Artikel dengan peringatan: {n}.",
+ "dek_clear": "Pekan ini tidak ada artikel dengan peringatan.",
+ "key_high": "Dokumentasi kuat; makin dekat ke pusat, makin baik",
+ "key_rest": "Dokumentasi sedang atau lemah",
+ "key_alert": "Ada peringatan yang perlu diperiksa",
+ "radar_label": "Radar yang menempatkan artikel pekan ini menurut topik dan skor dokumentasi. Daftar lengkap ada di bawah.",
+ "radar_hint": "Tekan titik untuk melihat artikelnya, atau nama topik untuk menampilkan daftarnya.",
+ "score_line": "Skor dokumentasi {score}",
+ "start_h": "Mulai dari sini",
+ "start_p": "Artikel yang terdokumentasi baik dari berbagai topik, tanpa peringatan. Ringkasan ditulis oleh model AI hanya dari abstrak, jadi baca artikel aslinya sebelum mengutip.",
+ "no_summary": "Ringkasan dalam bahasa ini belum tersedia.",
+ "all_h": "Semua artikel pekan ini",
+ "search": "Cari judul dan jurnal",
+ "search_ph": "Contoh: scheduling",
+ "topic": "Topik",
+ "all_topics": "Semua topik",
+ "level": "Dokumentasi",
+ "level_any": "Semua",
+ "level_high": "Kuat (75 ke atas)",
+ "level_medium": "Sedang (50 sampai 74)",
+ "level_low": "Lemah (di bawah 50)",
+ "level_warned": "Ada peringatan atau catatan",
+ "sort": "Urutkan",
+ "sort_score": "Skor",
+ "sort_date": "Terbaru",
+ "none": "Tidak ada artikel yang cocok. Coba kata atau topik lain.",
+ "more": "Tampilkan lagi",
+ "new": "Baru",
+ "no_venue": "Penerbit tidak tercatat",
+ "why": "Mengapa skornya begini?",
+ "points": "{e} dari {m}",
+ "others": "dan {n} lainnya",
+ "other": "Lainnya",
+ "truth_h": "Skor mengukur dokumentasi, bukan kebenaran data",
+ "truth_p": "Kami menguji radar ini pada artikel lama yang nasibnya sudah diketahui, dari 2018 sampai 2024.",
+ "blind_h": "Skor tidak dapat mengungkap kecurangan",
+ "blind_p": "Artikel yang kemudian ditarik: {a}. Artikel biasa dari jurnal dan tahun yang sama: {b}. Skor rata-rata: {c} untuk yang ditarik dan {d} untuk yang biasa, hampir tidak berbeda.",
+ "blind_note": "Gunakan skor untuk mengurutkan bacaan. Skor melihat tempat terbit serta ada tidaknya abstrak, referensi, dan angka. Jangan menilai peneliti atau artikel hanya dari skor ini.",
+ "refs_h": "Referensi yang ditarik adalah sinyal lebih kuat",
+ "refs_p": "Persentase artikel yang mengutip dua atau lebih karya yang ditarik:",
+ "bar_retracted": "Artikel yang kemudian ditarik",
+ "bar_ordinary": "Artikel biasa dari jurnal yang sama",
+ "refs_note": "Ini alasan untuk memeriksa, bukan bukti pelanggaran. Sebagian besar artikel yang ditarik sama sekali tidak menunjukkan sinyal ini.",
+ "range": "Dari {start} sampai {end}",
+ "source": "Data dari {link}. Sebagian artikel baru muncul setelah beberapa hari, jadi radar selalu menampilkan sepekan terakhir. Judul artikel tetap dalam bahasa aslinya.",
+ "types": {
+  "article": "Artikel",
+  "review": "Tinjauan",
+  "preprint": "Pracetak",
+  "conference-paper": "Makalah konferensi"
+ },
+ "topics": {
+  "Digital Transformation in Industry": [
+   "Transformasi digital industri",
+   "Pabrik digital"
+  ],
+  "Additive Manufacturing and 3D Printing Technologies": [
+   "Manufaktur aditif dan cetak 3D",
+   "Cetak 3D"
+  ],
+  "Industrial Vision Systems and Defect Detection": [
+   "Visi industri dan deteksi cacat",
+   "Deteksi cacat"
+  ],
+  "Maritime Ports and Logistics": [
+   "Pelabuhan dan logistik maritim",
+   "Pelabuhan"
+  ],
+  "Transport and Logistics Innovations": [
+   "Inovasi transportasi dan logistik",
+   "Transportasi"
+  ],
+  "Vehicle Routing Optimization Methods": [
+   "Optimasi rute kendaraan",
+   "Rute"
+  ],
+  "Quality and Supply Management": [
+   "Manajemen mutu dan pasokan",
+   "Mutu"
+  ],
+  "Scheduling and Optimization Algorithms": [
+   "Penjadwalan dan algoritma optimasi",
+   "Penjadwalan"
+  ],
+  "Laser Material Processing Techniques": [
+   "Pemrosesan material dengan laser",
+   "Laser"
+  ],
+  "Manufacturing Process and Optimization": [
+   "Proses manufaktur dan optimasinya",
+   "Manufaktur"
+  ],
+  "Advanced Manufacturing and Logistics Optimization": [
+   "Optimasi gudang dan manufaktur maju",
+   "Gudang"
+  ],
+  "Advanced Surface Polishing Techniques": [
+   "Pemolesan permukaan",
+   "Pemolesan"
+  ],
+  "Advanced Machining and Optimization Techniques": [
+   "Pemesinan lanjut",
+   "Pemesinan"
+  ],
+  "Mining Techniques and Economics": [
+   "Teknik dan ekonomi pertambangan",
+   "Tambang"
+  ],
+  "Engineering Technology and Methodologies": [
+   "Teknologi dan metode rekayasa",
+   "Metode"
+  ],
+  "Diverse Industrial Engineering Technologies": [
+   "Beragam teknologi teknik industri",
+   "Beragam"
+  ],
+  "Material Properties and Processing": [
+   "Sifat dan pemrosesan material",
+   "Material"
+  ],
+  "Optimization and Packing Problems": [
+   "Masalah pengepakan dan optimasi",
+   "Pengepakan"
+  ],
+  "Sustainable Industrial Ecology": [
+   "Ekologi industri berkelanjutan",
+   "Keberlanjutan"
+  ],
+  "Flexible and Reconfigurable Manufacturing Systems": [
+   "Sistem manufaktur fleksibel",
+   "Fleksibel"
+  ],
+  "Assembly Line Balancing Optimization": [
+   "Penyeimbangan lini perakitan",
+   "Perakitan"
+  ]
+ },
+ "reasons": {
+  "published": "Terbit di jurnal atau konferensi",
+  "repository": "Di repositori terbuka, telaah sejawat tidak terlihat",
+  "venue_unknown": "Penerbit tidak jelas",
+  "indexed": "Jurnal dikenal di indeks independen",
+  "few_indexes": "Jurnal hanya ada di sedikit indeks",
+  "no_index": "Jurnal tidak ada di indeks yang kami periksa",
+  "abstract_full": "Abstrak lengkap",
+  "abstract_short": "Abstrak pendek",
+  "abstract_none": "Abstrak tidak tersedia",
+  "numbers": "Abstrak memuat hasil berupa angka",
+  "no_numbers": "Tidak ada hasil berupa angka di abstrak",
+  "method": "Metode disebutkan di abstrak",
+  "no_method": "Metode tidak jelas di abstrak",
+  "references": "Referensi tercatat: {n}",
+  "no_references": "Tidak ada referensi tercatat (mungkin data belum lengkap)",
+  "institution": "Institusi penulis diketahui",
+  "no_institution": "Institusi penulis tidak tercatat"
+ },
+ "alerts": {
+  "retracted": "Artikel ini telah ditarik",
+  "hijacked": "Jurnal ini diduga dibajak",
+  "tortured": "Frasa janggal: “{phrase}”, seharusnya “{normal}”",
+  "chatbot": "Sisa teks chatbot: “{phrase}”",
+  "cites_one": "Mengutip satu artikel yang ditarik",
+  "cites_many": "Artikel yang ditarik di antara referensinya: {n}"
+ }
+}
