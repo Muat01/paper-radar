@@ -1,8 +1,22 @@
 # Paper Radar
 
-**About 500 industrial engineering papers appear in a week. Which ones should you read first, and which need a second look?** Paper Radar collects them, scores how well each one is documented, inspects it with checks that journals and integrity groups use, and shows the result on a website in six languages: Arabic, English, German, Hindi, Indonesian and Russian.
+**Check your reference list before you submit, inspect any paper by DOI, and see which new industrial engineering papers to read first.**
+
+About 500 industrial engineering papers appear in a week. Which ones should you read first, and which need a second look? Paper Radar collects them, scores how well each one is documented, inspects it with checks that journals and integrity groups use, and shows the result on a website in six languages: Arabic, English, German, Hindi, Indonesian and Russian.
 
 ![A week of papers on the radar](docs/radar.png)
+
+## Check your own paper
+
+Three tools on the website run in the visitor's browser:
+
+| Tool | What it does |
+|---|---|
+| **Reference list** | Looks up every reference in OpenAlex and Crossref. It marks retracted papers, DOIs that belong to another paper, and references with no trace, such as those invented by chatbots |
+| **DOI** | Shows the inspection report of any paper in any field |
+| **Statistics and text** | Recalculates p values, and looks for tortured phrases and chatbot leftovers. This text is sent nowhere |
+
+"Not found" is not proof that a reference is fake. Books, reports and some journals are often missing from the databases. References without a DOI take about one second each, because Crossref asks for that pace.
 
 ## What the tests showed
 
@@ -32,7 +46,7 @@ Each paper gets a report with three possible results per check: fine, look, or u
 | Abstract | Length, results in numbers, method, reference count | Own checks |
 | Where it appeared | Journal or repository, independent indexes, institution | Own checks |
 
-**Check a text yourself.** The website also recalculates p values from tests such as `t(28) = 2.20, p = .036`, after the idea of [statcheck](https://pmc.ncbi.nlm.nih.gov/articles/PMC5101263). It runs in the browser and sends the text nowhere. The results are tested against SciPy.
+The p value check follows the idea of [statcheck](https://pmc.ncbi.nlm.nih.gov/articles/PMC5101263), and its results are tested against SciPy.
 
 These groups have not reviewed or endorsed this project.
 
@@ -69,6 +83,10 @@ python -m paper_radar --doi 10.1000/xyz  # inspect one paper; add --language ar 
 
 Copy `site/lang/en.json` to a new file named with the language code, such as `fr.json` or `tr.json`, and translate the values. Keep the words in braces, such as `{n}`. For right-to-left languages set `"dir": "rtl"`. The language then appears in the menu, and a test checks that no text is missing. The site opens in the visitor's browser language when it has it, otherwise in English.
 
+## Corrections
+
+Every report has a link to tell us about an error. If a report is wrong or unfair, open an issue. A paper can be taken off the site by adding its OpenAlex address, such as `"https://openalex.org/W123"`, to `data/hidden.json`.
+
 ## Limits
 
 - The score rewards indexed journals. A good paper in a small or new journal can score low.
@@ -88,7 +106,7 @@ Copy `site/lang/en.json` to a new file named with the language code, such as `fr
 | `paper_radar/` | Download, score and warnings, summaries, output |
 | `site/index.html` | The website |
 | `site/lang/` | One file per language |
-| `site/statcheck.js` | Recalculates p values in the browser |
+| `site/tools.js`, `site/statcheck.js` | The tools that run in the browser. Tests keep their verdicts equal to the Python ones |
 | `validate.py`, `results/` | The tests above |
 | `data/summaries.json` | Finished summaries |
 | `tests/` | Automatic checks |

@@ -1,5 +1,6 @@
 """Build the website for the last days, or inspect one paper with --doi."""
 import argparse
+import json
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -35,7 +36,8 @@ def main():
 
     end = date.today()
     start = end - timedelta(days=args.days - 1)
-    papers = build(openalex.fetch_window(start, end, args.subfield))
+    hidden = set(json.loads((report.ROOT / "data" / "hidden.json").read_text()))
+    papers = build(w for w in openalex.fetch_window(start, end, args.subfield) if w["id"] not in hidden)
     if not papers:
         raise SystemExit("No papers found, so the old site is kept.")
     reading_list = picks(papers)

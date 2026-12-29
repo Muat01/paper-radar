@@ -4,7 +4,8 @@ import json
 import shutil
 from pathlib import Path
 
-from .score import CHATBOT, TORTURED
+from .openalex import MIN_REFERENCES, STATEMENTS
+from .score import CHATBOT, METHOD, RECENT, RESULT_NUMBER, TORTURED, VENUE
 
 ROOT = Path(__file__).resolve().parent.parent
 LANG = ROOT / "site" / "lang"
@@ -26,18 +27,24 @@ def _script(path, name, data):
                     encoding="utf-8")
 
 
+def rules():
+    """What the browser needs to inspect a paper in the same way."""
+    return {"tortured": TORTURED, "chatbot": CHATBOT, "method": METHOD.pattern, "number": RESULT_NUMBER.pattern,
+            "recent": RECENT, "min_references": MIN_REFERENCES, "statements": STATEMENTS, "venue": sorted(VENUE)}
+
+
 def write_site(papers, reading_list, out, start, end):
     data = {
         "start": str(start), "end": str(end),
         "picks": [{"id": p["id"], "summary": p.get("summary", {})} for p in reading_list],
-        "phrases": {"tortured": TORTURED, "chatbot": CHATBOT},
+        "rules": rules(),
         "validation": json.loads(VALIDATION.read_text()) if VALIDATION.exists() else None,
         "papers": [{**{k: p[k] for k in SITE_FIELDS}, "authors": p["authors"][:4],
                     "more_authors": max(0, len(p["authors"]) - 4)} for p in papers],
     }
     _script(out / "papers.js", "RADAR", data)
     _script(out / "lang.js", "LANGS", languages())
-    for page in ("index.html", "statcheck.js"):
+    for page in ("index.html", "statcheck.js", "tools.js"):
         shutil.copy(ROOT / "site" / page, out / page)
 
 
@@ -48,7 +55,7 @@ def describe(paper, wanted, words):
 
 def as_text(paper, words):
     lines = [paper["title"], paper["link"], "",
-             f"{words['verdict'][paper['verdict']]}", words["score_line"].format(score=paper["score"]), ""]
+             words["checks"]["retracted"] if paper["retracted"] else words["verdict"][paper["verdict"]], words["score_line"].format(score=paper["score"]), ""]
     for group, title in words["groups"].items():
         lines.append(title)
         lines += [f"  [{words['status'][status]}] {words['checks'][code].format(**values)}"

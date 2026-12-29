@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paper Radar</title>
-<meta name="claude:search" content="A website in Arabic, English, German, Hindi, Indonesian and Russian that shows a week of new industrial engineering papers on a blue radar. The reader picks a language, opens a short reading list, then searches, filters and sorts all papers, reads an inspection report for each, and can paste a text to recheck its p values. Also called a paper radar, research digest or literature alert.">
+<meta name="claude:search" content="A website in Arabic, English, German, Hindi, Indonesian and Russian that shows a week of new industrial engineering papers on a blue radar. The reader picks a language, opens a short reading list, then searches, filters and sorts all papers, reads an inspection report for each, and can check a reference list, a DOI or a pasted text. Also called a paper radar, research digest or literature alert.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#14182b,#eceef4);--soft:light-dark(#555c74,#a9afc0);--rule:light-dark(#d5d9e6,#343947);--zone:light-dark(#eaf0ff,#1e2331);--blue:light-dark(#1b3fc4,#9db2ff);--hero:light-dark(#1b3fc4,#16309a);--text:"IBM Plex Sans","IBM Plex Sans Arabic","IBM Plex Sans Devanagari",Tahoma,sans-serif;--head:Alexandria,"IBM Plex Sans","IBM Plex Sans Devanagari",Tahoma,sans-serif;--yellow:#ffd43b;--red:light-dark(#c42b12,#ff8a70)}
@@ -32,12 +32,16 @@ h2{font-size:clamp(24px,3.4vw,34px)}p{margin:0;max-width:66ch}a{color:inherit}
 .hero p{font-size:17px}
 .key{margin-top:18px;display:grid;gap:6px;font-size:15px}
 .key b{font-weight:400}.key span{display:flex;align-items:baseline}.key i{flex:none;width:12px;height:12px;border-radius:50%;margin-inline-end:9px}
-#radar{display:block;width:100%;height:clamp(280px,48vw,570px);cursor:pointer;touch-action:manipulation}
+#radar{display:block;width:100%;height:clamp(280px,48vw,570px)}@media(max-width:480px){#radar{height:calc(100vw + 14px)}}#radar{;cursor:pointer;touch-action:manipulation}
 #radar text{font:600 13px var(--text);fill:#fff}
 #sweep{animation:spin 9s linear infinite;transform-box:view-box}
 @keyframes spin{to{transform:rotate(360deg)}}
 #hit{min-height:64px;padding:10px 14px;background:#0003;border-radius:6px;font-size:15px;line-height:1.5}
 #hit a{font-weight:600;color:#fff;text-underline-offset:4px}
+.cta{display:inline-flex;align-items:center;min-height:50px;margin-top:24px;padding:0 24px;border-radius:6px;background:var(--yellow);color:#14182b;font:700 17px var(--text);text-decoration:none}
+button.ghost{margin-top:10px;background:none;border:1px solid #fff9;color:#fff}
+#radar .side{paint-order:stroke;stroke:var(--hero);stroke-width:5px;stroke-linejoin:round}
+.play .dot{animation:pop .5s both;animation-delay:var(--at)}@keyframes pop{from{opacity:0;r:16px}}
 @media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="hero band">
@@ -51,12 +55,60 @@ h2{font-size:clamp(24px,3.4vw,34px)}p{margin:0;max-width:66ch}a{color:inherit}
       <span><i style="background:#fff9"></i><b data-w="key_rest"></b></span>
       <span><i style="background:#ff7a5c;border:2px solid #fff"></i><b data-w="key_alert"></b></span>
     </div>
+    <a class="cta" href="#check" data-w="hero_cta"></a>
   </div>
   <div>
     <svg id="radar" role="img"></svg>
     <div id="hit" aria-live="polite"></div>
+    <button id="replay" class="ghost" type="button" data-w="replay"></button>
   </div>
 </div></header>
+
+<main>
+<style>
+.check{background:var(--zone)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+.tabs button{background:none;border:1.5px solid var(--ink);color:var(--ink)}.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
+.check textarea,#doi{display:block;width:100%;margin:6px 0 12px;padding:14px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);unicode-bidi:plaintext;text-align:start}
+.check textarea{min-height:190px;resize:vertical}.check label{display:block;margin-top:18px}.eg{color:var(--soft)}
+#doi{direction:ltr}button:disabled{opacity:.6;cursor:progress}
+.say2{margin-top:18px;font-weight:600}
+.res{list-style:none;margin:14px 0 0;padding:0}.res li{padding:14px 0;border-top:1px solid var(--rule);display:grid;gap:4px}
+.res .ref{unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}.res strong{font-weight:600}.res .retracted strong,.res .mismatch strong,.res .missing strong,.res .bad,.res .gross{color:var(--red);font-weight:600}.res .found strong{color:var(--blue)}
+.res code{font:600 16px ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate;text-align:start}
+#paper .rep{background:var(--bg);margin-top:14px}#paper h3{font-size:19px;unicode-bidi:plaintext;text-align:start}
+</style>
+<section class="band check" id="check"><div class="in">
+  <h2 data-w="check_h"></h2>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-refs" aria-controls="p-refs" aria-selected="true" data-w="tab_refs"></button>
+    <button type="button" role="tab" id="t-doi" aria-controls="p-doi" aria-selected="false" data-w="tab_doi"></button>
+    <button type="button" role="tab" id="t-text" aria-controls="p-text" aria-selected="false" data-w="tab_text"></button>
+  </div>
+  <div role="tabpanel" id="p-refs" aria-labelledby="t-refs">
+    <p data-w="refs_in"></p>
+    <label for="refs"><b data-w="refs_label"></b> <span class="eg" data-for="refs" data-w="refs_example"></span></label>
+    <textarea id="refs" spellcheck="false">[1] Solomon, M. M. (1987). Algorithms for the vehicle routing and scheduling problems with time window constraints. Operations Research, 35(2), 254-265.
+[2] Abdel-Basset, M., Manogaran, G., &amp; Mohamed, M. (2018). Internet of Things (IoT) and its impact on supply chain: A framework for building smart, secure and efficient systems. Future Generation Computer Systems, 86, 614-628. https://doi.org/10.1016/j.future.2018.04.051
+[3] Example, A., &amp; Sample, B. (2021). Quantum-inspired kanban balancing for resilient ceramic supply networks. Journal of Industrial Flow Systems, 14(3), 201-219.</textarea>
+    <button id="run-refs" type="button" data-w="refs_button"></button>
+    <div class="say2" id="refs-say" aria-live="polite"></div><ul class="res" id="refs-out"></ul>
+  </div>
+  <div role="tabpanel" id="p-doi" aria-labelledby="t-doi" hidden>
+    <p data-w="doi_in"></p>
+    <label for="doi"><b data-w="doi_label"></b></label>
+    <input id="doi" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="10.1016/j.future.2018.04.051">
+    <button id="run-doi" type="button" data-w="doi_button"></button>
+    <div class="say2" id="doi-say" aria-live="polite"></div><div id="paper"></div>
+  </div>
+  <div role="tabpanel" id="p-text" aria-labelledby="t-text" hidden>
+    <p data-w="tool_p"></p>
+    <label for="text"><b data-w="tool_label"></b> <span class="eg" data-for="text" data-w="tool_example"></span></label>
+    <textarea id="text" spellcheck="false">The new layout reduced walking distance, t(28) = 2.20, p = .036. Shift had no clear effect, F(2, 57) = 1.10, p = .012. Defects depended on the line, χ2(3) = 11.90, p &lt; .01. We trained an irregular woodland model on colossal information.</textarea>
+    <button id="run" type="button" data-w="tool_button"></button>
+    <ul class="res" id="found" aria-live="polite"></ul>
+  </div>
+</div></section>
 
 <style>
 #picks{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
@@ -66,7 +118,6 @@ h2{font-size:clamp(24px,3.4vw,34px)}p{margin:0;max-width:66ch}a{color:inherit}
 #picks a{display:block;font-size:14px;line-height:1.5;color:var(--soft);unicode-bidi:plaintext;text-align:start;text-underline-offset:3px}
 @media(max-width:760px){#picks{grid-template-columns:minmax(0,1fr)}}
 </style>
-<main>
 <section class="band" id="start"><div class="in">
   <h2 data-w="start_h"></h2>
   <p style="color:var(--soft);margin-top:8px" data-w="start_p"></p>
@@ -110,7 +161,7 @@ button{min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(
 </div></section>
 
 <style>
-.truth{background:var(--zone)}
+
 .truth .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:26px}
 .truth h3{font-size:20px;margin-bottom:10px}
 .bar{margin-top:16px;font-size:15px}.bar div{display:flex;align-items:center;gap:12px}
@@ -121,7 +172,7 @@ button{min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(
 footer{background:var(--hero);color:#fff;font-size:15px}
 footer p+p{margin-top:8px}
 </style>
-<section class="band truth" id="method" hidden><div class="in">
+<section class="band truth" id="method" style="border-top:1px solid var(--rule)" hidden><div class="in">
   <h2 data-w="truth_h"></h2>
   <p style="margin-top:10px" data-w="truth_p"></p>
   <div class="two">
@@ -130,21 +181,6 @@ footer p+p{margin-top:8px}
     <div><h3 data-w="refs_h"></h3><p data-w="refs_p"></p><div id="bars"></div><div class="note" data-w="refs_note"></div></div>
   </div>
   <p class="wide" id="basis"></p>
-</div></section>
-
-<style>
-#text{display:block;width:100%;min-height:170px;margin:6px 0 12px;padding:14px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);resize:vertical;unicode-bidi:plaintext;text-align:start}
-#found{list-style:none;margin:20px 0 0;padding:0}#found li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-top:1px solid var(--rule)}
-#found code{font:600 16px ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate;text-align:start}#found .bad,#found .gross{color:var(--red);font-weight:600}
-@media(max-width:640px){#found li{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="check"><div class="in">
-  <h2 data-w="tool_h"></h2>
-  <p style="margin:10px 0 20px" data-w="tool_p"></p>
-  <label for="text"><b data-w="tool_label"></b> <span id="sample" style="color:var(--soft)" data-w="tool_example"></span></label>
-  <textarea id="text" spellcheck="false">The new layout reduced walking distance, t(28) = 2.20, p = .036. Shift had no clear effect, F(2, 57) = 1.10, p = .012. Defects depended on the line, χ2(3) = 11.90, p &lt; .01. We trained an irregular woodland model on colossal information.</textarea>
-  <button id="run" type="button" data-w="tool_button"></button>
-  <ul id="found" aria-live="polite"></ul>
 </div></section>
 </main>
 <footer class="band"><div class="in">
@@ -155,6 +191,7 @@ footer p+p{margin-top:8px}
 <script src="lang.js"></script>
 <script src="papers.js"></script>
 <script src="statcheck.js"></script>
+<script src="tools.js"></script>
 <script>
 {
 const D = window.RADAR, $ = id => document.getElementById(id);
@@ -178,21 +215,24 @@ const topics = Object.keys(totals).sort((a, b) => totals[b] - totals[a]);
 const sectors = topics.slice(0, 8), OTHER = "\u0000other";
 if (topics.length > 8) sectors.push(OTHER);
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-let dots = [], marked = null;
+const days = [...new Set(D.papers.map(p => p.date))].sort();
+let dots = [], marked = null, playing = 0;
 const colour = p => p.level === "alert" ? "#ff7a5c" : p.level === "high" ? "#ffd43b" : "#ffffff99";
 const draw = () => {
   const el = $("radar"), w = el.clientWidth, h = el.clientHeight;
   if (!w) return;
-  const R = Math.min(w / 2 - 86, h / 2 - 34), cx = w / 2, cy = h / 2, step = 2 * Math.PI / sectors.length;
+  // On a phone the circle fills the width and side labels sit on its edge.
+  const phone = w < 430, R = phone ? w / 2 - 4 : Math.min(w / 2 - 86, h / 2 - 34), cx = w / 2, cy = h / 2, step = 2 * Math.PI / sectors.length;
   const at = (a, r) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   let s = [1, .75, .5, .25].map(k => `<circle cx="${cx}" cy="${cy}" r="${R * k}" fill="${k === 1 ? "#ffffff14" : "none"}" stroke="#ffffff55"/>`).join("");
   const [tx, ty] = at(-.55, R);
   s += `<path id="sweep" style="transform-origin:${cx}px ${cy}px" d="M${cx} ${cy}L${tx} ${ty}A${R} ${R} 0 0 1 ${cx + R} ${cy}Z" fill="#ffffff1c"/>`;
+  let names = "";
   sectors.forEach((t, i) => {
-    const a = i * step - Math.PI / 2, [x, y] = at(a, R), m = a + step / 2, [lx, ly] = at(m, R + 12), c = Math.cos(m);
+    const a = i * step - Math.PI / 2, [x, y] = at(a, R), m = a + step / 2, [lx, ly] = at(m, R + (phone && Math.abs(Math.cos(m)) > .5 ? -6 : 12)), c = Math.cos(m);
     // "start" is the right edge of the text in Arabic and the left edge elsewhere.
-    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ffffff40"/>
-      <text data-t="${esc(t)}" x="${lx}" y="${ly + 5 + 7 * Math.sin(m)}" direction="${W.dir}" text-anchor="${Math.abs(c) < .25 ? "middle" : (c > 0) === (W.dir === "ltr") ? "start" : "end"}">${esc(t === OTHER ? W.other : short(t))}</text>`;
+    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ffffff40"/>`;
+    names += `<text class="side" data-t="${esc(t)}" x="${lx}" y="${ly + 5 + 7 * Math.sin(m)}" direction="${W.dir}" text-anchor="${Math.abs(c) < .25 ? "middle" : (c > 0) === (W.dir === "ltr") ? "start" : "end"}">${esc(t === OTHER ? W.other : short(t))}</text>`;
   });
   dots = D.papers.map(p => {
     const i = sectors.includes(p.topic) ? sectors.indexOf(p.topic) : sectors.length - 1, q = hash(p.id);
@@ -201,11 +241,16 @@ const draw = () => {
     const [x, y] = at(a, r);
     return {p, x, y};
   });
-  const size = w < 420 ? 2.3 : 3.6, rank = {low: 0, medium: 1, high: 2, alert: 3};
-  s += [...dots].sort((a, b) => rank[a.p.level] - rank[b.p.level]).map(d => `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.p.level === "alert" ? size + 2 : size}" fill="${colour(d.p)}"${d.p.level === "alert" ? ' stroke="#fff" stroke-width="2"' : ""}/>`).join("");
+  const size = phone ? 2.8 : 3.6, rank = {low: 0, medium: 1, high: 2, alert: 3};
+  s += [...dots].sort((a, b) => rank[a.p.level] - rank[b.p.level]).map(d => `<circle class="dot" style="--at:${(days.indexOf(d.p.date) * .9 + hash(d.p.id) % 700 / 1000).toFixed(2)}s" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.p.level === "alert" ? size + 2 : size}" fill="${colour(d.p)}"${d.p.level === "alert" ? ' stroke="#fff" stroke-width="2"' : ""}/>`).join("");
   const m = dots.find(d => d.p === marked);
   if (m) s += `<circle cx="${m.x}" cy="${m.y}" r="${size + 6}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
-  el.innerHTML = s;
+  el.innerHTML = s + names;
+  // Move any label that would leave the picture back inside.
+  el.querySelectorAll(".side").forEach(t => {
+    const b = t.getBBox(), dx = Math.max(2 - b.x, 0) + Math.min(w - 2 - b.x - b.width, 0);
+    if (dx) t.setAttribute("x", +t.getAttribute("x") + dx);
+  });
 };
 $("radar").addEventListener("click", e => {
   const t = e.target.dataset?.t;
@@ -213,11 +258,25 @@ $("radar").addEventListener("click", e => {
   const b = $("radar").getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
   const near = dots.reduce((a, d) => { const k = Math.hypot(d.x - x, d.y - y); return k < a.k ? {k, d} : a; }, {k: 26});
   if (!near.d) return;
+  clearInterval(playing); $("radar").classList.remove("play");
   marked = near.d.p; draw(); caption();
 });
 const caption = () => $("hit").innerHTML = marked
   ? `<a href="${url(marked.link)}"><bdi>${esc(marked.title)}</bdi></a><br>${esc(word("score_line", {score: marked.score}))} · ${esc(long(marked.topic))}`
   : esc(W.radar_hint);
+$("replay").addEventListener("click", () => {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  clearInterval(playing);
+  marked = null; draw();
+  $("radar").classList.remove("play"); void $("radar").getBoundingClientRect(); $("radar").classList.add("play");
+  let day = 0;
+  const step = () => {
+    if (day === days.length) { clearInterval(playing); $("radar").classList.remove("play"); caption(); return; }
+    const upTo = D.papers.filter(p => p.date <= days[day]).length;
+    $("hit").innerHTML = `<bdi>${esc(days[day++])}</bdi> · ${esc(count(upTo))}`;
+  };
+  step(); playing = setInterval(step, 900);
+});
 const seeRadar = new ResizeObserver(draw); seeRadar.observe($("radar"));
 
 // Reading list
@@ -238,11 +297,15 @@ const seen = old && new Set(old);
 // List
 let shown = 25;
 const MARK = {ok: "✓", look: "!", unknown: "?"}, groups = Object.keys(LANGS.en.groups);
+const ISSUES = "https://github.com/Muat01/paper-radar/issues/new";
+const sayOf = p => p.report.some(x => x[2] === "retracted") ? W.checks.retracted : W.verdict[p.verdict];
+const reportOf = p => `<div class="rep">${groups.map(g => `<div><h4>${esc(W.groups[g])}</h4>${p.report.filter(x => x[0] === g).map(([, s, c, v]) => `<div class="${s}${g === "notices" || g === "references" ? "" : " minor"}"><b role="img" aria-label="${esc(W.status[s])}" title="${esc(W.status[s])}">${MARK[s]}</b><span>${esc(fill(W.checks[c], v))}</span></div>`).join("")}</div>`).join("")}</div>
+  <p class="meta"><a href="${ISSUES}?title=${encodeURIComponent("Report error: " + p.title.slice(0, 90))}&amp;body=${encodeURIComponent(`Paper: ${p.link}\nOpenAlex: ${p.id}\n\nWhat is wrong:\n`)}">${esc(W.report_error)}</a></p>`;
 const row = p => `<li><div class="num">${p.score}<span><i style="width:${p.score}%"></i></span></div><div>
   <a class="ttl" href="${url(p.link)}">${esc(p.title)}</a>
-  <div class="meta">${seen && !seen.has(p.id) ? '<span class="new">${esc(W.new)}</span>' : ""}<bdi>${esc(p.venue || W.no_venue)}</bdi> · ${esc(type(p.type))} · <bdi class="day">${esc(p.date)}</bdi></div>
-  <div class="say ${p.verdict}">${esc(W.verdict[p.verdict])}</div>
-  <details><summary>${esc(W.report)}</summary><div class="rep">${groups.map(g => `<div><h4>${esc(W.groups[g])}</h4>${p.report.filter(x => x[0] === g).map(([, s, c, v]) => `<div class="${s}${g === "notices" || g === "references" ? "" : " minor"}"><b role="img" aria-label="${esc(W.status[s])}" title="${esc(W.status[s])}">${MARK[s]}</b><span>${esc(fill(W.checks[c], v))}</span></div>`).join("")}</div>`).join("")}</div>
+  <div class="meta">${seen && !seen.has(p.id) ? `<span class="new">${esc(W.new)}</span>` : ""}<bdi>${esc(p.venue || W.no_venue)}</bdi> · ${esc(type(p.type))} · <bdi class="day">${esc(p.date)}</bdi></div>
+  <div class="say ${p.verdict}">${esc(sayOf(p))}</div>
+  <details><summary>${esc(W.report)}</summary>${reportOf(p)}
   <div class="meta">${esc(long(p.topic))}${p.authors.length ? ` · <bdi>${esc(p.authors.join(", "))}</bdi>${p.more_authors ? ` ${esc(word("others", {n: p.more_authors}))}` : ""}` : ""}</div></details></div></li>`;
 const render = () => {
   const q = $("q").value.trim().toLowerCase(), t = $("topic").value, l = $("level").value;
@@ -272,8 +335,8 @@ const evidence = () => {
 // Check a pasted text
 const inspectText = () => {
   const text = $("text").value, low = text.toLowerCase().replace(/\s+/g, " ");
-  const phrases = [...Object.entries(D.phrases.tortured).filter(([k]) => low.includes(k)).map(([phrase, normal]) => [phrase, fill(W.checks.tortured, {phrase, normal})]),
-    ...D.phrases.chatbot.filter(k => low.includes(k)).map(phrase => [phrase, fill(W.checks.chatbot, {phrase})])];
+  const phrases = [...Object.entries(D.rules.tortured).filter(([k]) => low.includes(k)).map(([phrase, normal]) => [phrase, fill(W.checks.tortured, {phrase, normal})]),
+    ...D.rules.chatbot.filter(k => low.includes(k)).map(phrase => [phrase, fill(W.checks.chatbot, {phrase})])];
   const show = p => p < .001 ? "p < .001" : "p = " + p.toFixed(3).replace(/^0/, "");
   const tests = Statcheck.check(text);
   const line = (code, words, kind) => `<li>${code ? `<code>${esc(code)}</code>` : ""}<span class="${kind}">${esc(words)}</span></li>`;
@@ -282,8 +345,50 @@ const inspectText = () => {
     + (tests.some(t => t.result !== "ok") ? line("", W.tool_note, "") : "");
 };
 $("run").addEventListener("click", inspectText);
-const sample = $("text").value;
-$("text").addEventListener("input", () => $("sample").hidden = $("text").value !== sample);
+document.querySelectorAll(".eg").forEach(e => { const box = $(e.dataset.for), sample = box.value; box.addEventListener("input", () => e.hidden = box.value !== sample); });
+
+// Tabs
+const tabs = ["refs", "doi", "text"];
+const openTab = k => tabs.forEach(t => { $("t-" + t).setAttribute("aria-selected", t === k); $("t-" + t).tabIndex = t === k ? 0 : -1; $("p-" + t).hidden = t !== k; });
+tabs.forEach((k, i) => {
+  $("t-" + k).addEventListener("click", () => openTab(k));
+  $("t-" + k).addEventListener("keydown", e => {
+    const move = {ArrowRight: W.dir === "rtl" ? -1 : 1, ArrowLeft: W.dir === "rtl" ? 1 : -1}[e.key];
+    if (move) { const next = tabs[(i + move + 3) % 3]; openTab(next); $("t-" + next).focus(); }
+  });
+});
+openTab("refs");
+
+// References and DOI: the last result is kept so that a language change can redraw it
+let refRows = null, paper = null, refSay = null, doiSay = null;
+const ORDER = ["retracted", "mismatch", "missing", "found"];
+const showRefs = () => {
+  $("refs-say").textContent = refSay ? word(...refSay) : "";
+  $("refs-out").innerHTML = (refRows || []).map((r, i) => [r, i]).sort((a, b) => ORDER.indexOf(a[0].result) - ORDER.indexOf(b[0].result) || a[1] - b[1])
+    .map(([r]) => `<li class="${r.result}"><strong>${esc(word("ref_" + r.result, {title: "\u2068" + r.title + "\u2069"}))}</strong>${r.retracted ? `<strong>${esc(W.ref_retracted)}</strong>` : ""}<span class="ref">${esc(r.reference)}</span>${r.link ? `<a class="ref" href="${url(r.link)}">${esc(r.link)}</a>` : ""}</li>`).join("");
+};
+const showPaper = () => {
+  $("doi-say").textContent = doiSay ? word(doiSay) : "";
+  $("paper").innerHTML = paper ? `<h3><a href="${url(paper.link)}">${esc(paper.title)}</a></h3><div class="meta"><bdi>${esc(paper.venue || W.no_venue)}</bdi> · <bdi>${esc(paper.year)}</bdi> · ${esc(word("score_line", {score: paper.score}))}</div><div class="say ${paper.verdict}">${esc(sayOf(paper))}</div>${reportOf(paper)}` : "";
+};
+const problem = e => ["limit", "offline"].includes(e.message) ? e.message : "offline";
+$("run-refs").addEventListener("click", async () => {
+  const button = $("run-refs"); button.disabled = true; refRows = null; refSay = ["busy"]; showRefs();
+  try {
+    refRows = await Tools.references($("refs").value, (n, m) => { refSay = ["progress", {n: num(n), m: num(m)}]; $("refs-say").textContent = word(...refSay); });
+    const c = k => refRows.filter(r => r.result === k).length;
+    refSay = ["ref_summary", {a: num(refRows.filter(r => r.result === "retracted" || r.retracted).length), b: num(c("mismatch") + c("missing")), c: num(c("found"))}];
+  } catch (e) { refSay = [problem(e)]; }
+  button.disabled = false; showRefs();
+});
+const runDoi = async () => {
+  const button = $("run-doi"); if (button.disabled) return;
+  button.disabled = true; paper = null; doiSay = "busy"; showPaper();
+  try { paper = await Tools.byDoi($("doi").value, D.rules); doiSay = paper ? null : "doi_none"; } catch (e) { doiSay = problem(e); }
+  button.disabled = false; showPaper();
+};
+$("run-doi").addEventListener("click", runDoi);
+$("doi").addEventListener("keydown", e => { if (e.key === "Enter") runDoi(); });
 
 // Language
 const setLanguage = c => {
@@ -306,7 +411,7 @@ const setLanguage = c => {
   const more = [["INSPECT-SR", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12424918.3"], ["COPE", "https://publicationethics.org/node/39471"], ["Problematic Paper Screener", "https://www.irit.fr/~Guillaume.Cabanac/problematic-paper-screener"], ["statcheck", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5101263"]];
   $("basis").innerHTML = fill(esc(W.basis), {links: more.map(([t, u]) => `<a href="${u}"><bdi>${t}</bdi></a>`).join(c === "ar" ? "، " : ", ")});
   $("lang").value = c;
-  draw(); caption(); showPicks(); render(); evidence(); inspectText();
+  draw(); caption(); showPicks(); render(); evidence(); inspectText(); showRefs(); showPaper();
 };
 $("lang").innerHTML = codes.map(c => `<option value="${c}">${esc(LANGS[c].name)}</option>`).join("");
 $("lang").addEventListener("input", e => {
