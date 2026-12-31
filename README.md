@@ -94,6 +94,15 @@ python -m paper_radar --doi 10.1000/xyz  # inspect one paper; add --language ar 
 | `ANTHROPIC_API_KEY` | Optional and paid. Writes the flow diagrams for new picks in every site language. Without it, new picks show their report ring and keywords instead |
 | `--days 14` | Longer window |
 
+### Add flow diagrams by hand
+
+```bash
+python -m paper_radar --days 4 --todo todo.json    # one new paper per branch, with its abstract
+python -m paper_radar --add todo.json diagrams.json
+```
+
+`diagrams.json` has the same shape as `data/summaries.json`. The second command stores nothing unless every diagram has four boxes in every language, and every number in it is in the paper. A weekly Claude task does this for the project.
+
 ## Put it online
 
 1. Make the repository public.

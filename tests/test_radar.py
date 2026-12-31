@@ -144,6 +144,19 @@ def test_a_figure_must_be_in_the_abstract(monkeypatch, figure, accepted):
             summaries.ask(paper(), ["en", "ar"], "key")
 
 
+def test_finished_diagrams_are_checked_before_they_are_stored(tmp_path, monkeypatch):
+    monkeypatch.setattr(summaries, "STORE", tmp_path / "s.json")
+    todo = [{"id": "W1", "title": "Mills", "abstract": "We cut energy cost by 14.19% in 30 orders."}]
+    good = {"figure": "14.19%", "flow": {c: ["Why?", "A method", "less cost, 14,19 %", "Only ३० orders"] for c in report.languages()}}
+    for bad in ({**good, "figure": "15%"}, {**good, "flow": {"en": good["flow"]["en"]}},
+                {**good, "flow": {**good["flow"], "de": ["a", "b", "c"]}},
+                {**good, "flow": {**good["flow"], "de": ["a", "b", "c", "99 orders"]}}):
+        assert summaries.accept(todo, {"W1": bad})
+    assert summaries.accept(todo, {"W2": good}) and summaries.accept(todo, {})
+    assert summaries.load() == {}
+    assert summaries.accept(todo, {"W1": good}) == [] and set(summaries.load()) == {"W1"}
+
+
 def test_stored_diagrams_are_complete():
     for entry in summaries.load().values():
         assert set(entry["flow"]) == set(report.languages())

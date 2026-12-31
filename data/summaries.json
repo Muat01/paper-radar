@@ -670,5 +670,383 @@
     "प्रारंभिक अध्ययन; पुनर्प्राप्त सामग्री बढ़ने पर ताँबे का रिसाव बढ़ा"
    ]
   }
+ },
+ "https://openalex.org/W7255055772": {
+  "by": "Claude",
+  "figure": "88.64%",
+  "flow": {
+   "ar": [
+    "كيف تؤثر شدة الإضاءة ولونها معًا على يقظة الطيار؟",
+    "طيران محاكى تحت 4 شدات و3 ألوان للإضاءة، مع قياس العين والنبض والدماغ والوجه",
+    "دقة النموذج في تقدير اليقظة، والشدة أثرت أساسًا على اليقظة الذاتية وتعابير الوجه",
+    "التجربة في محاكاة طيران، لا في رحلات حقيقية"
+   ],
+   "de": [
+    "Wie wirken Helligkeit und Lichtfarbe zusammen auf die Wachsamkeit im Flug?",
+    "Simulierte Flüge mit 4 Helligkeiten und 3 Lichtfarben; Augen, Puls, Gehirn und Gesicht gemessen",
+    "Genauigkeit des Modells; die Helligkeit veränderte vor allem empfundene Wachsamkeit und Mimik",
+    "Im Simulator geprüft, nicht auf echten Flügen"
+   ],
+   "en": [
+    "How do brightness and light colour together affect a pilot's vigilance?",
+    "Simulated flights under 4 brightness and 3 colour levels, tracking eyes, pulse, brain and face",
+    "model accuracy in rating vigilance; brightness mainly changed felt vigilance and facial expressions",
+    "Tested in simulated flight, not on real flights"
+   ],
+   "hi": [
+    "रोशनी की तीव्रता और रंग मिलकर पायलट की सतर्कता पर क्या असर डालते हैं?",
+    "4 तीव्रताओं और 3 रंगों में कृत्रिम उड़ान; आँख, नाड़ी, मस्तिष्क और चेहरे का मापन",
+    "मॉडल की सटीकता; तीव्रता ने मुख्यतः महसूस की गई सतर्कता और चेहरे के भाव बदले",
+    "परीक्षण कृत्रिम उड़ान में हुआ, असली उड़ानों में नहीं"
+   ],
+   "id": [
+    "Bagaimana terang dan warna cahaya bersama-sama memengaruhi kewaspadaan pilot?",
+    "Penerbangan simulasi dengan 4 tingkat terang dan 3 warna, merekam mata, nadi, otak, dan wajah",
+    "akurasi model menilai kewaspadaan; terang terutama mengubah kewaspadaan yang dirasakan dan ekspresi wajah",
+    "Diuji dalam simulasi, bukan penerbangan nyata"
+   ],
+   "ru": [
+    "Как яркость и цвет света вместе влияют на бдительность пилота?",
+    "Имитация полёта при 4 уровнях яркости и 3 оттенках; измеряли глаза, пульс, мозг и лицо",
+    "точность модели; яркость меняла прежде всего ощущаемую бдительность и мимику",
+    "Проверено в имитации, а не в реальных полётах"
+   ]
+  }
+ },
+ "https://openalex.org/W7255093919": {
+  "by": "Claude",
+  "figure": "5.1%",
+  "flow": {
+   "ar": [
+    "هل يصلح زيت جوز الهند سائل قطع بديلًا إذا أضيفت له جسيمات نانوية؟",
+    "تفريز فولاذ برذاذ قليل من الزيت مع ثلاثة تراكيز من الجرافين وأكسيد التيتانيوم",
+    "زيادة في التوصيل الحراري عند أفضل تركيز، مع حرارة وتآكل أقل من القطع الجاف",
+    "التركيز الأعلى تكتّل وأضعف الأداء، وآلية التحسن مستنتجة لا مقيسة"
+   ],
+   "de": [
+    "Kann Kokosöl mit Nanopartikeln übliche Kühlschmierstoffe ersetzen?",
+    "Fräsen von Stahl mit feinem Ölnebel und drei Dosen Graphen und Titandioxid",
+    "mehr Wärmeleitfähigkeit bei der besten Dosis, weniger Hitze und Verschleiß als beim Trockenschnitt",
+    "Die höchste Dosis verklumpte; der Wirkmechanismus ist erschlossen, nicht gemessen"
+   ],
+   "en": [
+    "Can coconut oil replace usual cutting fluids if nanoparticles are added?",
+    "Milling steel with a fine oil mist holding three doses of graphene and titanium dioxide",
+    "more thermal conductivity at the best dose, with less heat and wear than dry cutting",
+    "The highest dose clumped and did worse; the mechanism is inferred, not measured"
+   ],
+   "hi": [
+    "क्या नैनोकण मिला नारियल तेल सामान्य कटिंग द्रव की जगह ले सकता है?",
+    "तेल की महीन फुहार और ग्राफीन व टाइटेनियम डाइऑक्साइड की तीन मात्राओं के साथ स्टील की मिलिंग",
+    "अधिक ऊष्मा चालकता सबसे अच्छी मात्रा पर; सूखी कटिंग से कम गर्मी और घिसाव",
+    "सबसे अधिक मात्रा में गुच्छे बने और प्रदर्शन घटा; कारण अनुमानित है, मापा नहीं गया"
+   ],
+   "id": [
+    "Bisakah minyak kelapa menggantikan cairan pemotongan biasa jika diberi nanopartikel?",
+    "Frais baja dengan kabut minyak tipis berisi tiga dosis grafena dan titanium dioksida",
+    "konduktivitas termal lebih tinggi pada dosis terbaik, dengan panas dan keausan lebih rendah daripada pemotongan kering",
+    "Dosis tertinggi menggumpal dan hasilnya turun; mekanismenya disimpulkan, tidak diukur"
+   ],
+   "ru": [
+    "Может ли кокосовое масло с наночастицами заменить обычные смазочно-охлаждающие жидкости?",
+    "Фрезерование стали с масляным туманом и тремя дозами графена и диоксида титана",
+    "выше теплопроводность при лучшей дозе; нагрев и износ меньше, чем при сухом резании",
+    "Наибольшая доза слиплась и ухудшила результат; механизм предположен, а не измерен"
+   ]
+  }
+ },
+ "https://openalex.org/W7255071525": {
+  "by": "Claude",
+  "figure": "8.03%",
+  "flow": {
+   "ar": [
+    "كيف تخطط مسارات الشاحنات الكهربائية وشحنها إذا تغيّر الطلب وسعر الكهرباء؟",
+    "نموذج يسمح بالشحن الجزئي، تحله خوارزمية بحث محسّنة",
+    "أقل في كلفة التوصيل عند السماح بالشحن الجزئي، في دراسة حالة بمدينة شينغتاي",
+    "رقم التوفير من مدينة واحدة، ومطابقة الحل الأمثل فُحصت على حالات صغيرة فقط"
+   ],
+   "de": [
+    "Wie plant man Routen und Laden von E-Lieferwagen bei schwankender Nachfrage und Strompreisen?",
+    "Ein Modell mit Teilladung, gelöst mit einem verbesserten Suchverfahren",
+    "weniger Lieferkosten durch Teilladung, in einer Fallstudie in Xingtai",
+    "Die Ersparnis stammt aus einer Stadt; optimale Kosten nur an sehr kleinen Fällen bestätigt"
+   ],
+   "en": [
+    "How to plan electric delivery routes and charging when demand and power prices change?",
+    "A model that allows partial charging, solved by an improved search algorithm",
+    "lower delivery cost with partial charging, in a case study in Xingtai",
+    "The saving comes from one city, and optimal costs were only confirmed on tiny cases"
+   ],
+   "hi": [
+    "माँग और बिजली के दाम बदलें तो इलेक्ट्रिक वाहनों के मार्ग और चार्जिंग कैसे तय हों?",
+    "आंशिक चार्जिंग की अनुमति देने वाला मॉडल, जिसे बेहतर खोज एल्गोरिद्म हल करता है",
+    "कम डिलीवरी लागत आंशिक चार्जिंग से, शिंगताई शहर के अध्ययन में",
+    "बचत एक ही शहर की है; सर्वोत्तम लागत केवल बहुत छोटे मामलों में जाँची गई"
+   ],
+   "id": [
+    "Bagaimana merencanakan rute dan pengisian kendaraan listrik saat permintaan dan tarif listrik berubah?",
+    "Model yang mengizinkan pengisian sebagian, diselesaikan dengan algoritma pencarian yang disempurnakan",
+    "biaya pengiriman lebih rendah dengan pengisian sebagian, pada studi kasus di Xingtai",
+    "Penghematan berasal dari satu kota; biaya optimal hanya dipastikan pada kasus sangat kecil"
+   ],
+   "ru": [
+    "Как планировать маршруты и зарядку электромобилей, когда меняются спрос и цена энергии?",
+    "Модель с частичной зарядкой, которую решает улучшенный алгоритм поиска",
+    "ниже затраты на доставку при частичной зарядке, пример города Синтай",
+    "Экономия получена в одном городе; оптимальность подтверждена лишь на очень малых задачах"
+   ]
+  }
+ },
+ "https://openalex.org/W7251685378": {
+  "by": "Claude",
+  "figure": "96.0%",
+  "flow": {
+   "ar": [
+    "كيف يطير فريق طائرات مسيّرة بين العوائق دون تصادم؟",
+    "كل طائرة تحسب المسافات بدقة وتزيد وزن الأمان كلما اقترب العائق",
+    "من المهام اكتملت دون تلامس في بيئات عشوائية، مقابل 83.3% لمرشح الحواجز",
+    "محاكاة فقط، والطائرات توقفت أمام فتحات عرضها 3 إلى 5 أمتار"
+   ],
+   "de": [
+    "Wie fliegt ein Drohnenteam ohne Kollision zwischen Hindernissen?",
+    "Jede Drohne berechnet exakte Abstände und gewichtet Sicherheit stärker, je näher ein Hindernis ist",
+    "der Missionen ohne Berührung in zufälligen Umgebungen, gegenüber 83,3 % beim Barrierefilter",
+    "Nur Simulation; vor 3 bis 5 m breiten Lücken blieben die Drohnen stehen"
+   ],
+   "en": [
+    "How can a team of drones fly among obstacles without collisions?",
+    "Each drone computes exact distances and weighs safety more as obstacles get closer",
+    "of missions finished without contact in random layouts, against 83.3% for a barrier filter",
+    "Simulation only, and the drones stalled at gaps 3 to 5 m wide"
+   ],
+   "hi": [
+    "ड्रोनों का दल बाधाओं के बीच बिना टकराए कैसे उड़े?",
+    "हर ड्रोन सटीक दूरी निकालता है और बाधा पास आने पर सुरक्षा को अधिक महत्व देता है",
+    "अभियान बिना संपर्क पूरे हुए, यादृच्छिक परिवेश में; बैरियर फ़िल्टर में 83.3%",
+    "केवल सिमुलेशन; 3 से 5 मीटर चौड़े रास्तों के सामने ड्रोन रुक गए"
+   ],
+   "id": [
+    "Bagaimana tim drone terbang di antara rintangan tanpa tabrakan?",
+    "Setiap drone menghitung jarak secara eksak dan mengutamakan keselamatan saat rintangan mendekat",
+    "misi selesai tanpa sentuhan pada tata letak acak, dibanding 83,3% untuk filter penghalang",
+    "Hanya simulasi, dan drone berhenti di depan celah selebar 3 sampai 5 m"
+   ],
+   "ru": [
+    "Как группе дронов летать среди препятствий без столкновений?",
+    "Каждый дрон точно считает расстояния и усиливает вес безопасности вблизи препятствий",
+    "миссий завершены без касаний в случайных средах против 83,3% у барьерного фильтра",
+    "Только моделирование; дроны застревали перед проходами шириной от 3 до 5 м"
+   ]
+  }
+ },
+ "https://openalex.org/W7255096691": {
+  "by": "Claude",
+  "figure": "0.835",
+  "flow": {
+   "ar": [
+    "كيف يؤثر العامل البشري والسلوك على الاستدامة في تخطيط البناء بالسعودية؟",
+    "استبيان لـ 80 ممارسًا، وتحليل يقارن الأهمية المتصوَّرة بالتأثير الفعلي في النظام",
+    "مؤشر أهمية تنسيق الفريق، وهو الأعلى بين العوامل البشرية، لكن الأعلى تقييمًا ليس دائمًا المحرك الأساسي",
+    "عينة صغيرة في وقت واحد، فالنتائج استكشافية ولا تثبت سببًا"
+   ],
+   "de": [
+    "Wie prägen Menschen und Verhalten die Nachhaltigkeit der Bauplanung in Saudi-Arabien?",
+    "Umfrage unter 80 Fachleuten; Vergleich von empfundener Bedeutung und Einfluss im System",
+    "Bedeutungsindex der Teamkoordination, höchster menschlicher Faktor; hoch bewertet heißt aber nicht treibend",
+    "Kleine einmalige Stichprobe, daher nur explorativ und kein Beleg für Ursachen"
+   ],
+   "en": [
+    "How do people and behaviour shape sustainability in Saudi construction planning?",
+    "A survey of 80 practitioners, comparing perceived importance with influence inside the system",
+    "importance index of team coordination, the top human factor; yet top ratings are not always the drivers",
+    "A small one-time sample, so the findings are exploratory and show no cause"
+   ],
+   "hi": [
+    "सऊदी निर्माण योजना में लोग और व्यवहार स्थिरता को कैसे प्रभावित करते हैं?",
+    "80 पेशेवरों का सर्वेक्षण; महसूस किए गए महत्व और तंत्र में प्रभाव की तुलना",
+    "टीम समन्वय का महत्व सूचकांक, मानवीय कारकों में सबसे ऊँचा; पर ऊँची रेटिंग हमेशा मूल कारक नहीं",
+    "छोटा, एक बार का नमूना; निष्कर्ष प्रारंभिक हैं और कारण सिद्ध नहीं करते"
+   ],
+   "id": [
+    "Bagaimana faktor manusia dan perilaku memengaruhi keberlanjutan perencanaan konstruksi di Arab Saudi?",
+    "Survei 80 praktisi, membandingkan kepentingan yang dirasakan dengan pengaruh dalam sistem",
+    "indeks kepentingan koordinasi tim, faktor manusia tertinggi; namun nilai tertinggi tidak selalu penggerak utama",
+    "Sampel kecil satu waktu, jadi temuan bersifat eksploratif dan tidak membuktikan sebab"
+   ],
+   "ru": [
+    "Как люди и поведение влияют на устойчивость планирования строительства в Саудовской Аравии?",
+    "Опрос 80 специалистов; сравнение воспринимаемой важности и влияния внутри системы",
+    "индекс важности координации команды, высший среди человеческих факторов; но высокая оценка не всегда означает движущую силу",
+    "Малая разовая выборка: выводы предварительные и не доказывают причину"
+   ]
+  }
+ },
+ "https://openalex.org/W7236385121": {
+  "by": "Claude",
+  "figure": "97.30%",
+  "flow": {
+   "ar": [
+    "كيف تُكشف عيوب سطح شرائح الفولاذ الخفية وسط خلفية مشوشة؟",
+    "شبكة خفيفة تدمج ملامح الصورة الدقيقة والعامة وتركز على مناطق العيب",
+    "متوسط دقة الكشف (mAP)، أعلى بـ 21.60 نقطة من الشبكة الأساسية",
+    "الملخص يذكر نتيجة مجموعة بيانات واحدة، ولا يذكر تجربة في مصنع"
+   ],
+   "de": [
+    "Wie findet man schwache Oberflächenfehler auf Bandstahl vor unruhigem Hintergrund?",
+    "Ein leichtes Netz, das feine und grobe Bildmerkmale verbindet und Fehlerbereiche betont",
+    "Erkennungswert (mAP), 21,60 Punkte über dem Ausgangsnetz",
+    "Der Abstract nennt nur einen Datensatz und keinen Test im Werk"
+   ],
+   "en": [
+    "How to spot faint surface defects on strip steel against a messy background?",
+    "A light network that merges fine and broad image features and focuses on defect areas",
+    "detection score (mAP), 21.60 points above the baseline network",
+    "The abstract reports one dataset and mentions no factory trial"
+   ],
+   "hi": [
+    "जटिल पृष्ठभूमि में स्टील पट्टी के हल्के सतही दोष कैसे पकड़ें?",
+    "हल्का नेटवर्क, जो बारीक और व्यापक चित्र-लक्षण जोड़कर दोष वाले हिस्सों पर ध्यान देता है",
+    "पहचान स्कोर (mAP), आधार नेटवर्क से 21.60 अंक ऊपर",
+    "सारांश में एक ही डेटासेट है और कारखाने में परीक्षण का ज़िक्र नहीं"
+   ],
+   "id": [
+    "Bagaimana menemukan cacat samar pada permukaan baja strip dengan latar yang rumit?",
+    "Jaringan ringan yang memadukan fitur halus dan umum serta fokus pada area cacat",
+    "skor deteksi (mAP), 21,60 poin di atas jaringan dasar",
+    "Abstrak melaporkan satu dataset dan tidak menyebut uji di pabrik"
+   ],
+   "ru": [
+    "Как находить слабые дефекты поверхности стальной полосы на сложном фоне?",
+    "Лёгкая сеть объединяет мелкие и общие признаки и выделяет зоны дефектов",
+    "оценка обнаружения (mAP), на 21,60 пункта выше базовой сети",
+    "В аннотации один набор данных и нет испытаний на заводе"
+   ]
+  }
+ },
+ "https://openalex.org/W7252696308": {
+  "by": "Claude",
+  "figure": "38.5%",
+  "flow": {
+   "ar": [
+    "كيف تتغير كفاءة تمويل السياحة بين المدن الصينية، وما الذي يحركها؟",
+    "بيانات 283 مدينة من 2003 إلى 2023، مع قياس الكفاءة وتعلّم آلة قابل للتفسير",
+    "احتمال انتقال المدن بين الحالات، والكفاءة ارتفعت عمومًا مع فوارق واضحة بين المناطق",
+    "يبيّن ما يرتبط بالكفاءة في مدن الصين، ولا يثبت السبب"
+   ],
+   "de": [
+    "Wie unterscheidet sich die Effizienz der Tourismusfinanzierung in Chinas Städten, und was treibt sie?",
+    "Daten zu 283 Städten von 2003 bis 2023, Effizienzwerte und erklärbares maschinelles Lernen",
+    "Wahrscheinlichkeit eines Zustandswechsels; die Effizienz stieg insgesamt, mit großen regionalen Unterschieden",
+    "Zeigt Zusammenhänge in chinesischen Städten, keine Ursachen"
+   ],
+   "en": [
+    "How does tourism finance efficiency differ across Chinese cities, and what drives it?",
+    "Data on 283 cities from 2003 to 2023, efficiency scores and explainable machine learning",
+    "probability of cities changing state; efficiency rose overall, with wide regional gaps",
+    "Shows what goes with efficiency in Chinese cities, not what causes it"
+   ],
+   "hi": [
+    "चीन के शहरों में पर्यटन वित्त की दक्षता कैसे अलग है और किससे बढ़ती है?",
+    "2003 से 2023 तक 283 शहरों का डेटा, दक्षता स्कोर और व्याख्या योग्य मशीन लर्निंग",
+    "शहरों की स्थिति बदलने की संभावना; दक्षता कुल मिलाकर बढ़ी, पर क्षेत्रीय अंतर बड़े हैं",
+    "यह चीनी शहरों में संबंध दिखाता है, कारण सिद्ध नहीं करता"
+   ],
+   "id": [
+    "Bagaimana efisiensi keuangan pariwisata berbeda antar kota di Tiongkok, dan apa pendorongnya?",
+    "Data 283 kota dari 2003 sampai 2023, skor efisiensi dan pembelajaran mesin yang dapat dijelaskan",
+    "peluang kota berpindah keadaan; efisiensi naik secara umum, dengan kesenjangan wilayah yang lebar",
+    "Menunjukkan hal yang berkaitan dengan efisiensi, bukan penyebabnya"
+   ],
+   "ru": [
+    "Как различается эффективность финансирования туризма в городах Китая и что на неё влияет?",
+    "Данные 283 городов с 2003 по 2023 год, оценки эффективности и объяснимое машинное обучение",
+    "вероятность смены состояния города; эффективность в целом росла при больших региональных разрывах",
+    "Показывает связи в городах Китая, но не причины"
+   ]
+  }
+ },
+ "https://openalex.org/W7255046151": {
+  "by": "Claude",
+  "figure": "93%",
+  "flow": {
+   "ar": [
+    "كيف تُجدول خط إنتاج بأقل كلفة كهرباء والآلات قد تتعطل فجأة؟",
+    "شبكة عصبية تقيّم الحلول بسرعة، وخوارزمية جينية ترتب الأعمال والصيانة وفترات الاحتياط",
+    "أقل في زمن الحساب من المحاكاة المعتادة، بمتوسط خطأ 0.36%",
+    "تجارب عددية، ونسبة الخطأ مذكورة للحالات الأساسية فقط"
+   ],
+   "de": [
+    "Wie plant man eine Fließfertigung energiekostenarm, wenn Maschinen ausfallen können?",
+    "Ein neuronales Netz bewertet Lösungen schnell; ein genetischer Algorithmus ordnet Aufträge, Wartung und Puffer",
+    "weniger Rechenzeit als die übliche Simulation, bei 0,36 % mittlerem Fehler",
+    "Numerische Versuche; der Fehler gilt nur für die Basisfälle"
+   ],
+   "en": [
+    "How to schedule a flow shop at low energy cost when machines may fail?",
+    "A neural network rates solutions quickly; a genetic algorithm orders jobs, maintenance and buffer time",
+    "less computing time than the usual simulation, with a 0.36% average error",
+    "Numerical experiments, and the error is given for baseline cases only"
+   ],
+   "hi": [
+    "मशीनें अचानक खराब हों तो कम ऊर्जा लागत में फ्लो शॉप का शेड्यूल कैसे बने?",
+    "न्यूरल नेटवर्क समाधान जल्दी आँकता है; जेनेटिक एल्गोरिद्म काम, रखरखाव और अतिरिक्त समय तय करता है",
+    "कम गणना समय सामान्य सिमुलेशन से, औसत त्रुटि 0.36%",
+    "संख्यात्मक प्रयोग; त्रुटि केवल आधार मामलों के लिए दी गई है"
+   ],
+   "id": [
+    "Bagaimana menjadwalkan flow shop dengan biaya energi rendah saat mesin bisa rusak?",
+    "Jaringan saraf menilai solusi dengan cepat; algoritma genetika mengatur urutan kerja, perawatan, dan waktu cadangan",
+    "waktu komputasi lebih singkat daripada simulasi biasa, dengan galat rata-rata 0,36%",
+    "Eksperimen numerik, dan galat hanya disebut untuk kasus dasar"
+   ],
+   "ru": [
+    "Как составить расписание поточной линии с низкими затратами энергии, если станки ломаются?",
+    "Нейросеть быстро оценивает решения, генетический алгоритм упорядочивает работы, ремонт и резерв времени",
+    "меньше времени расчёта, чем у обычной симуляции, при средней ошибке 0,36%",
+    "Численные опыты; ошибка указана только для базовых случаев"
+   ]
+  }
+ },
+ "https://openalex.org/W7255097248": {
+  "by": "Claude",
+  "figure": "95.53%",
+  "flow": {
+   "ar": [
+    "كيف تُزال التربينات من زيت جوزة الطيب ليصير أثبت وأجود؟",
+    "تجربة طريقتي تقطير على زيوت إندونيسية مع تغيير الضغط ونسبة الارتداد",
+    "نقاء الزيت بالعمود المعبأ، مقابل 95.75% بالحزام الدوّار في وقت أقصر",
+    "كل طريقة جُرّبت على زيت من منطقة مختلفة، فالمقارنة بينهما ليست مباشرة"
+   ],
+   "de": [
+    "Wie entfernt man Terpene aus Muskatöl, damit es stabiler und besser wird?",
+    "Zwei Destillationsverfahren mit indonesischen Ölen bei wechselndem Druck und Rücklaufverhältnis",
+    "Reinheit mit der Füllkörperkolonne, gegenüber 95,75 % mit der Drehbandkolonne in kürzerer Zeit",
+    "Jedes Verfahren nutzte Öl aus einer anderen Region; ein direkter Vergleich ist nicht möglich"
+   ],
+   "en": [
+    "How to strip terpenes from nutmeg oil so it is more stable and better?",
+    "Two distillation methods tried on Indonesian oils, varying pressure and reflux ratio",
+    "purity with the packed column, against 95.75% with the spinning band in less time",
+    "Each method used oil from a different region, so they cannot be compared directly"
+   ],
+   "hi": [
+    "जायफल तेल से टरपीन कैसे हटाएँ ताकि वह अधिक स्थिर और बेहतर बने?",
+    "इंडोनेशियाई तेलों पर दो आसवन विधियाँ, अलग दाब और रिफ्लक्स अनुपात के साथ",
+    "शुद्धता पैक्ड कॉलम से; स्पिनिंग बैंड से कम समय में 95.75%",
+    "हर विधि में अलग क्षेत्र का तेल था, इसलिए सीधी तुलना नहीं हो सकती"
+   ],
+   "id": [
+    "Bagaimana mengurangi terpena dari minyak pala agar lebih stabil dan bermutu?",
+    "Dua metode distilasi diuji pada minyak Sulawesi Utara dan Aceh, dengan variasi tekanan dan rasio refluks",
+    "kemurnian dengan kolom isian, dibanding 95,75% dengan spinning band dalam waktu lebih singkat",
+    "Tiap metode memakai minyak dari daerah berbeda, jadi tidak bisa dibandingkan langsung"
+   ],
+   "ru": [
+    "Как удалить терпены из мускатного масла, чтобы оно стало стабильнее и лучше?",
+    "Два способа дистилляции на индонезийских маслах при разном давлении и флегмовом числе",
+    "чистота с насадочной колонной против 95,75% с вращающейся лентой за меньшее время",
+    "Для каждого способа брали масло из другого региона, прямое сравнение невозможно"
+   ]
+  }
  }
 }

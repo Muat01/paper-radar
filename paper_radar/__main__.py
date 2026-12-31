@@ -23,6 +23,8 @@ def main():
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--out", type=Path, default=Path("output"))
     parser.add_argument("--doi", help="inspect this one paper and print the report")
+    parser.add_argument("--todo", type=Path, metavar="FILE", help="write the papers that need a flow diagram to FILE, and stop")
+    parser.add_argument("--add", type=Path, nargs=2, metavar=("TODO", "DIAGRAMS"), help="check finished diagrams and store them")
     parser.add_argument("--language", default="en", choices=sorted(report.languages()))
     args = parser.parse_args()
 
@@ -33,6 +35,14 @@ def main():
         print(report.as_text(papers[0], report.languages()[args.language]))
         return
 
+    if args.add:
+        todo, diagrams = (json.loads(f.read_text(encoding="utf-8")) for f in args.add)
+        problems = summaries.accept(todo, diagrams)
+        if problems:
+            raise SystemExit("Nothing stored. Fix these first:\n" + "\n".join(problems))
+        print(f"{len(diagrams)} diagrams stored in {summaries.STORE.name}")
+        return
+
     end = date.today()
     start = end - timedelta(days=args.days - 1)
     topics = [t for b in report.branches() for t in b["topics"]]
@@ -41,6 +51,12 @@ def main():
     if not papers:
         raise SystemExit("No papers found, so the old site is kept.")
     home = {t: b["key"] for b in report.branches() for t in b["topics"]}
+    if args.todo:
+        new = picks([p for p in papers if p["id"] not in summaries.load()], home)
+        todo = [{k: p[k] for k in ("id", "title", "date", "topic_name", "abstract")} for p in new]
+        args.todo.write_text(json.dumps(todo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{len(todo)} papers need a diagram: {args.todo}")
+        return
     reading_list = picks(papers, home, explained=summaries.load())
     summaries.add_summaries(reading_list)
     args.out.mkdir(parents=True, exist_ok=True)

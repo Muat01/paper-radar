@@ -1,10 +1,12 @@
-"""Optional: a four-step diagram of each paper on the reading list, by a Claude model.
+"""A four-step diagram of each paper on the reading list, written by Claude.
 
-Runs only when ANTHROPIC_API_KEY is set. Finished summaries are kept in
+Two ways in: `ask` calls the API when ANTHROPIC_API_KEY is set, and `accept` checks
+diagrams written elsewhere, such as by the weekly Claude task. Finished summaries are kept in
 data/summaries.json, so no paper is paid for twice in the same language.
 """
 import json
 import os
+import re
 
 import requests
 
@@ -48,6 +50,50 @@ def ask(paper, codes, key):
     flow = {c: [x.strip() for x in v] for c, v in answer["flow"].items()
             if c in codes and isinstance(v, list) and len(v) == 4 and all(isinstance(x, str) and x.strip() for x in v)}
     return figure, flow
+
+
+def numbers(text):
+    """Every number in a text, without separators, so that 14.19, 14,19 and १४.१९ are equal."""
+    text = re.sub(r"\b[1-4]D\b", "", text)  # 3D is a word
+    plain = re.sub(r"\d", lambda m: str(int(m.group())), text)
+    return {re.sub(r"\D", "", n) for n in re.findall(r"\d+(?:[.,\u202f\u00a0]\d+)*", plain)}
+
+
+def check(paper, entry):
+    """What is wrong with one finished diagram, as a list of short messages."""
+    source = f"{paper['title']} {paper['abstract']}"
+    figure, flow = entry.get("figure"), entry.get("flow")
+    if not isinstance(figure, str) or not isinstance(flow, dict):
+        return ["needs a text called figure and an object called flow"]
+    problems = [] if all(part in paper["abstract"] for part in figure.split(" → ")) else [f"the figure {figure!r} is not in the abstract"]
+    if set(flow) != set(languages()):
+        problems.append(f"needs exactly these languages: {', '.join(languages())}")
+    for code, steps in flow.items():
+        if not isinstance(steps, list) or len(steps) != 4 or not all(isinstance(s, str) and s.strip() for s in steps):
+            problems.append(f"{code}: needs four boxes with text")
+            continue
+        for step in steps:
+            if len(step.split()) > 22:
+                problems.append(f"{code}: too long: {step}")
+            unknown = numbers(step) - numbers(source)
+            if unknown:
+                problems.append(f"{code}: number not in the paper ({', '.join(sorted(unknown))}): {step}")
+    return problems
+
+
+def accept(todo, diagrams):
+    """Store finished diagrams if every one of them is sound. Otherwise store nothing and say why."""
+    papers = {p["id"]: p for p in todo}
+    if not isinstance(diagrams, dict) or not diagrams:
+        return ["needs an object with one entry per paper id"]
+    problems = [f"{i}: {m}" for i, entry in diagrams.items()
+                for m in (check(papers[i], entry) if i in papers else ["not on the list"])]
+    if not problems:
+        store = load()
+        for i, entry in diagrams.items():
+            store[i] = {"by": "Claude", "figure": entry["figure"], "flow": {c: entry["flow"][c] for c in languages()}}
+        STORE.write_text(json.dumps(store, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return problems
 
 
 def add_summaries(papers):
