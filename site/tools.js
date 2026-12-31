@@ -2,12 +2,13 @@
 // The scoring mirrors paper_radar/score.py; tests/test_tools.py keeps the two equal.
 const Tools = (() => {
   const OPENALEX = "https://api.openalex.org/works", CROSSREF = "https://api.crossref.org/works";
+  let key = "";                             // a visitor's own free key, if they gave one
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   const get = async (url, tries = 4) => {
     for (let i = 0; ; i++) {
       let reply;
-      try { reply = await fetch(url); } catch { throw new Error("offline"); }
+      try { reply = await fetch(key && url.startsWith(OPENALEX) && !url.includes("api_key=") ? `${url}&api_key=${encodeURIComponent(key)}` : url); } catch { throw new Error("offline"); }
       if (reply.ok) return reply.json();
       if (reply.status === 404) return null;
       const wait = +reply.headers.get("Retry-After") || 2 ** i;
@@ -23,7 +24,9 @@ const Tools = (() => {
     .sort((a, b) => a[0] - b[0]).map(x => x[1]).join(" ").replace(/\s+/g, " ").trim();
   const toRecord = w => {
     const place = w.primary_location || {}, source = place.source || {}, people = w.authorships || [];
-    return {id: w.id, title: (w.title || "").replace(/\s+/g, " ").trim(), year: w.publication_year,
+    return {id: w.id, topic: (w.primary_topic?.id || "").split("/").pop(), date: w.publication_date || "", type: w.type || "",
+      authors: people.map(p => p.author?.display_name || ""), keywords: (w.keywords || []).slice(0, 8).map(k => k.display_name),
+      cited: w.cited_by_count || 0, open: !!w.open_access?.is_oa, title: (w.title || "").replace(/\s+/g, " ").trim(), year: w.publication_year,
       venue: source.display_name || "", venue_type: source.type || "", core: !!source.is_core, doaj: !!source.is_in_doaj,
       lists: (source.listed_in || []).length, hijacked: !!source.is_suspected_hijacked, retracted: !!w.is_retracted,
       has_institution: people.some(p => (p.institutions || []).length), language: w.language || "",
@@ -94,10 +97,7 @@ const Tools = (() => {
     return doi.toLowerCase();
   };
 
-  const byDoi = async (text, rules) => {
-    const doi = findDoi(text);
-    const work = doi && (await works(`doi:${doi}`))[0];
-    if (!work) return null;
+  const inspect = async (work, rules) => {
     const p = toRecord(work), id = work.id.split("/").pop(), refs = [];
     for (const c of chunks(p.reference_ids.map(r => r.split("/").pop()), 100)) refs.push(...await works(`openalex:${c.join("|")}`, "id,is_retracted,publication_year"));
     p.cites_retracted = refs.filter(r => r.is_retracted).length;
@@ -108,6 +108,14 @@ const Tools = (() => {
         p.statements[name] = (await works(`openalex:${id},fulltext.search.exact:${phrases.map(t => `"${t}"`).join(" OR ")}`, "id")).length > 0;
     }
     return {...p, ...judge(p, rules)};
+  };
+  const byDoi = async (text, rules) => {
+    const doi = findDoi(text), work = doi && (await works(`doi:${doi}`))[0];
+    return work ? inspect(work, rules) : null;
+  };
+  const byId = async (id, rules) => {
+    const work = /^W\d+$/.test(id) && (await works(`openalex:${id}`))[0];
+    return work ? inspect(work, rules) : null;
   };
 
   // ---- A reference list ------------------------------------------------
@@ -177,5 +185,5 @@ const Tools = (() => {
       return {...row, result: work?.is_retracted ? "retracted" : "found", title, link};
     });
   };
-  return {toRecord, judge, byDoi, split, findDoi, overlap, references};
+  return {toRecord, judge, byDoi, byId, get, split, findDoi, overlap, references, useKey: k => { key = k || ""; }};
 })();

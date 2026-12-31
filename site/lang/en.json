@@ -7,21 +7,14 @@
   "one": "{n} paper",
   "other": "{n} papers"
  },
- "headline": "{papers} in one week, {strong} of them well documented",
- "dek": "Each dot is a new industrial engineering paper.",
- "dek_alert": "Papers with a warning: {n}.",
- "dek_clear": "No paper has a warning this week.",
  "key_high": "Well documented; the closer to the centre, the better",
  "key_rest": "Medium or weak documentation",
  "key_alert": "Has a warning worth checking",
- "radar_label": "A radar that places this week's papers by topic and documentation score. The full list is below.",
- "radar_hint": "Press a dot to see its paper, or a topic name to list its papers.",
+ "radar_hint": "Press a dot to open its paper, or a branch name to enter it.",
  "score_line": "Documentation score {score}",
  "start_h": "Start here",
- "start_p": "Ten well documented papers from different topics, with no warnings. An AI model wrote the diagrams from the abstracts alone, so read the original before you cite it.",
+ "start_p": "Well documented papers from every branch, with no warnings. An AI model wrote the diagrams from the abstracts alone, so read the original before you cite it.",
  "all_h": "All papers this week",
- "search": "Search titles and journals",
- "search_ph": "For example: scheduling",
  "topic": "Topic",
  "all_topics": "All topics",
  "level": "Documentation",
@@ -35,10 +28,8 @@
  "sort_date": "Newest",
  "none": "No paper matches. Try another word or topic.",
  "more": "Show more",
- "new": "New",
  "no_venue": "Publisher not recorded",
  "others": "and {n} more",
- "other": "Other",
  "truth_h": "The score measures documentation, not truth",
  "truth_p": "We tested the radar on older papers whose fate is known, from 2018 to 2024.",
  "blind_h": "The score does not expose fraud",
@@ -57,90 +48,77 @@
   "conference-paper": "Conference paper"
  },
  "topics": {
-  "Digital Transformation in Industry": [
-   "Digital Transformation in Industry",
-   "Digital plant"
-  ],
-  "Additive Manufacturing and 3D Printing Technologies": [
-   "Additive Manufacturing and 3D Printing Technologies",
-   "3D printing"
-  ],
-  "Industrial Vision Systems and Defect Detection": [
-   "Industrial Vision Systems and Defect Detection",
-   "Defects"
-  ],
-  "Maritime Ports and Logistics": [
-   "Maritime Ports and Logistics",
-   "Ports"
-  ],
-  "Transport and Logistics Innovations": [
-   "Transport and Logistics Innovations",
-   "Transport"
-  ],
-  "Vehicle Routing Optimization Methods": [
-   "Vehicle Routing Optimization Methods",
-   "Routing"
-  ],
-  "Quality and Supply Management": [
-   "Quality and Supply Management",
-   "Quality"
-  ],
-  "Scheduling and Optimization Algorithms": [
-   "Scheduling and Optimization Algorithms",
-   "Scheduling"
-  ],
-  "Laser Material Processing Techniques": [
-   "Laser Material Processing Techniques",
-   "Laser"
-  ],
-  "Manufacturing Process and Optimization": [
-   "Manufacturing Process and Optimization",
-   "Process"
-  ],
-  "Advanced Manufacturing and Logistics Optimization": [
-   "Advanced Manufacturing and Logistics Optimization",
-   "Warehouses"
-  ],
-  "Advanced Surface Polishing Techniques": [
-   "Advanced Surface Polishing Techniques",
-   "Polishing"
-  ],
-  "Advanced Machining and Optimization Techniques": [
-   "Advanced Machining and Optimization Techniques",
-   "Machining"
-  ],
-  "Mining Techniques and Economics": [
-   "Mining Techniques and Economics",
-   "Mining"
-  ],
-  "Engineering Technology and Methodologies": [
-   "Engineering Technology and Methodologies",
-   "Methods"
-  ],
-  "Diverse Industrial Engineering Technologies": [
-   "Diverse Industrial Engineering Technologies",
-   "Diverse"
-  ],
-  "Material Properties and Processing": [
-   "Material Properties and Processing",
-   "Materials"
-  ],
-  "Optimization and Packing Problems": [
-   "Optimization and Packing Problems",
-   "Packing"
-  ],
-  "Sustainable Industrial Ecology": [
-   "Sustainable Industrial Ecology",
-   "Sustainable"
-  ],
-  "Flexible and Reconfigurable Manufacturing Systems": [
-   "Flexible and Reconfigurable Manufacturing Systems",
-   "Flexible"
-  ],
-  "Assembly Line Balancing Optimization": [
-   "Assembly Line Balancing Optimization",
-   "Assembly"
-  ]
+  "T10050": "Multi-criteria decision making",
+  "T12709": "Optimization and mathematical programming",
+  "T11195": "Simulation techniques",
+  "T10974": "Queuing theory",
+  "T11918": "Forecasting",
+  "T10357": "Efficiency analysis with DEA",
+  "T12176": "Optimization and Packing Problems",
+  "T11502": "Facility location and emergency management",
+  "T11671": "Fuzzy and soft sets",
+  "T11798": "Design of experiments",
+  "T10551": "Scheduling and Optimization Algorithms",
+  "T12177": "Project scheduling with limited resources",
+  "T12401": "Timetables and shifts",
+  "T12782": "Assembly Line Balancing Optimization",
+  "T11741": "Flexible and Reconfigurable Manufacturing Systems",
+  "T13886": "Operations management",
+  "T11773": "Healthcare operations",
+  "T11814": "Advanced Manufacturing and Logistics Optimization",
+  "T10328": "Supply chain and inventory",
+  "T10567": "Vehicle Routing Optimization Methods",
+  "T11223": "Maritime Ports and Logistics",
+  "T12984": "Transport and Logistics Innovations",
+  "T10539": "Sustainable supply chains",
+  "T11864": "Supply chain resilience and risk",
+  "T11912": "Outsourcing and suppliers",
+  "T14121": "Business logistics",
+  "T10164": "Quality and Supply Management",
+  "T13164": "Quality management systems",
+  "T12905": "Quality improvement",
+  "T10780": "Reliability and maintenance",
+  "T10220": "Machine fault diagnosis",
+  "T12111": "Industrial Vision Systems and Defect Detection",
+  "T12945": "Quality function deployment",
+  "T10763": "Digital Transformation in Industry",
+  "T13344": "Industrial automation and control",
+  "T13382": "Robotics and automated systems",
+  "T10586": "Robot path planning",
+  "T13287": "Robotic process automation",
+  "T11891": "Big data and business intelligence",
+  "T11938": "ERP systems",
+  "T10703": "Business process modelling",
+  "T10783": "Additive Manufacturing and 3D Printing Technologies",
+  "T11159": "Manufacturing Process and Optimization",
+  "T10188": "Advanced machining processes",
+  "T11451": "Advanced Machining and Optimization Techniques",
+  "T10732": "Laser Material Processing Techniques",
+  "T11301": "Advanced Surface Polishing Techniques",
+  "T10700": "Metal forming",
+  "T12080": "Injection molding",
+  "T12971": "Material Properties and Processing",
+  "T12006": "Ergonomics and musculoskeletal disorders",
+  "T10525": "People and automation",
+  "T13722": "Human factors",
+  "T13233": "Occupational health and safety",
+  "T11357": "Risk and safety analysis",
+  "T14091": "Industrial and mining safety",
+  "T14056": "Warnings and safety signs",
+  "T10395": "Construction project management",
+  "T11734": "Decision support systems",
+  "T12000": "Systems engineering",
+  "T11729": "Product development",
+  "T14058": "Value engineering",
+  "T11810": "Complex systems and decisions",
+  "T13290": "Diverse Industrial Engineering Technologies",
+  "T13113": "Engineering Technology and Methodologies",
+  "T12746": "Sustainable Industrial Ecology",
+  "T11954": "Energy efficiency",
+  "T14138": "Life cycle costing",
+  "T11053": "Process integration",
+  "T11672": "Recycling industrial waste",
+  "T13065": "Mining Techniques and Economics"
  },
  "groups": {
   "notices": "Notices and text",
@@ -219,7 +197,6 @@
  "tool_gross": "Not consistent, and it changes the verdict at 0.05. Recalculated: {p}",
  "tool_note": "A mismatch can be a typing error, a one-sided test or a corrected value. Read the paper before you judge.",
  "tool_clean": "No tortured phrases or chatbot leftovers from our list.",
- "hero_cta": "Check your references",
  "replay": "Show the week day by day",
  "check_h": "Check your paper before you submit",
  "tab_refs": "Reference list",
@@ -272,5 +249,119 @@
   "high": "Strong",
   "medium": "Medium",
   "low": "Weak"
- }
+ },
+ "branches": {
+  "optimize": [
+   "Optimization and decisions",
+   "Models that find the best choice: programming, simulation, queues, forecasting and multi-criteria decisions.",
+   "Optimization"
+  ],
+  "planning": [
+   "Production planning and scheduling",
+   "Who does what, when, and on which machine: job shops, assembly lines, warehouses, shifts and hospitals.",
+   "Scheduling"
+  ],
+  "supply": [
+   "Supply chains and logistics",
+   "How goods move: inventory, vehicle routes, ports, suppliers, and staying supplied when things go wrong.",
+   "Logistics"
+  ],
+  "quality": [
+   "Quality and maintenance",
+   "Fewer defects and fewer breakdowns: quality systems, visual inspection, reliability and fault diagnosis.",
+   "Quality"
+  ],
+  "digital": [
+   "Smart factories and automation",
+   "Industry 4.0 in practice: digital twins, robots, control, ERP, data and automated processes.",
+   "Automation"
+  ],
+  "processes": [
+   "Manufacturing processes",
+   "How parts are made: 3D printing, machining, laser, forming, polishing and molding.",
+   "Processes"
+  ],
+  "people": [
+   "Ergonomics and safety",
+   "Work that fits people: posture, human factors, people with machines, risk and accident prevention.",
+   "Safety"
+  ],
+  "projects": [
+   "Projects and engineering management",
+   "From idea to delivery: project control, product development, systems engineering and decision support.",
+   "Projects"
+  ],
+  "green": [
+   "Energy and sustainability",
+   "Making more with less: energy efficiency, waste recycling, life cycle cost, process integration and mining.",
+   "Sustainability"
+  ]
+ },
+ "nav_home": "Home",
+ "nav_fields": "Fields",
+ "nav_search": "Search",
+ "nav_tools": "Check",
+ "nav_charts": "Charts",
+ "nav_saved": "Saved",
+ "nav_about": "About",
+ "hero_h": "Find the papers that matter in industrial engineering",
+ "hero_p": "Search the whole archive of the field, or enter through the branch you care about.",
+ "search_big_ph": "Try: job shop scheduling",
+ "go": "Search",
+ "try": "Try",
+ "stat_total": "papers in the archive",
+ "stat_topics": "topics",
+ "stat_week": "new this week",
+ "fields_h": "Fields of industrial engineering",
+ "fields_p": "Nine branches and {n} topics. Open a branch to see its topics and papers.",
+ "week_n": "This week: {n}",
+ "total_n": "Archive: {n}",
+ "topics_h": "Topics",
+ "week_h": "Papers this week",
+ "see_all": "See all",
+ "trend_h": "Papers per year",
+ "most_cited": "Most cited",
+ "newest": "Newest",
+ "relevance": "Best match",
+ "search_in_topic": "Search inside this topic",
+ "search_h": "Search the industrial engineering archive",
+ "search_note": "Searches titles, abstracts and keywords. Write in your own language, or use AND, OR and \"quotes\" for exact phrases.",
+ "mode_l": "Match",
+ "mode_all": "All words",
+ "mode_phrase": "Exact phrase",
+ "mode_any": "Any word",
+ "where_l": "Where",
+ "where_fields": "All nine branches",
+ "where_all": "All fields of science",
+ "year_l": "From year",
+ "year_any": "Any year",
+ "type_l": "Type",
+ "any": "Any",
+ "open_only": "Free to read only",
+ "results": "Results: {n}",
+ "asked": "We searched for: {x}",
+ "not_translated": "Words we could not translate, left out: {x}",
+ "no_results": "No results. Try fewer words, “Any word”, or “All fields of science”.",
+ "fallback": "The archive could not be reached, so these results come from this week's papers only.",
+ "cited": "Cited by {n}",
+ "open_access": "Free to read",
+ "key_h": "Raise your daily limit",
+ "key_p": "Each visitor has a small free limit. Get a free key from {link} and paste it here. It stays in this browser and is sent only to OpenAlex.",
+ "key_l": "OpenAlex key",
+ "key_save": "Save key",
+ "key_saved": "Saved in this browser",
+ "paper_open": "Open the original paper",
+ "save": "Save",
+ "unsave": "Saved",
+ "cite": "Copy citation",
+ "bib": "Copy BibTeX",
+ "copied": "Copied",
+ "similar": "Related papers this week",
+ "saved_h": "Your saved papers",
+ "saved_p": "They stay in this browser only.",
+ "saved_none": "Nothing saved yet. Press “Save” on any paper page.",
+ "saved_bib": "Copy all as BibTeX",
+ "loading": "Loading papers…",
+ "missing_page": "We could not find this page.",
+ "search_first": "Type a word above to begin, or pick one of these:"
 }

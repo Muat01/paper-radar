@@ -418,5 +418,257 @@
     "आँकड़े मानक परीक्षण सेट से हैं"
    ]
   }
+ },
+ "https://openalex.org/W7254787236": {
+  "by": "Claude",
+  "figure": "23",
+  "flow": {
+   "ar": [
+    "بعد زلزال يتبعه حريق، بأي ترتيب تصل المساعدات إلى الأحياء؟",
+    "تجميع الأحياء في ثلاث مناطق، ثم ترتيب المسارات بثلاث طرق ضبابية",
+    "حيًا في بشيكتاش رُتبت مساراتها، والترتيب الأول ثبت عند تغيير أوزان الخبراء",
+    "تغيير بسيط في التقييم بدّل الفائز في 11 اختبارًا من 48، ولم يُختبر ميدانيًا"
+   ],
+   "en": [
+    "After an earthquake and fire, in what order should aid reach the neighbourhoods?",
+    "Neighbourhoods grouped into three zones, then routes ranked with three fuzzy methods",
+    "neighbourhoods of Beşiktaş got ranked routes, and the best stayed first when expert weights changed",
+    "Small rating changes switched the winner in 11 of 48 tests; not yet tested in the field"
+   ],
+   "id": [
+    "Setelah gempa dan kebakaran, bagaimana urutan bantuan menuju permukiman?",
+    "Permukiman dibagi tiga zona, lalu rute diperingkat dengan tiga metode fuzzy",
+    "permukiman di Beşiktaş mendapat peringkat rute, dan yang terbaik tetap teratas saat bobot pakar berubah",
+    "Perubahan kecil penilaian mengganti pemenang pada 11 dari 48 uji; belum diuji di lapangan"
+   ],
+   "de": [
+    "In welcher Reihenfolge erreicht Hilfe nach Erdbeben und Brand die Viertel?",
+    "Viertel in drei Zonen gruppiert, Routen mit drei Fuzzy-Methoden bewertet",
+    "Viertel von Beşiktaş erhielten Routen, und die beste blieb bei anderen Expertengewichten vorn",
+    "Kleine Änderungen drehten 11 von 48 Tests; noch nicht im Feld geprüft"
+   ],
+   "ru": [
+    "В каком порядке доставлять помощь в районы после землетрясения и пожара?",
+    "Районы разбиты на три зоны, маршруты ранжированы тремя нечёткими методами",
+    "района Бешикташа получили маршруты, и лучший остался первым при других весах экспертов",
+    "Малые изменения оценок сменили победителя в 11 из 48 проверок; полевых испытаний не было"
+   ],
+   "hi": [
+    "भूकंप और आग के बाद सहायता किस क्रम में मोहल्लों तक पहुँचे?",
+    "मोहल्लों को तीन क्षेत्रों में बाँटा, फिर तीन फ़ज़ी विधियों से मार्गों की रैंकिंग",
+    "बेशिकताश के मोहल्लों के मार्ग तय हुए, और विशेषज्ञ भार बदलने पर भी पहला मार्ग वही रहा",
+    "छोटे बदलाव ने 48 में से 11 परीक्षणों में विजेता बदला; मैदान में जाँच बाकी है"
+   ]
+  }
+ },
+ "https://openalex.org/W7255214804": {
+  "by": "Claude",
+  "figure": "18.0%",
+  "flow": {
+   "ar": [
+    "كم توفر الشاحنة إذا تعاونت مع طائرة مسيّرة في التوصيل؟",
+    "برمجة ديناميكية توزع العمل بينهما، مع بحث محلي ونموذج طاقة يتأثر بالحمولة",
+    "أقل في زمن الجولة وسطيًا من الشاحنة وحدها، على شبكة من 176 بلدة في رومانيا",
+    "الخطط التي تبسّط استهلاك الطاقة يتعذر تنفيذها غالبًا"
+   ],
+   "en": [
+    "How much does a truck save when it works with a drone?",
+    "Dynamic programming splits the work, with local search and an energy model that depends on the load",
+    "shorter tours on average than a truck alone, on a network of 176 localities in Romania",
+    "Plans built with simplified energy models were almost always infeasible"
+   ],
+   "id": [
+    "Berapa hemat truk bila bekerja sama dengan drone?",
+    "Pemrograman dinamis membagi tugas, dengan pencarian lokal dan model energi yang bergantung muatan",
+    "lebih singkat rata-rata daripada truk saja, pada jaringan 176 permukiman di Rumania",
+    "Rencana dengan model energi sederhana hampir selalu tidak dapat dijalankan"
+   ],
+   "de": [
+    "Wie viel spart ein Lkw, der mit einer Drohne zusammenarbeitet?",
+    "Dynamische Programmierung teilt die Arbeit auf, mit lokaler Suche und lastabhängigem Energiemodell",
+    "kürzere Touren im Mittel als mit dem Lkw allein, in einem Netz aus 176 Orten in Rumänien",
+    "Pläne mit vereinfachtem Energiemodell waren fast immer undurchführbar"
+   ],
+   "ru": [
+    "Сколько экономит грузовик, работая вместе с дроном?",
+    "Динамическое программирование делит работу; локальный поиск и модель энергии с учётом груза",
+    "в среднем короче рейс, чем у одного грузовика, на сети из 176 населённых пунктов Румынии",
+    "Планы с упрощённой моделью энергии почти всегда невыполнимы"
+   ],
+   "hi": [
+    "ड्रोन के साथ काम करने पर ट्रक कितना बचाता है?",
+    "डायनामिक प्रोग्रामिंग काम बाँटती है, साथ में स्थानीय खोज और भार-आधारित ऊर्जा मॉडल",
+    "औसतन कम समय, अकेले ट्रक की तुलना में, रोमानिया की 176 बस्तियों के नेटवर्क पर",
+    "सरल ऊर्जा मॉडल से बनी योजनाएँ लगभग हमेशा अव्यावहारिक निकलीं"
+   ]
+  }
+ },
+ "https://openalex.org/W7254903791": {
+  "by": "Claude",
+  "figure": "36% → 23%",
+  "flow": {
+   "ar": [
+    "كيف يتنقل الروبوت بأمان بين المشاة في ممرات ضيقة داخل المباني؟",
+    "مقارنة 70 طريقة وإعدادًا في المحاكاة عبر 76 حالة",
+    "انخفاض معدل التصادم حين يتوقع الروبوت حركة المشاة",
+    "كل التجارب محاكاة، بلا روبوت حقيقي"
+   ],
+   "en": [
+    "How can a robot move safely among people in narrow indoor spaces?",
+    "A benchmark of 70 methods and settings in simulation, across 76 conditions",
+    "drop in collision rate when the robot predicts how pedestrians move",
+    "All experiments are simulations, with no real robot"
+   ],
+   "id": [
+    "Bagaimana robot bergerak aman di antara orang di ruang sempit?",
+    "Perbandingan 70 metode dan pengaturan dalam simulasi pada 76 kondisi",
+    "penurunan tingkat tabrakan saat robot memprediksi gerak pejalan kaki",
+    "Semua percobaan berupa simulasi, tanpa robot nyata"
+   ],
+   "de": [
+    "Wie bewegt sich ein Roboter in engen Räumen sicher zwischen Menschen?",
+    "Vergleich von 70 Verfahren und Einstellungen in Simulationen unter 76 Bedingungen",
+    "sinkt die Kollisionsrate, wenn der Roboter die Wege der Fußgänger vorhersagt",
+    "Alles nur simuliert, ohne echten Roboter"
+   ],
+   "ru": [
+    "Как роботу безопасно двигаться среди людей в узких помещениях?",
+    "Сравнение 70 методов и настроек в симуляции при 76 условиях",
+    "снижение доли столкновений, когда робот предсказывает движение пешеходов",
+    "Все опыты проведены в симуляции, без реального робота"
+   ],
+   "hi": [
+    "सँकरी इमारतों में लोगों के बीच रोबोट सुरक्षित कैसे चले?",
+    "76 परिस्थितियों में 70 विधियों और सेटिंग की सिमुलेशन तुलना",
+    "टक्कर दर घटी, जब रोबोट पैदल चलने वालों की चाल का अनुमान लगाता है",
+    "सभी प्रयोग सिमुलेशन हैं, असली रोबोट नहीं"
+   ]
+  }
+ },
+ "https://openalex.org/W7255042754": {
+  "by": "Claude",
+  "figure": "89.1%",
+  "flow": {
+   "ar": [
+    "هل ترتبط معرفة العاملين الصحيين ببيئة العمل بآلامهم العضلية؟",
+    "استبيان 414 عاملًا صحيًا في مستشفيات إسطنبول وملاطية",
+    "من المشاركين اشتكوا من موضع واحد على الأقل خلال سنة. والمعرفة الأعلى ارتبطت بآلام أقل",
+    "دراسة مقطعية بعينة متاحة، فلا تثبت السبب"
+   ],
+   "en": [
+    "Is what health workers know about ergonomics linked to their aches?",
+    "A survey of 414 health workers in hospitals in Istanbul and Malatya",
+    "had symptoms in at least one body region within a year. More knowledge went with fewer painful regions",
+    "One survey of a convenience sample, so it cannot prove a cause"
+   ],
+   "id": [
+    "Apakah pengetahuan ergonomi tenaga kesehatan berkaitan dengan keluhan ototnya?",
+    "Survei 414 tenaga kesehatan di rumah sakit Istanbul dan Malatya",
+    "punya keluhan di sedikitnya satu bagian tubuh dalam setahun. Pengetahuan lebih tinggi disertai keluhan lebih sedikit",
+    "Survei sekali pada sampel seadanya, jadi tidak membuktikan sebab"
+   ],
+   "de": [
+    "Hängt Ergonomiewissen bei Klinikpersonal mit Beschwerden zusammen?",
+    "Befragung von 414 Beschäftigten in Kliniken in Istanbul und Malatya",
+    "hatten binnen eines Jahres Beschwerden in mindestens einer Körperregion. Mehr Wissen ging mit weniger Schmerzregionen einher",
+    "Einmalige Befragung einer Gelegenheitsstichprobe, daher kein Beweis für Ursachen"
+   ],
+   "ru": [
+    "Связаны ли знания медиков об эргономике с болями в мышцах?",
+    "Опрос 414 медработников в больницах Стамбула и Малатьи",
+    "имели симптомы хотя бы в одной части тела за год. Больше знаний — меньше болезненных зон",
+    "Разовый опрос доступной выборки, причину он не доказывает"
+   ],
+   "hi": [
+    "क्या स्वास्थ्यकर्मियों का एर्गोनॉमिक्स ज्ञान उनके दर्द से जुड़ा है?",
+    "इस्तांबुल और मालत्या के अस्पतालों में 414 स्वास्थ्यकर्मियों का सर्वेक्षण",
+    "को एक वर्ष में शरीर के कम से कम एक भाग में लक्षण हुए। अधिक ज्ञान के साथ कम दर्द मिला",
+    "सुविधाजनक नमूने का एक बार का सर्वेक्षण, इसलिए कारण सिद्ध नहीं"
+   ]
+  }
+ },
+ "https://openalex.org/W7254215725": {
+  "by": "Claude",
+  "figure": "26",
+  "flow": {
+   "ar": [
+    "أدوات الذكاء الاصطناعي كثيرة، فلماذا لا تنجح في إدارة أصحاب المصلحة بالمشاريع؟",
+    "مقابلات مع كبار المختصين في الإمارات وتحليلها حسب المواضيع",
+    "مقابلة أظهرت أن الأداة تفيد في الميزانية والوقت، لكن التشتت ومقاومة التغيير يعطلان قيمتها",
+    "خبرة سوق واحد سريع النمو، من آراء المشاركين"
+   ],
+   "en": [
+    "AI tools are plentiful, so why do they stumble in managing project stakeholders?",
+    "Interviews with senior professionals in the UAE, analysed by theme",
+    "interviews show that AI helps with budget and schedule, but fragmentation and resistance block its value",
+    "One fast-growing market, based on participants' views"
+   ],
+   "id": [
+    "Alat AI melimpah, mengapa gagal dalam mengelola pemangku kepentingan proyek?",
+    "Wawancara dengan profesional senior di UEA, dianalisis menurut tema",
+    "wawancara menunjukkan AI membantu anggaran dan jadwal, tetapi fragmentasi dan penolakan menghambat nilainya",
+    "Satu pasar yang tumbuh cepat, berdasarkan pandangan peserta"
+   ],
+   "de": [
+    "KI-Werkzeuge gibt es viele. Warum scheitern sie beim Umgang mit Projektbeteiligten?",
+    "Interviews mit erfahrenen Fachleuten in den VAE, nach Themen ausgewertet",
+    "Interviews zeigen: KI hilft bei Budget und Termin, doch Zersplitterung und Widerstand bremsen den Nutzen",
+    "Ein einziger, schnell wachsender Markt aus Sicht der Befragten"
+   ],
+   "ru": [
+    "Инструментов ИИ много. Почему они буксуют в работе с участниками проектов?",
+    "Интервью с опытными специалистами в ОАЭ и тематический анализ",
+    "интервью показали: ИИ помогает с бюджетом и сроками, но разобщённость и сопротивление мешают пользе",
+    "Один быстрорастущий рынок, только мнения участников"
+   ],
+   "hi": [
+    "एआई उपकरण बहुत हैं, फिर भी परियोजना के हितधारकों को सँभालने में क्यों अटकते हैं?",
+    "यूएई के वरिष्ठ विशेषज्ञों के साक्षात्कार और विषयवार विश्लेषण",
+    "साक्षात्कारों से दिखा कि एआई बजट और समय में मदद करता है, पर बिखराव और विरोध उसका लाभ रोकते हैं",
+    "केवल एक तेज़ी से बढ़ता बाज़ार, प्रतिभागियों की राय पर आधारित"
+   ]
+  }
+ },
+ "https://openalex.org/W7255271433": {
+  "by": "Claude",
+  "figure": "21–36%",
+  "flow": {
+   "ar": [
+    "هل يصلح رمل صيانة المجاري بديلًا للرمل في الملاط؟",
+    "خلطات إسمنتية استُبدل فيها 20% و50% و100% من الرمل",
+    "انخفاض في مقاومة الانحناء بعد 28 يومًا، وبقيت مقاومة الضغط فوق 32 ميغاباسكال",
+    "تقييم أولي، والنحاس المتسرب زاد مع زيادة المادة المستردة"
+   ],
+   "en": [
+    "Can mineral waste from sewer cleaning replace sand in mortar?",
+    "Cement mortars with 20, 50 and 100% of the sand replaced",
+    "lower flexural strength after 28 days, while compressive strength stayed above 32 MPa",
+    "A preliminary study, and copper leaching rose with more recovered material"
+   ],
+   "id": [
+    "Bisakah limbah mineral dari pemeliharaan saluran menggantikan pasir mortar?",
+    "Mortar semen dengan 20, 50, dan 100% pasir diganti",
+    "kuat lentur lebih rendah setelah 28 hari, sementara kuat tekan tetap di atas 32 MPa",
+    "Studi awal, dan pelindian tembaga naik bila bahan daur ulang bertambah"
+   ],
+   "de": [
+    "Kann mineralischer Abfall aus der Kanalreinigung Sand im Mörtel ersetzen?",
+    "Zementmörtel, in denen 20, 50 und 100 % des Sandes ersetzt wurden",
+    "weniger Biegezugfestigkeit nach 28 Tagen, die Druckfestigkeit blieb über 32 MPa",
+    "Vorstudie; mit mehr Recyclingmaterial stieg die Kupferauslaugung"
+   ],
+   "ru": [
+    "Может ли минеральный отход очистки канализации заменить песок в растворе?",
+    "Цементные растворы, где заменили 20, 50 и 100% песка",
+    "ниже прочность на изгиб через 28 дней, а прочность на сжатие осталась выше 32 МПа",
+    "Предварительное исследование; вымывание меди росло с долей отхода"
+   ],
+   "hi": [
+    "क्या सीवर सफ़ाई का खनिज कचरा मोर्टार में रेत की जगह ले सकता है?",
+    "सीमेंट मोर्टार, जिनमें 20, 50 और 100% रेत बदली गई",
+    "कम वंकन सामर्थ्य 28 दिन बाद, जबकि संपीडन सामर्थ्य 32 MPa से ऊपर रही",
+    "प्रारंभिक अध्ययन; पुनर्प्राप्त सामग्री बढ़ने पर ताँबे का रिसाव बढ़ा"
+   ]
+  }
  }
 }

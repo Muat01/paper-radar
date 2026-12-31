@@ -6,21 +6,14 @@
  "papers": {
   "other": "{n} artikel"
  },
- "headline": "{papers} dalam sepekan, {strong} di antaranya terdokumentasi baik",
- "dek": "Setiap titik adalah artikel baru di bidang teknik industri.",
- "dek_alert": "Artikel dengan peringatan: {n}.",
- "dek_clear": "Pekan ini tidak ada artikel dengan peringatan.",
  "key_high": "Dokumentasi kuat; makin dekat ke pusat, makin baik",
  "key_rest": "Dokumentasi sedang atau lemah",
  "key_alert": "Ada peringatan yang perlu diperiksa",
- "radar_label": "Radar yang menempatkan artikel pekan ini menurut topik dan skor dokumentasi. Daftar lengkap ada di bawah.",
- "radar_hint": "Tekan titik untuk melihat artikelnya, atau nama topik untuk menampilkan daftarnya.",
+ "radar_hint": "Tekan titik untuk membuka artikelnya, atau nama cabang untuk masuk.",
  "score_line": "Skor dokumentasi {score}",
  "start_h": "Mulai dari sini",
- "start_p": "Sepuluh artikel yang terdokumentasi baik dari berbagai topik, tanpa peringatan. Diagram ditulis model AI hanya dari abstrak, jadi baca artikel aslinya sebelum mengutip.",
+ "start_p": "Artikel yang terdokumentasi baik dari setiap cabang, tanpa peringatan. Diagram ditulis model AI hanya dari abstrak, jadi baca artikel aslinya sebelum mengutip.",
  "all_h": "Semua artikel pekan ini",
- "search": "Cari judul dan jurnal",
- "search_ph": "Contoh: scheduling",
  "topic": "Topik",
  "all_topics": "Semua topik",
  "level": "Dokumentasi",
@@ -34,10 +27,8 @@
  "sort_date": "Terbaru",
  "none": "Tidak ada artikel yang cocok. Coba kata atau topik lain.",
  "more": "Tampilkan lagi",
- "new": "Baru",
  "no_venue": "Penerbit tidak tercatat",
  "others": "dan {n} lainnya",
- "other": "Lainnya",
  "truth_h": "Skor mengukur dokumentasi, bukan kebenaran data",
  "truth_p": "Kami menguji radar ini pada artikel lama yang nasibnya sudah diketahui, dari 2018 sampai 2024.",
  "blind_h": "Skor tidak dapat mengungkap kecurangan",
@@ -56,90 +47,77 @@
   "conference-paper": "Makalah konferensi"
  },
  "topics": {
-  "Digital Transformation in Industry": [
-   "Transformasi digital industri",
-   "Pabrik digital"
-  ],
-  "Additive Manufacturing and 3D Printing Technologies": [
-   "Manufaktur aditif dan cetak 3D",
-   "Cetak 3D"
-  ],
-  "Industrial Vision Systems and Defect Detection": [
-   "Visi industri dan deteksi cacat",
-   "Deteksi cacat"
-  ],
-  "Maritime Ports and Logistics": [
-   "Pelabuhan dan logistik maritim",
-   "Pelabuhan"
-  ],
-  "Transport and Logistics Innovations": [
-   "Inovasi transportasi dan logistik",
-   "Transportasi"
-  ],
-  "Vehicle Routing Optimization Methods": [
-   "Optimasi rute kendaraan",
-   "Rute"
-  ],
-  "Quality and Supply Management": [
-   "Manajemen mutu dan pasokan",
-   "Mutu"
-  ],
-  "Scheduling and Optimization Algorithms": [
-   "Penjadwalan dan algoritma optimasi",
-   "Penjadwalan"
-  ],
-  "Laser Material Processing Techniques": [
-   "Pemrosesan material dengan laser",
-   "Laser"
-  ],
-  "Manufacturing Process and Optimization": [
-   "Proses manufaktur dan optimasinya",
-   "Manufaktur"
-  ],
-  "Advanced Manufacturing and Logistics Optimization": [
-   "Optimasi gudang dan manufaktur maju",
-   "Gudang"
-  ],
-  "Advanced Surface Polishing Techniques": [
-   "Pemolesan permukaan",
-   "Pemolesan"
-  ],
-  "Advanced Machining and Optimization Techniques": [
-   "Pemesinan lanjut",
-   "Pemesinan"
-  ],
-  "Mining Techniques and Economics": [
-   "Teknik dan ekonomi pertambangan",
-   "Tambang"
-  ],
-  "Engineering Technology and Methodologies": [
-   "Teknologi dan metode rekayasa",
-   "Metode"
-  ],
-  "Diverse Industrial Engineering Technologies": [
-   "Beragam teknologi teknik industri",
-   "Beragam"
-  ],
-  "Material Properties and Processing": [
-   "Sifat dan pemrosesan material",
-   "Material"
-  ],
-  "Optimization and Packing Problems": [
-   "Masalah pengepakan dan optimasi",
-   "Pengepakan"
-  ],
-  "Sustainable Industrial Ecology": [
-   "Ekologi industri berkelanjutan",
-   "Keberlanjutan"
-  ],
-  "Flexible and Reconfigurable Manufacturing Systems": [
-   "Sistem manufaktur fleksibel",
-   "Fleksibel"
-  ],
-  "Assembly Line Balancing Optimization": [
-   "Penyeimbangan lini perakitan",
-   "Perakitan"
-  ]
+  "T10050": "Pengambilan keputusan multikriteria",
+  "T12709": "Optimasi dan pemrograman matematika",
+  "T11195": "Teknik simulasi",
+  "T10974": "Teori antrean",
+  "T11918": "Peramalan",
+  "T10357": "Analisis efisiensi dengan DEA",
+  "T12176": "Masalah pengepakan dan optimasi",
+  "T11502": "Lokasi fasilitas dan manajemen darurat",
+  "T11671": "Himpunan fuzzy dan lunak",
+  "T11798": "Desain eksperimen",
+  "T10551": "Penjadwalan dan algoritma optimasi",
+  "T12177": "Penjadwalan proyek dengan sumber daya terbatas",
+  "T12401": "Jadwal dan giliran kerja",
+  "T12782": "Penyeimbangan lini perakitan",
+  "T11741": "Sistem manufaktur fleksibel",
+  "T13886": "Manajemen operasi",
+  "T11773": "Operasi layanan kesehatan",
+  "T11814": "Optimasi gudang dan manufaktur maju",
+  "T10328": "Rantai pasok dan persediaan",
+  "T10567": "Optimasi rute kendaraan",
+  "T11223": "Pelabuhan dan logistik maritim",
+  "T12984": "Inovasi transportasi dan logistik",
+  "T10539": "Rantai pasok berkelanjutan",
+  "T11864": "Ketahanan dan risiko rantai pasok",
+  "T11912": "Alih daya dan pemasok",
+  "T14121": "Logistik bisnis",
+  "T10164": "Manajemen mutu dan pasokan",
+  "T13164": "Sistem manajemen mutu",
+  "T12905": "Peningkatan mutu",
+  "T10780": "Keandalan dan pemeliharaan",
+  "T10220": "Diagnosis kerusakan mesin",
+  "T12111": "Visi industri dan deteksi cacat",
+  "T12945": "Quality function deployment (QFD)",
+  "T10763": "Transformasi digital industri",
+  "T13344": "Otomasi dan kendali industri",
+  "T13382": "Robotika dan sistem otomatis",
+  "T10586": "Perencanaan jalur robot",
+  "T13287": "Otomasi proses robotik (RPA)",
+  "T11891": "Mahadata dan intelijen bisnis",
+  "T11938": "Sistem ERP",
+  "T10703": "Pemodelan proses bisnis",
+  "T10783": "Manufaktur aditif dan cetak 3D",
+  "T11159": "Proses manufaktur dan optimasinya",
+  "T10188": "Proses pemesinan lanjut",
+  "T11451": "Pemesinan lanjut",
+  "T10732": "Pemrosesan material dengan laser",
+  "T11301": "Pemolesan permukaan",
+  "T10700": "Pembentukan logam",
+  "T12080": "Cetak injeksi",
+  "T12971": "Sifat dan pemrosesan material",
+  "T12006": "Ergonomi dan gangguan otot rangka",
+  "T10525": "Manusia dan otomasi",
+  "T13722": "Faktor manusia",
+  "T13233": "Keselamatan dan kesehatan kerja",
+  "T11357": "Analisis risiko dan keselamatan",
+  "T14091": "Keselamatan industri dan tambang",
+  "T14056": "Peringatan dan rambu keselamatan",
+  "T10395": "Manajemen proyek konstruksi",
+  "T11734": "Sistem pendukung keputusan",
+  "T12000": "Rekayasa sistem",
+  "T11729": "Pengembangan produk",
+  "T14058": "Rekayasa nilai",
+  "T11810": "Sistem kompleks dan keputusan",
+  "T13290": "Beragam teknologi teknik industri",
+  "T13113": "Teknologi dan metode rekayasa",
+  "T12746": "Ekologi industri berkelanjutan",
+  "T11954": "Efisiensi energi",
+  "T14138": "Biaya siklus hidup",
+  "T11053": "Integrasi proses",
+  "T11672": "Daur ulang limbah industri",
+  "T13065": "Teknik dan ekonomi pertambangan"
  },
  "groups": {
   "notices": "Pemberitahuan dan teks",
@@ -218,7 +196,6 @@
  "tool_gross": "Tidak konsisten, dan mengubah kesimpulan pada 0.05. Hasil hitung ulang: {p}",
  "tool_note": "Perbedaan bisa berasal dari salah ketik, uji satu arah, atau nilai yang dikoreksi. Baca artikelnya sebelum menilai.",
  "tool_clean": "Tidak ada frasa janggal atau sisa chatbot dari daftar kami.",
- "hero_cta": "Periksa referensi Anda",
  "replay": "Tampilkan pekan ini hari demi hari",
  "check_h": "Periksa naskah Anda sebelum dikirim",
  "tab_refs": "Daftar referensi",
@@ -271,5 +248,119 @@
   "high": "Kuat",
   "medium": "Sedang",
   "low": "Lemah"
- }
+ },
+ "branches": {
+  "optimize": [
+   "Optimasi dan keputusan",
+   "Model untuk mencari pilihan terbaik: pemrograman, simulasi, antrean, peramalan, dan keputusan multikriteria.",
+   "Optimasi"
+  ],
+  "planning": [
+   "Perencanaan dan penjadwalan produksi",
+   "Siapa mengerjakan apa, kapan, dan di mesin mana: bengkel, lini perakitan, gudang, giliran, dan rumah sakit.",
+   "Penjadwalan"
+  ],
+  "supply": [
+   "Rantai pasok dan logistik",
+   "Bagaimana barang bergerak: persediaan, rute kendaraan, pelabuhan, pemasok, dan bertahan saat krisis.",
+   "Logistik"
+  ],
+  "quality": [
+   "Mutu dan pemeliharaan",
+   "Lebih sedikit cacat dan kerusakan: sistem mutu, inspeksi visual, keandalan, dan diagnosis.",
+   "Mutu"
+  ],
+  "digital": [
+   "Pabrik cerdas dan otomasi",
+   "Industri 4.0 dalam praktik: kembaran digital, robot, kendali, ERP, data, dan proses otomatis.",
+   "Otomasi"
+  ],
+  "processes": [
+   "Proses manufaktur",
+   "Bagaimana komponen dibuat: cetak 3D, pemesinan, laser, pembentukan, pemolesan, dan pencetakan.",
+   "Manufaktur"
+  ],
+  "people": [
+   "Ergonomi dan keselamatan",
+   "Pekerjaan yang cocok bagi manusia: postur, faktor manusia, interaksi mesin, risiko, dan pencegahan.",
+   "Keselamatan"
+  ],
+  "projects": [
+   "Proyek dan manajemen rekayasa",
+   "Dari ide sampai serah terima: kendali proyek, pengembangan produk, rekayasa sistem, dan dukungan keputusan.",
+   "Proyek"
+  ],
+  "green": [
+   "Energi dan keberlanjutan",
+   "Menghasilkan lebih dengan lebih sedikit: efisiensi energi, daur ulang, biaya siklus hidup, dan tambang.",
+   "Berkelanjutan"
+  ]
+ },
+ "nav_home": "Beranda",
+ "nav_fields": "Bidang",
+ "nav_search": "Cari",
+ "nav_tools": "Periksa",
+ "nav_charts": "Grafik",
+ "nav_saved": "Tersimpan",
+ "nav_about": "Tentang",
+ "hero_h": "Temukan artikel penting di bidang teknik industri",
+ "hero_p": "Cari di seluruh arsip bidang ini, atau masuk lewat cabang yang Anda minati.",
+ "search_big_ph": "Coba: penjadwalan job shop",
+ "go": "Cari",
+ "try": "Coba",
+ "stat_total": "artikel di arsip",
+ "stat_topics": "topik",
+ "stat_week": "baru pekan ini",
+ "fields_h": "Cabang teknik industri",
+ "fields_p": "Sembilan cabang dan {n} topik. Buka cabang untuk melihat topik dan artikelnya.",
+ "week_n": "Pekan ini: {n}",
+ "total_n": "Arsip: {n}",
+ "topics_h": "Topik",
+ "week_h": "Artikel pekan ini",
+ "see_all": "Lihat semua",
+ "trend_h": "Artikel per tahun",
+ "most_cited": "Paling banyak dikutip",
+ "newest": "Terbaru",
+ "relevance": "Paling cocok",
+ "search_in_topic": "Cari di dalam topik ini",
+ "search_h": "Cari di arsip teknik industri",
+ "search_note": "Mencari di judul, abstrak, dan kata kunci. Tulis dalam bahasa Anda, atau gunakan AND, OR, dan \"tanda kutip\" untuk frasa persis.",
+ "mode_l": "Kecocokan",
+ "mode_all": "Semua kata",
+ "mode_phrase": "Frasa persis",
+ "mode_any": "Salah satu kata",
+ "where_l": "Di mana",
+ "where_fields": "Semua sembilan cabang",
+ "where_all": "Semua bidang ilmu",
+ "year_l": "Dari tahun",
+ "year_any": "Tahun apa pun",
+ "type_l": "Jenis",
+ "any": "Semua",
+ "open_only": "Hanya yang gratis dibaca",
+ "results": "Hasil: {n}",
+ "asked": "Kami mencari: {x}",
+ "not_translated": "Kata yang tidak dapat kami terjemahkan, dilewati: {x}",
+ "no_results": "Tidak ada hasil. Coba lebih sedikit kata, “Salah satu kata”, atau “Semua bidang ilmu”.",
+ "fallback": "Arsip tidak dapat dihubungi, jadi hasil ini hanya dari artikel pekan ini.",
+ "cited": "Dikutip {n} kali",
+ "open_access": "Gratis dibaca",
+ "key_h": "Naikkan batas harian Anda",
+ "key_p": "Setiap pengunjung punya batas gratis yang kecil. Ambil kunci gratis dari {link} dan tempel di sini. Kunci tetap di peramban ini dan hanya dikirim ke OpenAlex.",
+ "key_l": "Kunci OpenAlex",
+ "key_save": "Simpan kunci",
+ "key_saved": "Tersimpan di peramban ini",
+ "paper_open": "Buka artikel asli",
+ "save": "Simpan",
+ "unsave": "Tersimpan",
+ "cite": "Salin sitasi",
+ "bib": "Salin BibTeX",
+ "copied": "Tersalin",
+ "similar": "Artikel terkait pekan ini",
+ "saved_h": "Artikel tersimpan Anda",
+ "saved_p": "Hanya tersimpan di peramban ini.",
+ "saved_none": "Belum ada yang disimpan. Tekan “Simpan” di halaman artikel mana pun.",
+ "saved_bib": "Salin semua sebagai BibTeX",
+ "loading": "Memuat artikel…",
+ "missing_page": "Halaman ini tidak ditemukan.",
+ "search_first": "Ketik kata di atas untuk mulai, atau pilih salah satu:"
 }

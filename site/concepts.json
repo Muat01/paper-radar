@@ -1,0 +1,2396 @@
+{
+"languages": [
+"en",
+"ar",
+"id",
+"de",
+"ru",
+"hi"
+],
+"concepts": [
+[
+[
+"job shop scheduling",
+"job-shop"
+],
+[
+"جدوله الورش",
+"جدوله ورشه",
+"ورشه العمل"
+],
+[
+"job shop"
+],
+[
+"werkstattfertigung",
+"maschinenbelegung"
+],
+[
+"расписани цех",
+"цехов расписани"
+],
+[
+"जॉब शॉप"
+]
+],
+[
+[
+"flow shop"
+],
+[
+"ورشه التدفق",
+"خط التدفق"
+],
+[
+"flow shop"
+],
+[
+"fließfertigung",
+"reihenfertigung"
+],
+[
+"поточн"
+],
+[
+"फ्लो शॉप"
+]
+],
+[
+[
+"scheduling",
+"timetabling"
+],
+[
+"جدول"
+],
+[
+"penjadwalan"
+],
+[
+"ablaufplanung",
+"terminplanung"
+],
+[
+"расписани",
+"календарн"
+],
+[
+"शेड्यूल",
+"अनुसूच"
+]
+],
+[
+[
+"production planning"
+],
+[
+"تخطيط الانتاج"
+],
+[
+"perencanaan produksi"
+],
+[
+"produktionsplanung"
+],
+[
+"планировани производств"
+],
+[
+"उत्पादन योजना"
+]
+],
+[
+[
+"vehicle routing problem",
+"vehicle routing"
+],
+[
+"مسارات المركبات",
+"توجيه المركبات",
+"مسار المركب",
+"توجيه الشاحنات"
+],
+[
+"rute kendaraan"
+],
+[
+"tourenplanung",
+"fahrzeugroute"
+],
+[
+"маршрутизаци транспорт",
+"маршрут транспорт"
+],
+[
+"वाहन मार्ग"
+]
+],
+[
+[
+"traveling salesman problem",
+"travelling salesman"
+],
+[
+"البائع المتجول"
+],
+[
+"pedagang keliling"
+],
+[
+"handlungsreisende"
+],
+[
+"коммивояжер",
+"коммивояжёр"
+],
+[
+"ट्रैवलिंग सेल्समैन"
+]
+],
+[
+[
+"supply chain"
+],
+[
+"سلاسل الامداد",
+"سلسله الامداد",
+"سلاسل التوريد",
+"سلسله التوريد"
+],
+[
+"rantai pasok"
+],
+[
+"lieferkette"
+],
+[
+"цеп поставок"
+],
+[
+"आपूर्ति शृंखला",
+"आपूर्ति श्रृंखला"
+]
+],
+[
+[
+"inventory"
+],
+[
+"المخزون",
+"مخزون"
+],
+[
+"persediaan",
+"inventori"
+],
+[
+"lagerbest",
+"bestandsmanagement"
+],
+[
+"запас"
+],
+[
+"इन्वेंटरी",
+"भंडार प्रबंधन"
+]
+],
+[
+[
+"warehouse"
+],
+[
+"مستودع",
+"المخازن"
+],
+[
+"gudang",
+"pergudangan"
+],
+[
+"lagerhaltung",
+"lagerhaus"
+],
+[
+"склад"
+],
+[
+"गोदाम"
+]
+],
+[
+[
+"logistics"
+],
+[
+"لوجست",
+"لوجيست"
+],
+[
+"logistik"
+],
+[
+"logistik"
+],
+[
+"логистик"
+],
+[
+"लॉजिस्टिक"
+]
+],
+[
+[
+"supplier selection"
+],
+[
+"اختيار المورد"
+],
+[
+"pemilihan pemasok"
+],
+[
+"lieferantenauswahl"
+],
+[
+"выбор поставщик"
+],
+[
+"आपूर्तिकर्ता चयन"
+]
+],
+[
+[
+"port",
+"container terminal"
+],
+[
+"الموانئ",
+"ميناء"
+],
+[
+"pelabuhan"
+],
+[
+"hafen",
+"häfen"
+],
+[
+"порт"
+],
+[
+"बंदरगाह"
+]
+],
+[
+[
+"transportation"
+],
+[
+"النقل"
+],
+[
+"transportasi"
+],
+[
+"transportwesen"
+],
+[
+"транспорт"
+],
+[
+"परिवहन"
+]
+],
+[
+[
+"last mile delivery",
+"last-mile"
+],
+[
+"الميل الاخير",
+"توصيل الطلبات"
+],
+[
+"pengiriman last mile"
+],
+[
+"letzte meile"
+],
+[
+"последн мил"
+],
+[
+"अंतिम मील"
+]
+],
+[
+[
+"demand forecasting",
+"forecasting"
+],
+[
+"توقع الطلب",
+"التنبؤ بالطلب"
+],
+[
+"peramalan permintaan"
+],
+[
+"bedarfsprognose",
+"nachfrageprognose"
+],
+[
+"прогноз спрос"
+],
+[
+"मांग पूर्वानुमान",
+"माँग पूर्वानुमान"
+]
+],
+[
+[
+"forecasting"
+],
+[
+"التنبؤ",
+"تنبؤ",
+"توقع"
+],
+[
+"peramalan"
+],
+[
+"prognose"
+],
+[
+"прогноз"
+],
+[
+"पूर्वानुमान"
+]
+],
+[
+[
+"quality control"
+],
+[
+"ضبط الجوده",
+"مراقبه الجوده"
+],
+[
+"pengendalian mutu",
+"pengendalian kualitas",
+"kontrol kualitas"
+],
+[
+"qualitätskontrolle",
+"qualitätssicherung"
+],
+[
+"контрол качеств"
+],
+[
+"गुणवत्ता नियंत्रण"
+]
+],
+[
+[
+"quality management"
+],
+[
+"اداره الجوده",
+"الجوده الشامله"
+],
+[
+"manajemen mutu",
+"manajemen kualitas"
+],
+[
+"qualitätsmanagement"
+],
+[
+"менеджмент качеств",
+"управлени качеств"
+],
+[
+"गुणवत्ता प्रबंधन"
+]
+],
+[
+[
+"quality"
+],
+[
+"الجوده",
+"جوده"
+],
+[
+"mutu",
+"kualitas"
+],
+[
+"qualität"
+],
+[
+"качеств"
+],
+[
+"गुणवत्ता"
+]
+],
+[
+[
+"control chart",
+"statistical process control"
+],
+[
+"خرائط المراقبه",
+"خرائط التحكم",
+"الضبط الاحصائي"
+],
+[
+"peta kendali",
+"diagram kendali"
+],
+[
+"regelkarte",
+"prozessregelung"
+],
+[
+"контрольн карт"
+],
+[
+"नियंत्रण चार्ट"
+]
+],
+[
+[
+"six sigma"
+],
+[
+"ستة سيجما",
+"سته سيجما",
+"سيكس سيجما"
+],
+[
+"six sigma"
+],
+[
+"six sigma"
+],
+[
+"шест сигм"
+],
+[
+"सिक्स सिग्मा"
+]
+],
+[
+[
+"lean manufacturing",
+"lean production"
+],
+[
+"التصنيع الرشيق",
+"الانتاج الرشيق"
+],
+[
+"lean manufacturing"
+],
+[
+"schlanke produktion"
+],
+[
+"бережлив"
+],
+[
+"लीन"
+]
+],
+[
+[
+"defect detection",
+"surface defect"
+],
+[
+"كشف العيوب",
+"اكتشاف العيوب",
+"العيوب"
+],
+[
+"deteksi cacat"
+],
+[
+"fehlererkennung",
+"oberflächenfehler"
+],
+[
+"дефект"
+],
+[
+"दोष पहचान"
+]
+],
+[
+[
+"predictive maintenance"
+],
+[
+"الصيانه التنبؤي",
+"الصيانه التوقعي"
+],
+[
+"pemeliharaan prediktif",
+"perawatan prediktif"
+],
+[
+"vorausschauende wartung",
+"vorausschauende instandhaltung"
+],
+[
+"предиктивн обслуживани",
+"прогнозн обслуживани"
+],
+[
+"पूर्वानुमानित रखरखाव"
+]
+],
+[
+[
+"maintenance"
+],
+[
+"الصيانه",
+"صيانه"
+],
+[
+"pemeliharaan",
+"perawatan mesin"
+],
+[
+"instandhaltung",
+"wartung"
+],
+[
+"обслуживани",
+"ремонт"
+],
+[
+"रखरखाव",
+"अनुरक्षण"
+]
+],
+[
+[
+"reliability"
+],
+[
+"الموثوقيه",
+"موثوقيه",
+"الاعتماديه"
+],
+[
+"keandalan"
+],
+[
+"zuverlässigkeit"
+],
+[
+"надежност",
+"надёжност"
+],
+[
+"विश्वसनीयता"
+]
+],
+[
+[
+"fault diagnosis",
+"fault detection"
+],
+[
+"تشخيص الاعطال",
+"كشف الاعطال",
+"الاعطال"
+],
+[
+"diagnosis kerusakan",
+"deteksi kerusakan"
+],
+[
+"fehlerdiagnose"
+],
+[
+"диагностик неисправност",
+"неисправност"
+],
+[
+"दोष निदान"
+]
+],
+[
+[
+"remaining useful life"
+],
+[
+"العمر المتبقي"
+],
+[
+"sisa umur"
+],
+[
+"restlebensdauer"
+],
+[
+"остаточн ресурс"
+],
+[
+"शेष उपयोगी जीवन"
+]
+],
+[
+[
+"digital twin"
+],
+[
+"التوام الرقم",
+"توام رقم",
+"التوائم الرقم"
+],
+[
+"kembaran digital"
+],
+[
+"digitaler zwilling",
+"digitale zwilling"
+],
+[
+"цифров двойник"
+],
+[
+"डिजिटल ट्विन"
+]
+],
+[
+[
+"industry 4.0",
+"smart manufacturing",
+"smart factory"
+],
+[
+"الصناعه 4.0",
+"المصانع الذكيه",
+"المصنع الذكي",
+"التصنيع الذكي"
+],
+[
+"industri 4.0",
+"pabrik cerdas",
+"manufaktur cerdas"
+],
+[
+"industrie 4.0",
+"smarte fabrik"
+],
+[
+"индустри 4.0",
+"умн завод",
+"умн производств"
+],
+[
+"उद्योग 4.0",
+"स्मार्ट कारखान"
+]
+],
+[
+[
+"digital transformation",
+"digitalization"
+],
+[
+"التحول الرقم"
+],
+[
+"transformasi digital"
+],
+[
+"digitalisierung",
+"digitale transformation"
+],
+[
+"цифров трансформаци",
+"цифровизаци"
+],
+[
+"डिजिटल परिवर्तन",
+"डिजिटल रूपांतरण"
+]
+],
+[
+[
+"robot",
+"robotics"
+],
+[
+"روبوت",
+"الروبوت"
+],
+[
+"robot"
+],
+[
+"roboter",
+"robotik"
+],
+[
+"робот"
+],
+[
+"रोबोट"
+]
+],
+[
+[
+"automation"
+],
+[
+"الاتمته",
+"اتمته"
+],
+[
+"otomasi",
+"otomatisasi"
+],
+[
+"automatisierung"
+],
+[
+"автоматизаци"
+],
+[
+"स्वचालन"
+]
+],
+[
+[
+"internet of things",
+"IoT"
+],
+[
+"انترنت الاشياء"
+],
+[
+"internet untuk segala"
+],
+[
+"internet der dinge"
+],
+[
+"интернет вещей"
+],
+[
+"इंटरनेट ऑफ थिंग्स"
+]
+],
+[
+[
+"machine learning"
+],
+[
+"تعلم الاله",
+"تعلم الالي",
+"التعلم الالي"
+],
+[
+"pembelajaran mesin"
+],
+[
+"maschinelles lernen",
+"maschinellem lernen"
+],
+[
+"машинн обучени"
+],
+[
+"मशीन लर्निंग"
+]
+],
+[
+[
+"deep learning"
+],
+[
+"التعلم العميق"
+],
+[
+"pembelajaran mendalam"
+],
+[
+"tiefes lernen"
+],
+[
+"глубок обучени"
+],
+[
+"डीप लर्निंग"
+]
+],
+[
+[
+"artificial intelligence"
+],
+[
+"الذكاء الاصطناعي",
+"ذكاء اصطناعي"
+],
+[
+"kecerdasan buatan"
+],
+[
+"künstliche intelligenz"
+],
+[
+"искусственн интеллект"
+],
+[
+"कृत्रिम बुद्धिमत्ता"
+]
+],
+[
+[
+"optimization",
+"optimisation"
+],
+[
+"التحسين",
+"تحسين",
+"الامثليه"
+],
+[
+"optimasi",
+"optimisasi"
+],
+[
+"optimierung"
+],
+[
+"оптимизаци"
+],
+[
+"अनुकूलन"
+]
+],
+[
+[
+"genetic algorithm"
+],
+[
+"الخوارزميه الجينيه",
+"الخوارزميات الجينيه",
+"خوارزميه جينيه"
+],
+[
+"algoritma genetika"
+],
+[
+"genetischer algorithmus",
+"genetische algorithm"
+],
+[
+"генетическ алгоритм"
+],
+[
+"आनुवंशिक एल्गोरि",
+"जेनेटिक एल्गोरि"
+]
+],
+[
+[
+"particle swarm optimization",
+"particle swarm"
+],
+[
+"سرب الجسيمات",
+"اسراب الجسيمات"
+],
+[
+"kawanan partikel"
+],
+[
+"partikelschwarm"
+],
+[
+"ро частиц"
+],
+[
+"कण झुंड",
+"पार्टिकल स्वार्म"
+]
+],
+[
+[
+"linear programming"
+],
+[
+"البرمجه الخطيه"
+],
+[
+"pemrograman linear",
+"program linier"
+],
+[
+"lineare programmierung",
+"lineare optimierung"
+],
+[
+"линейн программировани"
+],
+[
+"रैखिक प्रोग्रामिंग"
+]
+],
+[
+[
+"operations research"
+],
+[
+"بحوث العمليات"
+],
+[
+"riset operasi"
+],
+[
+"operations research"
+],
+[
+"исследовани операций"
+],
+[
+"संक्रिया विज्ञान",
+"ऑपरेशंस रिसर्च"
+]
+],
+[
+[
+"simulation"
+],
+[
+"المحاكاه",
+"محاكاه"
+],
+[
+"simulasi"
+],
+[
+"simulation"
+],
+[
+"имитацион",
+"моделировани",
+"симуляци"
+],
+[
+"सिमुलेशन",
+"अनुकरण"
+]
+],
+[
+[
+"queueing",
+"queuing"
+],
+[
+"الطوابير",
+"طوابير",
+"صفوف الانتظار"
+],
+[
+"antrean",
+"antrian"
+],
+[
+"warteschlange"
+],
+[
+"очеред",
+"массов обслуживани"
+],
+[
+"कतार"
+]
+],
+[
+[
+"decision making",
+"decision-making"
+],
+[
+"اتخاذ القرار",
+"صنع القرار"
+],
+[
+"pengambilan keputusan"
+],
+[
+"entscheidungsfindung",
+"entscheidung"
+],
+[
+"приняти решени"
+],
+[
+"निर्णय"
+]
+],
+[
+[
+"multi-criteria decision making",
+"MCDM",
+"multicriteria"
+],
+[
+"متعدد المعايير"
+],
+[
+"multikriteria"
+],
+[
+"multikriteriell"
+],
+[
+"многокритериальн"
+],
+[
+"बहु-मानदंड",
+"बहुमानदंड"
+]
+],
+[
+[
+"analytic hierarchy process",
+"AHP"
+],
+[
+"التحليل الهرمي",
+"التسلسل الهرمي"
+],
+[
+"hierarki analitik"
+],
+[
+"analytischer hierarchieprozess"
+],
+[
+"анализ иерархи"
+],
+[
+"विश्लेषणात्मक पदानुक्रम"
+]
+],
+[
+[
+"data envelopment analysis"
+],
+[
+"مغلف البيانات",
+"تطويق البيانات",
+"تحليل مغلف"
+],
+[
+"data envelopment"
+],
+[
+"data envelopment"
+],
+[
+"анализ среды функционировани",
+"оболочечн"
+],
+[
+"डेटा एनवेलपमेंट"
+]
+],
+[
+[
+"additive manufacturing",
+"3D printing"
+],
+[
+"الطباعه ثلاثيه الابعاد",
+"التصنيع بالاضافه",
+"طباعه ثلاثيه"
+],
+[
+"cetak 3d",
+"pencetakan 3d",
+"manufaktur aditif"
+],
+[
+"3d-druck",
+"additive fertigung"
+],
+[
+"3d-печат",
+"3d печат",
+"аддитивн"
+],
+[
+"3d प्रिंटिंग",
+"योगात्मक निर्माण"
+]
+],
+[
+[
+"machining",
+"milling",
+"turning"
+],
+[
+"التشغيل الالي",
+"الخراطه",
+"التفريز"
+],
+[
+"pemesinan"
+],
+[
+"zerspanung"
+],
+[
+"резани",
+"механообработк"
+],
+[
+"मशीनिंग"
+]
+],
+[
+[
+"laser"
+],
+[
+"الليزر",
+"ليزر"
+],
+[
+"laser"
+],
+[
+"laser"
+],
+[
+"лазер"
+],
+[
+"लेज़र",
+"लेजर"
+]
+],
+[
+[
+"surface roughness"
+],
+[
+"خشونه السطح"
+],
+[
+"kekasaran permukaan"
+],
+[
+"oberflächenrauheit",
+"rauheit"
+],
+[
+"шероховатост"
+],
+[
+"सतह खुरदरा"
+]
+],
+[
+[
+"injection molding",
+"injection moulding"
+],
+[
+"القولبه بالحقن",
+"حقن البلاستيك"
+],
+[
+"cetak injeksi"
+],
+[
+"spritzguss",
+"spritzgieß"
+],
+[
+"лить под давлением"
+],
+[
+"इंजेक्शन मोल्डिंग"
+]
+],
+[
+[
+"metal forming"
+],
+[
+"تشكيل المعادن"
+],
+[
+"pembentukan logam"
+],
+[
+"umformtechnik"
+],
+[
+"обработк металлов давлени"
+],
+[
+"धातु रूपण"
+]
+],
+[
+[
+"assembly line"
+],
+[
+"خط التجميع",
+"خطوط التجميع"
+],
+[
+"lini perakitan"
+],
+[
+"montagelinie",
+"fließband"
+],
+[
+"сборочн лини",
+"конвейер"
+],
+[
+"असेंबली लाइन"
+]
+],
+[
+[
+"line balancing"
+],
+[
+"موازنه الخط",
+"موازنه خطوط"
+],
+[
+"keseimbangan lini",
+"penyeimbangan lini"
+],
+[
+"bandabstimmung",
+"austaktung"
+],
+[
+"балансировк лини"
+],
+[
+"लाइन संतुलन"
+]
+],
+[
+[
+"facility layout"
+],
+[
+"تخطيط المصنع",
+"ترتيب المصنع",
+"تخطيط المرافق"
+],
+[
+"tata letak"
+],
+[
+"fabriklayout",
+"anlagenlayout"
+],
+[
+"планировк цех",
+"размещени оборудовани"
+],
+[
+"सुविधा विन्यास"
+]
+],
+[
+[
+"ergonomics"
+],
+[
+"بيئه العمل",
+"الارجونوميكس",
+"ارغونوميا",
+"هندسه بشريه"
+],
+[
+"ergonomi"
+],
+[
+"ergonomie"
+],
+[
+"эргономик"
+],
+[
+"एर्गोनॉमिक्स"
+]
+],
+[
+[
+"occupational safety",
+"occupational health and safety"
+],
+[
+"السلامه المهنيه",
+"الصحه المهنيه",
+"السلامه والصحه"
+],
+[
+"keselamatan kerja",
+"kesehatan kerja"
+],
+[
+"arbeitsschutz",
+"arbeitssicherheit"
+],
+[
+"охран труда"
+],
+[
+"व्यावसायिक सुरक्षा"
+]
+],
+[
+[
+"risk assessment",
+"risk analysis",
+"risk management"
+],
+[
+"تحليل المخاطر",
+"تقييم المخاطر",
+"اداره المخاطر"
+],
+[
+"penilaian risiko",
+"analisis risiko",
+"manajemen risiko"
+],
+[
+"risikoanalyse",
+"risikobewertung",
+"risikomanagement"
+],
+[
+"анализ риск",
+"оценк риск",
+"управлени риск"
+],
+[
+"जोखिम"
+]
+],
+[
+[
+"human factors"
+],
+[
+"العوامل البشريه"
+],
+[
+"faktor manusia"
+],
+[
+"menschliche faktoren"
+],
+[
+"человеческ фактор"
+],
+[
+"मानवीय कारक"
+]
+],
+[
+[
+"project management"
+],
+[
+"اداره المشاريع"
+],
+[
+"manajemen proyek"
+],
+[
+"projektmanagement"
+],
+[
+"управлени проект"
+],
+[
+"परियोजना प्रबंधन"
+]
+],
+[
+[
+"construction"
+],
+[
+"البناء",
+"التشييد"
+],
+[
+"konstruksi"
+],
+[
+"bauwesen",
+"bauprojekt"
+],
+[
+"строительств"
+],
+[
+"निर्माण परियोजना"
+]
+],
+[
+[
+"product development",
+"product design"
+],
+[
+"تطوير المنتج",
+"تصميم المنتج"
+],
+[
+"pengembangan produk",
+"desain produk"
+],
+[
+"produktentwicklung"
+],
+[
+"разработк продукт"
+],
+[
+"उत्पाद विकास",
+"उत्पाद डिज़ाइन"
+]
+],
+[
+[
+"energy efficiency",
+"energy consumption"
+],
+[
+"كفاءه الطاقه",
+"استهلاك الطاقه"
+],
+[
+"efisiensi energi",
+"konsumsi energi"
+],
+[
+"energieeffizienz",
+"energieverbrauch"
+],
+[
+"энергоэффективност",
+"энергопотреблени"
+],
+[
+"ऊर्जा दक्षता",
+"ऊर्जा खपत"
+]
+],
+[
+[
+"circular economy"
+],
+[
+"الاقتصاد الدائري"
+],
+[
+"ekonomi sirkular"
+],
+[
+"kreislaufwirtschaft"
+],
+[
+"циркулярн экономик"
+],
+[
+"चक्रीय अर्थव्यवस्था"
+]
+],
+[
+[
+"sustainability",
+"sustainable"
+],
+[
+"الاستدامه",
+"مستدام",
+"المستدام"
+],
+[
+"keberlanjutan",
+"berkelanjutan"
+],
+[
+"nachhaltig"
+],
+[
+"устойчив развити"
+],
+[
+"टिकाऊ",
+"स्थिरता",
+"सतत"
+]
+],
+[
+[
+"recycling"
+],
+[
+"اعاده التدوير",
+"تدوير"
+],
+[
+"daur ulang"
+],
+[
+"recycling"
+],
+[
+"переработк отход"
+],
+[
+"पुनर्चक्रण"
+]
+],
+[
+[
+"life cycle assessment"
+],
+[
+"تقييم دوره الحياه",
+"دوره الحياه"
+],
+[
+"penilaian siklus hidup"
+],
+[
+"ökobilanz"
+],
+[
+"жизненн цикл"
+],
+[
+"जीवन चक्र",
+"जीवन-चक्र"
+]
+],
+[
+[
+"healthcare",
+"hospital"
+],
+[
+"الرعايه الصحيه",
+"المستشف",
+"مستشف"
+],
+[
+"rumah sakit",
+"layanan kesehatan"
+],
+[
+"krankenhaus",
+"gesundheitswesen"
+],
+[
+"больниц",
+"здравоохранени"
+],
+[
+"अस्पताल",
+"स्वास्थ्य सेवा"
+]
+],
+[
+[
+"productivity"
+],
+[
+"الانتاجيه",
+"انتاجيه"
+],
+[
+"produktivitas"
+],
+[
+"produktivität"
+],
+[
+"производительност"
+],
+[
+"उत्पादकता"
+]
+],
+[
+[
+"manufacturing"
+],
+[
+"التصنيع",
+"تصنيع"
+],
+[
+"manufaktur"
+],
+[
+"fertigung"
+],
+[
+"производств"
+],
+[
+"विनिर्माण"
+]
+],
+[
+[
+"traffic",
+"traffic congestion"
+],
+[
+"الازدحام",
+"زحام",
+"المرور"
+],
+[
+"kemacetan",
+"lalu lintas"
+],
+[
+"verkehr"
+],
+[
+"пробк",
+"дорожн движени"
+],
+[
+"यातायात"
+]
+],
+[
+[
+"enterprise resource planning",
+"ERP"
+],
+[
+"تخطيط موارد"
+],
+[
+"perencanaan sumber daya perusahaan"
+],
+[
+"erp-system"
+],
+[
+"планировани ресурс предприяти"
+],
+[
+"उद्यम संसाधन"
+]
+],
+[
+[
+"production"
+],
+[
+"الانتاج",
+"انتاج"
+],
+[
+"produksi"
+],
+[
+"produktion"
+],
+[
+"производств"
+],
+[
+"उत्पादन"
+]
+],
+[
+[
+"smart",
+"intelligent"
+],
+[
+"ذكي",
+"الذكي"
+],
+[
+"cerdas",
+"pintar"
+],
+[
+"intelligent"
+],
+[
+"умн",
+"интеллектуальн"
+],
+[
+"स्मार्ट"
+]
+],
+[
+[
+"efficiency"
+],
+[
+"كفاءه",
+"الكفاءه"
+],
+[
+"efisiensi"
+],
+[
+"effizienz"
+],
+[
+"эффективност"
+],
+[
+"दक्षता"
+]
+],
+[
+[
+"performance"
+],
+[
+"الاداء",
+"اداء"
+],
+[
+"kinerja"
+],
+[
+"leistung"
+],
+[
+"производительност",
+"показател"
+],
+[
+"प्रदर्शन"
+]
+],
+[
+[
+"factory",
+"plant"
+],
+[
+"المصنع",
+"المصانع",
+"مصنع",
+"مصانع"
+],
+[
+"pabrik"
+],
+[
+"fabrik"
+],
+[
+"завод",
+"фабрик"
+],
+[
+"कारखान"
+]
+],
+[
+[
+"cost"
+],
+[
+"تكلفه",
+"التكلفه",
+"التكاليف",
+"تكاليف",
+"كلفه"
+],
+[
+"biaya"
+],
+[
+"kosten"
+],
+[
+"стоимост",
+"затрат",
+"издерж"
+],
+[
+"लागत"
+]
+],
+[
+[
+"energy"
+],
+[
+"الطاقه",
+"طاقه"
+],
+[
+"energi"
+],
+[
+"energie"
+],
+[
+"энерги"
+],
+[
+"ऊर्जा"
+]
+],
+[
+[
+"safety"
+],
+[
+"السلامه",
+"سلامه"
+],
+[
+"keselamatan"
+],
+[
+"sicherheit"
+],
+[
+"безопасност"
+],
+[
+"सुरक्षा"
+]
+],
+[
+[
+"worker",
+"employee"
+],
+[
+"العمال",
+"عمال",
+"الموظف",
+"العامل"
+],
+[
+"pekerja",
+"karyawan"
+],
+[
+"arbeiter",
+"beschäftigte"
+],
+[
+"работник",
+"рабоч"
+],
+[
+"श्रमिक",
+"कर्मचारी"
+]
+],
+[
+[
+"path planning"
+],
+[
+"تخطيط المسار",
+"تخطيط مسار"
+],
+[
+"perencanaan jalur"
+],
+[
+"bahnplanung"
+],
+[
+"планировани пути"
+],
+[
+"पथ योजना"
+]
+],
+[
+[
+"planning"
+],
+[
+"تخطيط",
+"التخطيط"
+],
+[
+"perencanaan"
+],
+[
+"planung"
+],
+[
+"планировани"
+],
+[
+"योजना"
+]
+],
+[
+[
+"design"
+],
+[
+"تصميم",
+"التصميم"
+],
+[
+"desain",
+"perancangan"
+],
+[
+"gestaltung",
+"entwurf"
+],
+[
+"проектировани",
+"дизайн"
+],
+[
+"डिज़ाइन",
+"डिजाइन"
+]
+],
+[
+[
+"drone",
+"unmanned aerial vehicle"
+],
+[
+"الدرون",
+"درون",
+"الطائرات المسيره",
+"طائرات مسيره",
+"بدون طيار"
+],
+[
+"drone",
+"pesawat nirawak"
+],
+[
+"drohne"
+],
+[
+"дрон",
+"беспилотн"
+],
+[
+"ड्रोन"
+]
+],
+[
+[
+"algorithm"
+],
+[
+"خوارزمي"
+],
+[
+"algoritma"
+],
+[
+"algorithmus",
+"algorithmen"
+],
+[
+"алгоритм"
+],
+[
+"एल्गोरि"
+]
+],
+[
+[
+"data"
+],
+[
+"البيانات",
+"بيانات"
+],
+[
+"data"
+],
+[
+"daten"
+],
+[
+"данны"
+],
+[
+"डेटा"
+]
+],
+[
+[
+"computer vision",
+"machine vision"
+],
+[
+"الرؤيه الحاسوبي",
+"رؤيه حاسوبي"
+],
+[
+"visi komputer"
+],
+[
+"maschinelles sehen",
+"bildverarbeitung"
+],
+[
+"компьютерн зрени"
+],
+[
+"कंप्यूटर विज़न"
+]
+],
+[
+[
+"neural network"
+],
+[
+"الشبكات العصبي",
+"شبكه عصبي",
+"الشبكه العصبي"
+],
+[
+"jaringan saraf"
+],
+[
+"neuronale",
+"neuronales"
+],
+[
+"нейронн сет",
+"нейросет"
+],
+[
+"तंत्रिका नेटवर्क",
+"न्यूरल नेटवर्क"
+]
+],
+[
+[
+"waiting time"
+],
+[
+"وقت الانتظار",
+"زمن الانتظار"
+],
+[
+"waktu tunggu"
+],
+[
+"wartezeit"
+],
+[
+"время ожидани"
+],
+[
+"प्रतीक्षा समय"
+]
+],
+[
+[
+"small and medium-sized enterprises",
+"SMEs"
+],
+[
+"المشاريع الصغيره",
+"المؤسسات الصغيره",
+"الشركات الصغيره"
+],
+[
+"umkm",
+"ukm"
+],
+[
+"kmu",
+"mittelstand"
+],
+[
+"мал бизнес",
+"малы предприяти"
+],
+[
+"लघु उद्योग"
+]
+],
+[
+[
+"textile",
+"garment"
+],
+[
+"النسيج",
+"الملابس"
+],
+[
+"tekstil",
+"garmen"
+],
+[
+"textil"
+],
+[
+"текстил",
+"швейн"
+],
+[
+"कपड़ा"
+]
+],
+[
+[
+"food industry",
+"food"
+],
+[
+"الاغذيه",
+"الغذاء",
+"الغذائيه"
+],
+[
+"pangan",
+"makanan"
+],
+[
+"lebensmittel"
+],
+[
+"пищев"
+],
+[
+"खाद्य"
+]
+],
+[
+[
+"automotive",
+"automobile"
+],
+[
+"السيارات",
+"سيارات"
+],
+[
+"otomotif"
+],
+[
+"automobil"
+],
+[
+"автомобил"
+],
+[
+"ऑटोमोटिव"
+]
+],
+[
+[
+"cement"
+],
+[
+"الاسمنت",
+"اسمنت"
+],
+[
+"semen"
+],
+[
+"zement"
+],
+[
+"цемент"
+],
+[
+"सीमेंट"
+]
+],
+[
+[
+"steel"
+],
+[
+"الصلب",
+"الفولاذ",
+"الحديد"
+],
+[
+"baja"
+],
+[
+"stahl"
+],
+[
+"стал"
+],
+[
+"इस्पात"
+]
+],
+[
+[
+"mining"
+],
+[
+"التعدين",
+"المناجم"
+],
+[
+"pertambangan",
+"tambang"
+],
+[
+"bergbau"
+],
+[
+"горнодобыва",
+"горн дел"
+],
+[
+"खनन"
+]
+],
+[
+[
+"waste"
+],
+[
+"النفايات",
+"المخلفات",
+"الهدر"
+],
+[
+"limbah"
+],
+[
+"abfall",
+"verschwendung"
+],
+[
+"отход"
+],
+[
+"अपशिष्ट",
+"कचर"
+]
+],
+[
+[
+"electric vehicle"
+],
+[
+"المركبات الكهربائ",
+"السيارات الكهربائ"
+],
+[
+"kendaraan listrik"
+],
+[
+"elektrofahrzeug"
+],
+[
+"электромобил"
+],
+[
+"इलेक्ट्रिक वाहन"
+]
+],
+[
+[
+"uncertainty"
+],
+[
+"عدم اليقين",
+"اللايقين"
+],
+[
+"ketidakpastian"
+],
+[
+"unsicherheit"
+],
+[
+"неопределенност",
+"неопределённост"
+],
+[
+"अनिश्चितता"
+]
+]
+],
+"acronyms": {
+"VRP": "vehicle routing",
+"TSP": "traveling salesman",
+"JSSP": "job shop scheduling",
+"JSP": "job shop scheduling",
+"FJSP": "flexible job shop",
+"AGV": "automated guided vehicle",
+"AMR": "autonomous mobile robot",
+"SPC": "statistical process control",
+"FMEA": "failure mode and effects analysis",
+"OEE": "overall equipment effectiveness",
+"RUL": "remaining useful life",
+"AHP": "analytic hierarchy process",
+"MCDM": "multi-criteria decision making",
+"DEA": "data envelopment analysis",
+"QFD": "quality function deployment",
+"MRP": "material requirements planning",
+"JIT": "just in time",
+"TPM": "total productive maintenance",
+"TQM": "total quality management",
+"RPA": "robotic process automation",
+"PSO": "particle swarm optimization",
+"GA": "genetic algorithm",
+"ACO": "ant colony optimization",
+"MILP": "mixed-integer linear programming",
+"LCA": "life cycle assessment",
+"BIM": "building information modeling",
+"CMP": "chemical mechanical polishing",
+"FDM": "fused deposition modeling",
+"SLM": "selective laser melting",
+"MSD": "musculoskeletal disorders",
+"WMSD": "musculoskeletal disorders",
+"RCPSP": "resource-constrained project scheduling"
+}
+}

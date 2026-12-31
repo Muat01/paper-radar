@@ -14,7 +14,7 @@ from validate import auc, spearman
 GOOD = {
     "id": "https://openalex.org/W1", "title": "A scheduling study", "publication_date": "2026-01-01",
     "publication_year": 2026, "type": "article", "language": "en", "doi": "https://doi.org/10.1/x",
-    "primary_topic": {"display_name": "Scheduling and Optimization Algorithms"},
+    "primary_topic": {"id": "https://openalex.org/T10551", "display_name": "Scheduling and Optimization Algorithms"},
     "primary_location": {"source": {"display_name": "J", "type": "journal", "is_core": True,
                                     "is_in_doaj": True, "listed_in": ["a", "b", "c"]}},
     "authorships": [{"author": {"display_name": "A. Author"}, "institutions": [{"id": "I1"}]}],
@@ -97,15 +97,23 @@ def test_a_used_up_budget_stops_the_run(monkeypatch):
 
 
 def test_picks_are_varied_and_clean():
-    papers = [paper(id=str(i)) for i in range(5)] + [paper(id="x", topic="Other", cites_retracted=1)]
-    chosen = picks(papers)
-    assert len(chosen) == 2 and all(p["verdict"] == "limited" for p in chosen)
+    home = {"a": "one", "b": "one", "c": "two", "d": "three"}
+    papers = [paper(id=t + str(i), topic=t) for t in "abc" for i in range(4)] + [paper(id="x", topic="d", cites_retracted=1)]
+    assert [home[p["topic"]] for p in picks(papers, home)] == ["one", "two"]
 
 
-def test_explained_papers_stay_on_the_reading_list():
-    papers = [paper(id=str(i), topic=str(i)) for i in range(20)]
-    assert "19" not in [p["id"] for p in picks(papers)]
-    assert picks(papers, explained={"19"})[0]["id"] == "19"
+def test_explained_papers_come_first():
+    home = {"a": "one", "c": "two"}
+    papers = [paper(id=t + str(i), topic=t) for t in "ac" for i in range(9)]
+    assert [p["id"] for p in picks(papers, home, explained={"a7", "a8", "c5"})] == ["a7", "c5", "a8"]
+
+
+def test_branches_and_topics_are_complete():
+    topics = [t for b in report.branches() for t in b["topics"]]
+    assert len(topics) == len(set(topics)) <= 100  # OpenAlex takes at most 100 values in a filter
+    for code, words in report.languages().items():
+        assert set(words["topics"]) == set(topics), code
+        assert set(words["branches"]) == {b["key"] for b in report.branches()}, code
 
 
 def test_diagram_is_stored_and_not_paid_for_twice(monkeypatch, tmp_path):
@@ -144,10 +152,20 @@ def test_stored_diagrams_are_complete():
 
 def test_site_and_csv(tmp_path):
     p = paper(title="=HYPERLINK(1) </script>")
-    report.write_site([p], [p], tmp_path, date(2026, 1, 1), date(2026, 1, 7))
-    text = (tmp_path / "papers.js").read_text(encoding="utf-8")
-    assert json.loads(text.removeprefix("window.RADAR = ").rstrip(";\n"))["papers"][0]["id"] == p["id"]
-    assert (tmp_path / "index.html").exists() and (tmp_path / "statcheck.js").exists()
+    topics = [t for b in report.branches() for t in b["topics"]]
+    history = ([2024, 2025], {t: {"total": 5, "years": [2, 3]} for t in topics})
+    report.write_site([p], [p], history, tmp_path, date(2026, 1, 1), date(2026, 1, 7))
+
+    def read(name):
+        text = (tmp_path / "data" / f"{name}.js").read_text(encoding="utf-8")
+        return json.loads(text.split(" = ", 1)[1].rstrip(";\n"))
+
+    index = read("index")
+    assert index["dots"] == [["W1", 1, 100, "2026-01-01", "high"]]
+    assert sum(t["week"] for b in index["branches"] for t in b["topics"]) == 1
+    assert read("planning")[0]["title"] == p["title"] and read("supply") == []
+    assert set(index["languages"]) == set(report.languages())
+    assert all((tmp_path / page).exists() for page in report.PAGES)
     report.write_csv([p], tmp_path / "p.csv")
     row = next(csv.DictReader((tmp_path / "p.csv").open(encoding="utf-8-sig")))
     assert row["title"].startswith("'=")

@@ -50,12 +50,25 @@ def fetch_doi(doi):
     return fetch("doi:" + doi.strip().removeprefix("https://doi.org/").removeprefix("doi:"))
 
 
-def fetch_window(start, end, subfield=SUBFIELD):
+def fetch_window(start, end, topics):
     return fetch(
-        f"primary_topic.subfield.id:{subfield},type:{TYPES},"
+        f"primary_topic.id:{'|'.join(topics)},type:{TYPES},"
         f"from_publication_date:{start},to_publication_date:{end}",
         sort="publication_date:desc",
     )
+
+
+def topic_history(topics, last_year, years=10):
+    """For each topic: papers in all years, and papers in each of the last full years."""
+    base = f"primary_topic.id:{'|'.join(topics)},type:{TYPES}"
+
+    def count(extra=""):
+        groups = _get({"filter": base + extra, "group_by": "primary_topic.id"})["group_by"]
+        return {g["key"].rsplit("/", 1)[-1]: g["count"] for g in groups}
+
+    span = list(range(last_year - years + 1, last_year + 1))
+    total, by_year = count(), [count(f",publication_year:{y}") for y in span]
+    return span, {t: {"total": total.get(t, 0), "years": [c.get(t, 0) for c in by_year]} for t in topics}
 
 
 def lookup(ids, fields):
@@ -95,18 +108,17 @@ STATEMENTS = {
 
 def find_statements(papers):
     """Ask OpenAlex which full texts contain each statement. No text is downloaded."""
-    ids = [p["id"].rsplit("/", 1)[-1] for p in papers]
+    ids = [p["id"].rsplit("/", 1)[-1] for p in papers if p["has_fulltext"]]
     chunks = [ids[i:i + 100] for i in range(0, len(ids), 100)]
 
     def having(condition):
         return {w["id"] for c in chunks for w in _get({
             "filter": f"openalex:{'|'.join(c)},{condition}", "per_page": 100, "select": "id"})["results"]}
 
-    readable = having("has_fulltext:true")
     found = {name: having("fulltext.search.exact:" + " OR ".join(f'"{t}"' for t in phrases))
              for name, phrases in STATEMENTS.items()}
     for p in papers:
-        p["statements"] = {n: p["id"] in ids for n, ids in found.items()} if p["id"] in readable else None
+        p["statements"] = {n: p["id"] in ids for n, ids in found.items()} if p["has_fulltext"] else None
 
 
 def rebuild_abstract(index):
@@ -125,7 +137,8 @@ def to_record(work):
         "date": work.get("publication_date") or "",
         "year": work.get("publication_year"),
         "type": work.get("type") or "",
-        "topic": (work.get("primary_topic") or {}).get("display_name") or "Other",
+        "topic": ((work.get("primary_topic") or {}).get("id") or "").rsplit("/", 1)[-1],
+        "topic_name": (work.get("primary_topic") or {}).get("display_name") or "",
         "venue": source.get("display_name") or "",
         "venue_type": source.get("type") or "",
         "core": bool(source.get("is_core")),
@@ -139,6 +152,7 @@ def to_record(work):
         "language": work.get("language") or "",
         "references": work.get("referenced_works_count") or 0,
         "reference_ids": work.get("referenced_works") or [],
+        "has_fulltext": bool(work.get("has_fulltext")),
         "cites_retracted": 0,
         "recent_share": None,
         "statements": None,  # stays None when OpenAlex has no full text

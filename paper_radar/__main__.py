@@ -21,7 +21,6 @@ def main():
     parser = argparse.ArgumentParser(prog="paper_radar", description=__doc__)
     # Papers can reach OpenAlex days after they appear, so one day would miss many.
     parser.add_argument("--days", type=int, default=7)
-    parser.add_argument("--subfield", default=openalex.SUBFIELD, help="OpenAlex subfield number")
     parser.add_argument("--out", type=Path, default=Path("output"))
     parser.add_argument("--doi", help="inspect this one paper and print the report")
     parser.add_argument("--language", default="en", choices=sorted(report.languages()))
@@ -36,14 +35,17 @@ def main():
 
     end = date.today()
     start = end - timedelta(days=args.days - 1)
+    topics = [t for b in report.branches() for t in b["topics"]]
     hidden = set(json.loads((report.ROOT / "data" / "hidden.json").read_text()))
-    papers = build(w for w in openalex.fetch_window(start, end, args.subfield) if w["id"] not in hidden)
+    papers = build(w for w in openalex.fetch_window(start, end, topics) if w["id"] not in hidden)
     if not papers:
         raise SystemExit("No papers found, so the old site is kept.")
-    reading_list = picks(papers, explained=summaries.load())
+    home = {t: b["key"] for b in report.branches() for t in b["topics"]}
+    reading_list = picks(papers, home, explained=summaries.load())
     summaries.add_summaries(reading_list)
     args.out.mkdir(parents=True, exist_ok=True)
-    report.write_site(papers, reading_list, args.out, start, end)
+    history = openalex.topic_history(topics, end.year - 1)
+    report.write_site(papers, reading_list, history, args.out, start, end)
     report.write_csv(papers, args.out / "papers.csv")
     print(f"{start} to {end}: {len(papers)} papers. Open {args.out / 'index.html'}")
 

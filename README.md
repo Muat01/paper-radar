@@ -1,14 +1,32 @@
 # Paper Radar
 
-**Check your reference list before you submit, inspect any paper by DOI, and see which new industrial engineering papers to read first.**
+**Search the whole archive of industrial engineering, browse it by branch, and check any paper or reference list before you rely on it.**
 
-About 500 industrial engineering papers appear in a week. Which ones should you read first, and which need a second look? Paper Radar collects them, scores how well each one is documented, inspects it with checks that journals and integrity groups use, and shows the result on a website in six languages: Arabic, English, German, Hindi, Indonesian and Russian.
+About 2,800 papers in nine branches of industrial engineering appear in a week. Which ones should you read first, and which need a second look? Paper Radar collects them, scores how well each one is documented, inspects it with checks that journals and integrity groups use, and shows the result on a website in six languages: Arabic, English, German, Hindi, Indonesian and Russian.
 
 **[Open the website](https://muat01.github.io/paper-radar/)**
 
 ![A week of papers on the radar](docs/radar.png)
 
 ![How the papers flow from type to journal to score](docs/charts.png)
+
+## Pages
+
+| Page | What it shows |
+|---|---|
+| **Home** | Search box, the radar of the week, the nine branches |
+| **Fields** | Nine branches with 71 topics. Each branch and each topic has its own page, with papers per year, this week's papers, the most cited and the newest |
+| **Search** | The whole OpenAlex archive of these topics, about 3.6 million papers, or all fields of science |
+| **Paper** | Inspection report, flow diagram, citation and BibTeX to copy, related papers |
+| **Check** | Reference list, DOI, statistics |
+| **Charts, Saved, About** | The week in charts, your own list, and how far the score can be trusted |
+
+### How the search stays precise
+
+- It looks in titles, abstracts and keywords, not in the full text, where a word can appear by chance.
+- All words must match. You can also ask for the exact phrase or for any word, or write `AND`, `OR`, `NOT` and quotes yourself.
+- Words in the six site languages are translated with a dictionary of about 100 terms (`site/concepts.json`), so a search in Arabic for "job shop scheduling" finds the English papers. The page always shows the question that was sent, and names the words it could not translate.
+- Each visitor has a small free daily limit at OpenAlex. A free key raises it, and stays in the visitor's browser.
 
 ## Check your own paper
 
@@ -56,10 +74,10 @@ These groups have not reviewed or endorsed this project.
 
 ## How it works
 
-1. **Collect** the articles, reviews, preprints and conference papers of the last 7 days in the OpenAlex subfield *Industrial and Manufacturing Engineering*.
+1. **Collect** the articles, reviews, preprints and conference papers of the last 7 days in 71 OpenAlex topics, grouped into nine branches (`site/branches.json`).
 2. **Score** the documentation from 0 to 100.
 3. **Inspect** the references and, where OpenAlex has the full text, the statements in it.
-4. **Pick ten** well documented papers with no warning or note, at most two per topic. A small flow diagram explains each one: problem, method, result, and one caution.
+4. **Pick** well documented papers with no warning or note from every branch. A small flow diagram explains each one: problem, method, result, and one caution.
 5. **Draw the week**: how papers flow from type to journal to score, which keywords share papers, and which countries they come from. A click on any part filters the list.
 
 ## Run it
@@ -75,14 +93,17 @@ python -m paper_radar --doi 10.1000/xyz  # inspect one paper; add --language ar 
 | `OPENALEX_API_KEY` | Free key from [openalex.org/settings/api](https://openalex.org/settings/api), needed for regular use |
 | `ANTHROPIC_API_KEY` | Optional and paid. Writes the flow diagrams for new picks in every site language. Without it, new picks show their report ring and keywords instead |
 | `--days 14` | Longer window |
-| `--subfield 2210` | Another OpenAlex subfield. Topic names are translated only for 2209 |
 
 ## Put it online
 
 1. Make the repository public.
 2. In **Settings > Pages**, set the source to **GitHub Actions**.
 3. In **Settings > Secrets and variables > Actions**, add `OPENALEX_API_KEY`.
-4. In **Actions > daily site**, press **Run workflow**. After that it runs every morning at 04:17 Jakarta time.
+4. In **Actions > daily site**, press **Run workflow**. After that it runs once a day. GitHub starts it some hours after 04:17 Jakarta time.
+
+## Add a topic
+
+Add its OpenAlex number to a branch in `site/branches.json`, and its name to `topics` in every file in `site/lang/`. A test finds what is missing. OpenAlex takes at most 100 topics in one question.
 
 ## Add a language
 
@@ -100,8 +121,8 @@ Every report has a link to tell us about an error. If a report is wrong or unfai
 - Retraction is a late and incomplete label. Some "ordinary" papers in the test may be retracted one day.
 - Plagiarism, manipulated images and invented raw data are not checked. They need specialist tools or a reviewer who reads the whole paper.
 - Statements are found by exact English phrases. A statement worded differently, or in another language, is missed.
-- OpenAlex has the full text of fewer than half of the new papers.
-- The translations and the first ten flow diagrams were written by Claude, the diagrams from the abstracts alone. Native speakers have not checked them yet, and corrections are welcome.
+- OpenAlex has the full text of only about half of the new papers.
+- The translations and the first flow diagrams were written by Claude, the diagrams from the abstracts alone. Native speakers have not checked them yet, and corrections are welcome.
 - Paper titles stay in their original language.
 
 ## Files
@@ -109,7 +130,9 @@ Every report has a link to tell us about an error. If a report is wrong or unfai
 | Path | Content |
 |---|---|
 | `paper_radar/` | Download, score and warnings, summaries, output |
-| `site/index.html` | The website |
+| `site/index.html`, `style.css`, `app.js` | The website and its pages |
+| `site/search.js`, `concepts.json` | The search and its dictionary |
+| `site/branches.json` | Branches and topics |
 | `site/lang/` | One file per language |
 | `site/charts.js` | The interactive charts, with no library |
 | `site/tools.js`, `site/statcheck.js` | The tools that run in the browser. Tests keep their verdicts equal to the Python ones |

@@ -174,16 +174,20 @@ def score(paper):
             "verdict": verdict(paper, rows, warnings)}
 
 
-def picks(papers, n=10, per_topic=2, explained=()):
-    """A varied reading list: well documented papers without any warning.
+def picks(papers, home, n=12, per_branch=2, explained=()):
+    """The reading list: well documented papers without any warning, from every branch.
 
-    Papers that already have a diagram (`explained`) come first while they are in the window."""
+    `home` gives the branch of each topic. Papers that already have a diagram (`explained`)
+    come first while they are in the window. Each branch gets one paper, and a second one only if it is explained."""
+    good = [p for p in papers if p["level"] == "high" and p["verdict"] in ("clean", "limited")
+            and len(p["abstract"].split()) >= 80]
+    good.sort(key=lambda p: (p["id"] not in explained, -p["score"], -p["references"], p["id"]))
     chosen, used = [], {}
-    good = [p for p in papers if p["level"] == "high" and p["verdict"] in ("clean", "limited") and len(p["abstract"].split()) >= 80]
-    for p in sorted(good, key=lambda p: (p["id"] not in explained, -p["score"], -p["references"], p["id"])):
-        if used.get(p["topic"], 0) < per_topic:
-            chosen.append(p)
-            used[p["topic"]] = used.get(p["topic"], 0) + 1
-        if len(chosen) == n:
-            break
+    for limit in (1, per_branch):
+        for p in good:
+            branch = home[p["topic"]]
+            second = limit > 1 and p["id"] not in explained
+            if len(chosen) < n and used.get(branch, 0) < limit and p not in chosen and not second:
+                chosen.append(p)
+                used[branch] = used.get(branch, 0) + 1
     return chosen

@@ -1,7 +1,8 @@
-"""Write the website (index.html + papers.js) and a CSV for Excel."""
+"""Write the website and a CSV for Excel."""
 import csv
 import json
 import shutil
+from collections import Counter
 from pathlib import Path
 
 from .openalex import MIN_REFERENCES, STATEMENTS
@@ -10,9 +11,10 @@ from .score import CHATBOT, METHOD, RECENT, RESULT_NUMBER, TORTURED, VENUE
 ROOT = Path(__file__).resolve().parent.parent
 LANG = ROOT / "site" / "lang"
 VALIDATION = ROOT / "results" / "validation.json"
-SITE_FIELDS = ("id", "title", "date", "type", "topic", "venue", "authors", "link", "language",
-               "score", "level", "verdict", "report", "keywords", "countries")
-CSV_COLUMNS = ["score", "level", "title", "topic", "venue", "date", "type", "language",
+PAGES = ("index.html", "style.css", "app.js", "charts.js", "search.js", "tools.js", "statcheck.js")
+SITE_FIELDS = ("title", "date", "type", "topic", "venue", "link", "score", "level", "verdict", "keywords", "countries")
+MARKS = {"ok": "+", "look": "!", "unknown": "?"}
+CSV_COLUMNS = ["score", "level", "title", "topic_name", "venue", "date", "type", "language",
                "link", "summary", "verdict", "to_check", "unknown"]
 
 
@@ -33,18 +35,51 @@ def rules():
             "recent": RECENT, "min_references": MIN_REFERENCES, "statements": STATEMENTS, "venue": sorted(VENUE)}
 
 
-def write_site(papers, reading_list, out, start, end):
-    data = {
-        "start": str(start), "end": str(end),
-        "picks": [{"id": p["id"], **(p.get("summary") or {})} for p in reading_list],
+def branches():
+    """The branches of the site, each with its OpenAlex topics."""
+    return json.loads((ROOT / "site" / "branches.json").read_text())
+
+
+def pack(report):
+    """One short text per check, such as "!cites_retracted~n=2". app.js reads it back."""
+    return [MARKS[status] + "~".join([code, *(f"{k}={v}" for k, v in values.items())])
+            for _, status, code, values, _ in report]
+
+
+def slim(paper):
+    row = {"id": paper["id"].rsplit("/", 1)[-1], **{k: paper[k] for k in SITE_FIELDS},
+           "authors": paper["authors"][:4], "report": pack(paper["report"])}
+    if len(paper["authors"]) > 4:
+        row["more_authors"] = len(paper["authors"]) - 4
+    return row
+
+
+def write_site(papers, reading_list, history, out, start, end):
+    """index data for the first page, one file per branch, and one per language."""
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    span, topics = history
+    week = Counter(p["topic"] for p in papers)
+    home = {t: i for i, b in enumerate(branches()) for t in b["topics"]}
+    langs = languages()
+    # A script file, not JSON, so the pages also open straight from disk.
+    _script(out / "data" / "index.js", "RADAR", {
+        "start": str(start), "end": str(end), "years": [span[0], span[-1]],
+        "branches": [{"key": b["key"], "topics": [{"id": t, "week": week[t], **topics[t]} for t in b["topics"]]}
+                     for b in branches()],
+        "dots": [[p["id"].rsplit("/", 1)[-1], home[p["topic"]], p["score"], p["date"],
+                  "alert" if p["verdict"] == "alert" else p["level"]] for p in papers],
+        "picks": [{**slim(p), **(p.get("summary") or {})} for p in reading_list],
         "rules": rules(),
         "validation": json.loads(VALIDATION.read_text()) if VALIDATION.exists() else None,
-        "papers": [{**{k: p[k] for k in SITE_FIELDS}, "authors": p["authors"][:4],
-                    "more_authors": max(0, len(p["authors"]) - 4)} for p in papers],
-    }
-    _script(out / "papers.js", "RADAR", data)
-    _script(out / "lang.js", "LANGS", languages())
-    for page in ("index.html", "statcheck.js", "tools.js", "charts.js"):
+        "languages": {c: w["name"] for c, w in langs.items()},
+    })
+    for i, branch in enumerate(branches()):
+        _script(out / "data" / f"{branch['key']}.js", f"BRANCH_{branch['key']}",
+                [slim(p) for p in papers if home[p["topic"]] == i])
+    for code, words in langs.items():
+        _script(out / "data" / f"lang-{code}.js", f"LANG_{code}", words)
+    _script(out / "data" / "concepts.js", "CONCEPTS", json.loads((ROOT / "site" / "concepts.json").read_text(encoding="utf-8")))
+    for page in PAGES:
         shutil.copy(ROOT / "site" / page, out / page)
 
 

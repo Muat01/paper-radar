@@ -7,21 +7,14 @@
   "one": "{n} Arbeit",
   "other": "{n} Arbeiten"
  },
- "headline": "{papers} in einer Woche, davon {strong} gut dokumentiert",
- "dek": "Jeder Punkt ist eine neue Arbeit aus dem Wirtschaftsingenieurwesen.",
- "dek_alert": "Arbeiten mit Warnung: {n}.",
- "dek_clear": "Diese Woche gibt es keine Arbeit mit Warnung.",
  "key_high": "Gut dokumentiert; je näher an der Mitte, desto besser",
  "key_rest": "Mittlere oder schwache Dokumentation",
  "key_alert": "Warnung, die eine Prüfung verdient",
- "radar_label": "Ein Radar, das die Arbeiten der Woche nach Thema und Dokumentationswert anordnet. Die vollständige Liste steht unten.",
- "radar_hint": "Tippen Sie auf einen Punkt, um die Arbeit zu sehen, oder auf ein Thema, um seine Arbeiten aufzulisten.",
+ "radar_hint": "Tippen Sie auf einen Punkt für seine Arbeit oder auf einen Zweig, um ihn zu öffnen.",
  "score_line": "Dokumentationswert {score}",
  "start_h": "Hier anfangen",
- "start_p": "Zehn gut dokumentierte Arbeiten aus verschiedenen Themen, ohne Warnungen. Ein KI-Modell hat die Diagramme nur aus den Abstracts geschrieben. Lesen Sie das Original, bevor Sie es zitieren.",
+ "start_p": "Gut dokumentierte Arbeiten aus jedem Zweig, ohne Warnungen. Ein KI-Modell hat die Diagramme nur aus den Abstracts geschrieben. Lesen Sie das Original, bevor Sie es zitieren.",
  "all_h": "Alle Arbeiten der Woche",
- "search": "Titel und Zeitschriften durchsuchen",
- "search_ph": "Zum Beispiel: scheduling",
  "topic": "Thema",
  "all_topics": "Alle Themen",
  "level": "Dokumentation",
@@ -35,10 +28,8 @@
  "sort_date": "Neueste",
  "none": "Keine passende Arbeit. Versuchen Sie ein anderes Wort oder Thema.",
  "more": "Mehr anzeigen",
- "new": "Neu",
  "no_venue": "Verlag nicht erfasst",
  "others": "und {n} weitere",
- "other": "Andere",
  "truth_h": "Der Wert misst Dokumentation, nicht Wahrheit",
  "truth_p": "Wir haben das Radar an älteren Arbeiten von 2018 bis 2024 getestet, deren Schicksal bekannt ist.",
  "blind_h": "Der Wert deckt keinen Betrug auf",
@@ -57,90 +48,77 @@
   "conference-paper": "Konferenzbeitrag"
  },
  "topics": {
-  "Digital Transformation in Industry": [
-   "Digitale Transformation der Industrie",
-   "Digitalfabrik"
-  ],
-  "Additive Manufacturing and 3D Printing Technologies": [
-   "Additive Fertigung und 3D-Druck",
-   "3D-Druck"
-  ],
-  "Industrial Vision Systems and Defect Detection": [
-   "Industrielle Bildverarbeitung und Fehlererkennung",
-   "Fehler"
-  ],
-  "Maritime Ports and Logistics": [
-   "Häfen und maritime Logistik",
-   "Häfen"
-  ],
-  "Transport and Logistics Innovations": [
-   "Innovationen in Transport und Logistik",
-   "Transport"
-  ],
-  "Vehicle Routing Optimization Methods": [
-   "Optimierung der Tourenplanung",
-   "Touren"
-  ],
-  "Quality and Supply Management": [
-   "Qualitäts- und Lieferkettenmanagement",
-   "Qualität"
-  ],
-  "Scheduling and Optimization Algorithms": [
-   "Ablaufplanung und Optimierungsalgorithmen",
-   "Planung"
-  ],
-  "Laser Material Processing Techniques": [
-   "Materialbearbeitung mit Laser",
-   "Laser"
-  ],
-  "Manufacturing Process and Optimization": [
-   "Fertigungsprozesse und ihre Optimierung",
-   "Fertigung"
-  ],
-  "Advanced Manufacturing and Logistics Optimization": [
-   "Optimierung von Lager und Fertigung",
-   "Lager"
-  ],
-  "Advanced Surface Polishing Techniques": [
-   "Oberflächenpolitur",
-   "Politur"
-  ],
-  "Advanced Machining and Optimization Techniques": [
-   "Moderne Zerspanung",
-   "Zerspanung"
-  ],
-  "Mining Techniques and Economics": [
-   "Bergbautechnik und Bergbauökonomie",
-   "Bergbau"
-  ],
-  "Engineering Technology and Methodologies": [
-   "Ingenieurtechnik und Methoden",
-   "Methoden"
-  ],
-  "Diverse Industrial Engineering Technologies": [
-   "Verschiedene Techniken des Industrial Engineering",
-   "Vielfalt"
-  ],
-  "Material Properties and Processing": [
-   "Materialeigenschaften und Verarbeitung",
-   "Material"
-  ],
-  "Optimization and Packing Problems": [
-   "Pack- und Optimierungsprobleme",
-   "Packen"
-  ],
-  "Sustainable Industrial Ecology": [
-   "Nachhaltige Industrieökologie",
-   "Ökologie"
-  ],
-  "Flexible and Reconfigurable Manufacturing Systems": [
-   "Flexible Fertigungssysteme",
-   "Flexibel"
-  ],
-  "Assembly Line Balancing Optimization": [
-   "Austaktung von Montagelinien",
-   "Montage"
-  ]
+  "T10050": "Multikriterielle Entscheidungen",
+  "T12709": "Optimierung und mathematische Programmierung",
+  "T11195": "Simulationstechniken",
+  "T10974": "Warteschlangentheorie",
+  "T11918": "Prognoseverfahren",
+  "T10357": "Effizienzanalyse mit DEA",
+  "T12176": "Pack- und Optimierungsprobleme",
+  "T11502": "Standortplanung und Notfallmanagement",
+  "T11671": "Fuzzy- und Soft-Mengen",
+  "T11798": "Versuchsplanung",
+  "T10551": "Ablaufplanung und Optimierungsalgorithmen",
+  "T12177": "Projektplanung mit knappen Ressourcen",
+  "T12401": "Stunden- und Dienstpläne",
+  "T12782": "Austaktung von Montagelinien",
+  "T11741": "Flexible Fertigungssysteme",
+  "T13886": "Operations Management",
+  "T11773": "Abläufe im Gesundheitswesen",
+  "T11814": "Optimierung von Lager und Fertigung",
+  "T10328": "Lieferkette und Bestände",
+  "T10567": "Optimierung der Tourenplanung",
+  "T11223": "Häfen und maritime Logistik",
+  "T12984": "Innovationen in Transport und Logistik",
+  "T10539": "Nachhaltige Lieferketten",
+  "T11864": "Resilienz und Risiken der Lieferkette",
+  "T11912": "Outsourcing und Lieferanten",
+  "T14121": "Unternehmenslogistik",
+  "T10164": "Qualitäts- und Lieferkettenmanagement",
+  "T13164": "Qualitätsmanagementsysteme",
+  "T12905": "Qualitätsverbesserung",
+  "T10780": "Zuverlässigkeit und Instandhaltung",
+  "T10220": "Fehlerdiagnose an Maschinen",
+  "T12111": "Industrielle Bildverarbeitung und Fehlererkennung",
+  "T12945": "Quality Function Deployment (QFD)",
+  "T10763": "Digitale Transformation der Industrie",
+  "T13344": "Industrielle Automatisierung",
+  "T13382": "Robotik und automatisierte Systeme",
+  "T10586": "Bahnplanung für Roboter",
+  "T13287": "Robotergestützte Prozessautomatisierung",
+  "T11891": "Big Data und Business Intelligence",
+  "T11938": "ERP-Systeme",
+  "T10703": "Geschäftsprozessmodellierung",
+  "T10783": "Additive Fertigung und 3D-Druck",
+  "T11159": "Fertigungsprozesse und ihre Optimierung",
+  "T10188": "Moderne Zerspanungsprozesse",
+  "T11451": "Moderne Zerspanung",
+  "T10732": "Materialbearbeitung mit Laser",
+  "T11301": "Oberflächenpolitur",
+  "T10700": "Umformtechnik",
+  "T12080": "Spritzguss",
+  "T12971": "Materialeigenschaften und Verarbeitung",
+  "T12006": "Ergonomie und Muskel-Skelett-Beschwerden",
+  "T10525": "Mensch und Automatisierung",
+  "T13722": "Human Factors",
+  "T13233": "Arbeitsschutz",
+  "T11357": "Risiko- und Sicherheitsanalyse",
+  "T14091": "Sicherheit in Industrie und Bergbau",
+  "T14056": "Warnhinweise und Sicherheitszeichen",
+  "T10395": "Bauprojektmanagement",
+  "T11734": "Entscheidungsunterstützung",
+  "T12000": "Systems Engineering",
+  "T11729": "Produktentwicklung",
+  "T14058": "Value Engineering",
+  "T11810": "Komplexe Systeme und Entscheidungen",
+  "T13290": "Verschiedene Techniken des Industrial Engineering",
+  "T13113": "Ingenieurtechnik und Methoden",
+  "T12746": "Nachhaltige Industrieökologie",
+  "T11954": "Energieeffizienz",
+  "T14138": "Lebenszykluskosten",
+  "T11053": "Prozessintegration",
+  "T11672": "Recycling von Industrieabfällen",
+  "T13065": "Bergbautechnik und Bergbauökonomie"
  },
  "groups": {
   "notices": "Hinweise und Text",
@@ -219,7 +197,6 @@
  "tool_gross": "Nicht stimmig, und das Urteil bei 0.05 ändert sich. Neu berechnet: {p}",
  "tool_note": "Eine Abweichung kann ein Tippfehler, ein einseitiger Test oder ein korrigierter Wert sein. Lesen Sie die Arbeit, bevor Sie urteilen.",
  "tool_clean": "Keine verdrehten Begriffe oder Chatbot-Reste aus unserer Liste.",
- "hero_cta": "Eigene Quellen prüfen",
  "replay": "Woche Tag für Tag zeigen",
  "check_h": "Prüfen Sie Ihre Arbeit vor der Abgabe",
  "tab_refs": "Quellenliste",
@@ -272,5 +249,119 @@
   "high": "Stark",
   "medium": "Mittel",
   "low": "Schwach"
- }
+ },
+ "branches": {
+  "optimize": [
+   "Optimierung und Entscheidung",
+   "Modelle für die beste Wahl: Programmierung, Simulation, Warteschlangen, Prognosen und Entscheidungen.",
+   "Optimierung"
+  ],
+  "planning": [
+   "Produktionsplanung",
+   "Wer macht was, wann und auf welcher Maschine: Werkstätten, Montagelinien, Lager, Schichten und Kliniken.",
+   "Planung"
+  ],
+  "supply": [
+   "Lieferketten und Logistik",
+   "Wie Güter sich bewegen: Bestände, Touren, Häfen, Lieferanten und Versorgung in der Krise.",
+   "Logistik"
+  ],
+  "quality": [
+   "Qualität und Instandhaltung",
+   "Weniger Fehler und Ausfälle: Qualitätssysteme, Sichtprüfung, Zuverlässigkeit und Diagnose.",
+   "Qualität"
+  ],
+  "digital": [
+   "Smarte Fabrik und Automatisierung",
+   "Industrie 4.0 in der Praxis: digitale Zwillinge, Roboter, Steuerung, ERP und Daten.",
+   "Automation"
+  ],
+  "processes": [
+   "Fertigungsverfahren",
+   "Wie Teile entstehen: 3D-Druck, Zerspanung, Laser, Umformen, Polieren und Spritzguss.",
+   "Fertigung"
+  ],
+  "people": [
+   "Ergonomie und Sicherheit",
+   "Arbeit, die zum Menschen passt: Haltung, Human Factors, Mensch und Maschine, Risiko und Unfallschutz.",
+   "Sicherheit"
+  ],
+  "projects": [
+   "Projekte und Engineering-Management",
+   "Von der Idee bis zur Übergabe: Projektsteuerung, Produktentwicklung, Systems Engineering.",
+   "Projekte"
+  ],
+  "green": [
+   "Energie und Nachhaltigkeit",
+   "Mehr aus weniger: Energieeffizienz, Recycling, Lebenszykluskosten, Prozessintegration und Bergbau.",
+   "Nachhaltig"
+  ]
+ },
+ "nav_home": "Start",
+ "nav_fields": "Fächer",
+ "nav_search": "Suche",
+ "nav_tools": "Prüfen",
+ "nav_charts": "Grafiken",
+ "nav_saved": "Gemerkt",
+ "nav_about": "Über",
+ "hero_h": "Die wichtigen Arbeiten im Wirtschafts­ingenieur­wesen finden",
+ "hero_p": "Durchsuchen Sie das ganze Archiv des Fachs oder gehen Sie über den Zweig, der Sie interessiert.",
+ "search_big_ph": "Zum Beispiel: Ablaufplanung",
+ "go": "Suchen",
+ "try": "Versuchen Sie",
+ "stat_total": "Arbeiten im Archiv",
+ "stat_topics": "Themen",
+ "stat_week": "neu in dieser Woche",
+ "fields_h": "Zweige des Wirtschafts­ingenieur­wesens",
+ "fields_p": "Neun Zweige und {n} Themen. Öffnen Sie einen Zweig, um Themen und Arbeiten zu sehen.",
+ "week_n": "Diese Woche: {n}",
+ "total_n": "Archiv: {n}",
+ "topics_h": "Themen",
+ "week_h": "Arbeiten der Woche",
+ "see_all": "Alle ansehen",
+ "trend_h": "Arbeiten pro Jahr",
+ "most_cited": "Meistzitiert",
+ "newest": "Neueste",
+ "relevance": "Beste Treffer",
+ "search_in_topic": "In diesem Thema suchen",
+ "search_h": "Das Archiv des Fachs durchsuchen",
+ "search_note": "Sucht in Titeln, Abstracts und Schlagwörtern. Schreiben Sie in Ihrer Sprache oder nutzen Sie AND, OR und \"Anführungszeichen\" für genaue Phrasen.",
+ "mode_l": "Treffer",
+ "mode_all": "Alle Wörter",
+ "mode_phrase": "Genaue Phrase",
+ "mode_any": "Eines der Wörter",
+ "where_l": "Wo",
+ "where_fields": "Alle neun Zweige",
+ "where_all": "Alle Wissenschaften",
+ "year_l": "Ab Jahr",
+ "year_any": "Jedes Jahr",
+ "type_l": "Art",
+ "any": "Alle",
+ "open_only": "Nur frei lesbare",
+ "results": "Ergebnisse: {n}",
+ "asked": "Gesucht wurde: {x}",
+ "not_translated": "Nicht übersetzbare Wörter, ausgelassen: {x}",
+ "no_results": "Keine Ergebnisse. Versuchen Sie weniger Wörter, „Eines der Wörter“ oder „Alle Wissenschaften“.",
+ "fallback": "Das Archiv ist nicht erreichbar, daher stammen diese Ergebnisse nur aus dieser Woche.",
+ "cited": "{n}-mal zitiert",
+ "open_access": "Frei lesbar",
+ "key_h": "Tageslimit erhöhen",
+ "key_p": "Jeder Besucher hat ein kleines kostenloses Limit. Holen Sie sich bei {link} einen kostenlosen Schlüssel und fügen Sie ihn hier ein. Er bleibt in diesem Browser und geht nur an OpenAlex.",
+ "key_l": "OpenAlex-Schlüssel",
+ "key_save": "Schlüssel speichern",
+ "key_saved": "In diesem Browser gespeichert",
+ "paper_open": "Originalarbeit öffnen",
+ "save": "Merken",
+ "unsave": "Gemerkt",
+ "cite": "Zitat kopieren",
+ "bib": "BibTeX kopieren",
+ "copied": "Kopiert",
+ "similar": "Verwandte Arbeiten dieser Woche",
+ "saved_h": "Ihre gemerkten Arbeiten",
+ "saved_p": "Sie bleiben nur in diesem Browser.",
+ "saved_none": "Noch nichts gemerkt. Drücken Sie auf der Seite einer Arbeit „Merken“.",
+ "saved_bib": "Alle als BibTeX kopieren",
+ "loading": "Arbeiten werden geladen…",
+ "missing_page": "Diese Seite gibt es nicht.",
+ "search_first": "Geben Sie oben ein Wort ein oder wählen Sie eines davon:"
 }
