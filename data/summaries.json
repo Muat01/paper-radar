@@ -1048,5 +1048,383 @@
     "Для каждого способа брали масло из другого региона, прямое сравнение невозможно"
    ]
   }
+ },
+ "https://openalex.org/W7255189143": {
+  "by": "Claude",
+  "figure": "125",
+  "flow": {
+   "ar": [
+    "هل تخفف الثقة بالروبوت المتعاون ضغط العامل الذي يعمل معه؟",
+    "تجربة بروبوت آلي أو شبه آلي، بأخطاء وبدونها، مع قياس القلب والجلد والشعور بالضغط",
+    "مشاركًا؛ من ارتاحوا للروبوت عاطفيًا رأوا الموقف أقل ضغطًا",
+    "علاقات لا تثبت سببًا، وإحدى النتائج ظهرت بعد استبعاد القيم الشاذة"
+   ],
+   "de": [
+    "Verringert Vertrauen in einen kollaborativen Roboter den Stress bei der Arbeit mit ihm?",
+    "Experiment mit autonomem oder halbautonomem Modus, mit und ohne Fehler; Herz, Haut und Stressempfinden gemessen",
+    "Teilnehmende; wer dem Roboter gefühlsmäßig mehr vertraute, empfand die Lage als weniger belastend",
+    "Zusammenhänge belegen keine Ursache; ein Ergebnis zeigte sich erst ohne Ausreißer"
+   ],
+   "en": [
+    "Does trusting a collaborative robot ease the stress of working with it?",
+    "An experiment with autonomous or semi-autonomous mode, with or without errors, measuring heart, skin and felt stress",
+    "participants; those with more emotional trust in the robot saw the situation as less stressful",
+    "Trust links do not prove cause, and one result appeared only after removing outliers"
+   ],
+   "hi": [
+    "क्या सहयोगी रोबोट पर भरोसा उसके साथ काम करने का तनाव घटाता है?",
+    "स्वचालित या अर्ध-स्वचालित मोड, त्रुटि सहित और रहित प्रयोग; हृदय, त्वचा और महसूस तनाव का मापन",
+    "प्रतिभागी; जिनका भावनात्मक भरोसा अधिक था, उन्हें स्थिति कम तनावपूर्ण लगी",
+    "संबंध कारण सिद्ध नहीं करते; एक परिणाम असामान्य मान हटाने के बाद ही दिखा"
+   ],
+   "id": [
+    "Apakah rasa percaya pada robot kolaboratif meringankan stres saat bekerja dengannya?",
+    "Eksperimen mode otonom atau semi-otonom, dengan atau tanpa kesalahan; mengukur jantung, kulit, dan stres",
+    "peserta; yang lebih percaya secara emosional menilai situasi kurang menekan",
+    "Hubungan ini tidak membuktikan sebab, dan satu hasil muncul setelah pencilan dibuang"
+   ],
+   "ru": [
+    "Снижает ли доверие к коллаборативному роботу стресс при работе с ним?",
+    "Опыт с автономным и полуавтономным режимом, с ошибками и без; измеряли сердце, кожу и ощущение стресса",
+    "участников; при большем эмоциональном доверии ситуация казалась менее напряжённой",
+    "Связи не доказывают причину, а один результат получен после исключения выбросов"
+   ]
+  }
+ },
+ "https://openalex.org/W7255389600": {
+  "by": "Claude",
+  "figure": "64",
+  "flow": {
+   "ar": [
+    "من يراقب مشاريع الذكاء الاصطناعي التي تساعد الموظفين على اتخاذ القرار؟",
+    "إطار يرسم المشروع كعملية فيها بوابات مراجعة وأدوار واضحة، وجُرّب على مشروع طيران واحد",
+    "مصدرًا راجعها الباحثون، فوجدوا خمس فجوات في إدارة هذه المشاريع",
+    "لم يثبت بعد أنه يقلل المخاطر فعلًا، وقيّمه 5 خبراء فقط"
+   ],
+   "de": [
+    "Wer steuert Projekte mit maschinellem Lernen, die bei Entscheidungen helfen?",
+    "Ein Rahmen, der das Projekt als Prozess mit Prüfpunkten und Rollen abbildet, erprobt an einem Luftfahrtprojekt",
+    "ausgewertete Quellen zeigten fünf Lücken in der Steuerung solcher Projekte",
+    "Ob er Risiken in der Praxis senkt, ist offen; nur 5 Fachleute prüften ihn"
+   ],
+   "en": [
+    "Who governs machine learning projects that help people make decisions?",
+    "A framework that maps the project as a process with review gates and roles, tried on one aviation project",
+    "sources reviewed, which showed five gaps in how such projects are governed",
+    "Not yet shown to reduce risks in practice, and only 5 experts reviewed it"
+   ],
+   "hi": [
+    "निर्णय में मदद करने वाली मशीन लर्निंग परियोजनाओं का नियंत्रण कौन करे?",
+    "परियोजना को समीक्षा द्वारों और भूमिकाओं वाली प्रक्रिया मानने वाला ढाँचा, एक विमानन परियोजना पर आज़माया",
+    "स्रोतों की समीक्षा से ऐसी परियोजनाओं के नियंत्रण में पाँच कमियाँ मिलीं",
+    "व्यवहार में जोखिम घटना अभी सिद्ध नहीं; केवल 5 विशेषज्ञों ने जाँचा"
+   ],
+   "id": [
+    "Siapa yang mengatur proyek pembelajaran mesin yang membantu orang mengambil keputusan?",
+    "Kerangka yang memetakan proyek sebagai proses dengan gerbang tinjauan dan peran, dicoba pada satu proyek penerbangan",
+    "sumber ditinjau dan menunjukkan lima celah dalam tata kelola proyek seperti ini",
+    "Belum terbukti mengurangi risiko dalam praktik, dan hanya 5 ahli yang menilainya"
+   ],
+   "ru": [
+    "Кто управляет проектами машинного обучения, которые помогают людям принимать решения?",
+    "Схема описывает проект как процесс с точками проверки и ролями; опробована на одном авиационном проекте",
+    "источника изучено; найдено пять пробелов в управлении такими проектами",
+    "Снижение рисков на практике пока не доказано; схему оценили лишь 5 экспертов"
+   ]
+  }
+ },
+ "https://openalex.org/W7255380233": {
+  "by": "Claude",
+  "figure": "56.3%",
+  "flow": {
+   "ar": [
+    "كيف تُقطع مادة ألمنيوم مقواة بجسيمات صلبة دون إتلاف سطحها؟",
+    "تمرير تيار كهربائي أثناء القطع، مع محاكاة على مستوى الذرات وتجارب قطع فعلية",
+    "أقصى انخفاض في خشونة السطح مقارنة بالقطع العادي، مع قوة قطع أقل",
+    "التيار الزائد يليّن المعدن أكثر من اللازم فيسوء السطح"
+   ],
+   "de": [
+    "Wie schneidet man partikelverstärktes Aluminium, ohne die Oberfläche zu beschädigen?",
+    "Strom fließt beim Schneiden; untersucht mit Simulation auf Atomebene und echten Schnittversuchen",
+    "größte Abnahme der Oberflächenrauheit gegenüber üblichem Schneiden, bei geringerer Schnittkraft",
+    "Zu viel Strom macht das Metall zu weich und die Oberfläche schlechter"
+   ],
+   "en": [
+    "How to cut aluminium reinforced with hard particles without damaging its surface?",
+    "Passing electric current during cutting, studied with atom-level simulation and real cutting tests",
+    "largest drop in surface roughness against normal cutting, with lower cutting force",
+    "Too much current softens the metal too far and the surface gets worse"
+   ],
+   "hi": [
+    "कठोर कणों वाले एल्युमिनियम को सतह बिगाड़े बिना कैसे काटें?",
+    "कटाई के दौरान विद्युत धारा; परमाणु स्तर का सिमुलेशन और असली कटाई परीक्षण",
+    "सतह के खुरदरेपन में सबसे बड़ी कमी, सामान्य कटाई की तुलना में, कम बल के साथ",
+    "बहुत अधिक धारा धातु को ज़्यादा नरम कर देती है और सतह बिगड़ती है"
+   ],
+   "id": [
+    "Bagaimana memotong aluminium berpenguat partikel keras tanpa merusak permukaannya?",
+    "Mengalirkan arus listrik saat pemotongan, dengan simulasi tingkat atom dan uji potong nyata",
+    "penurunan kekasaran permukaan terbesar dibanding pemotongan biasa, dengan gaya potong lebih rendah",
+    "Arus terlalu besar membuat logam terlalu lunak dan permukaan memburuk"
+   ],
+   "ru": [
+    "Как резать алюминий с твёрдыми частицами, не повреждая поверхность?",
+    "Ток пропускают во время резания; изучено моделированием на уровне атомов и реальными опытами",
+    "наибольшее снижение шероховатости по сравнению с обычным резанием, при меньшей силе",
+    "Слишком сильный ток чрезмерно размягчает металл, и поверхность ухудшается"
+   ]
+  }
+ },
+ "https://openalex.org/W7255232921": {
+  "by": "Claude",
+  "figure": "65.8%",
+  "flow": {
+   "ar": [
+    "كيف ترتبط ممارسات الاقتصاد الدائري باستدامة الغذاء في الفنادق والمطاعم؟",
+    "استبيان لـ 519 مديرًا في فيتنام، وتحليل لمسار أخضر ومسار للمرونة",
+    "من الأثر الكلي مرّ بشكل غير مباشر عبر المسارين، وبحصتين متقاربتين",
+    "آراء مديرين في بلد واحد، فهي تبيّن ارتباطًا ولا تثبت سببًا"
+   ],
+   "de": [
+    "Wie hängt Kreislaufwirtschaft mit nachhaltiger Lebensmittelversorgung in Hotels und Restaurants zusammen?",
+    "Umfrage unter 519 Führungskräften in Vietnam; geprüft wurden ein grüner und ein flexibler Weg",
+    "der Gesamtwirkung liefen indirekt über beide Wege, zu ähnlichen Anteilen",
+    "Angaben von Führungskräften aus einem Land; sie zeigen Zusammenhänge, keine Ursachen"
+   ],
+   "en": [
+    "How do circular economy practices relate to food sustainability in hotels and restaurants?",
+    "A survey of 519 executives in Vietnam, testing a green route and a flexibility route",
+    "of the total effect ran indirectly through the two routes, in similar shares",
+    "Executives' answers from one country, so it shows links and not causes"
+   ],
+   "hi": [
+    "होटलों और रेस्तराँ में चक्रीय अर्थव्यवस्था खाद्य स्थिरता से कैसे जुड़ी है?",
+    "वियतनाम के 519 अधिकारियों का सर्वेक्षण; हरित और लचीले, दो मार्गों की जाँच",
+    "कुल प्रभाव का हिस्सा परोक्ष रूप से दोनों मार्गों से गुज़रा, लगभग बराबर",
+    "एक ही देश के अधिकारियों के उत्तर; संबंध दिखते हैं, कारण नहीं"
+   ],
+   "id": [
+    "Bagaimana praktik ekonomi sirkular berkaitan dengan keberlanjutan pangan di hotel dan restoran?",
+    "Survei 519 eksekutif di Vietnam, menguji jalur hijau dan jalur fleksibilitas",
+    "dari efek total berjalan tidak langsung melalui dua jalur, dengan porsi serupa",
+    "Jawaban eksekutif dari satu negara, jadi menunjukkan hubungan, bukan sebab"
+   ],
+   "ru": [
+    "Как практики циклической экономики связаны с устойчивостью питания в отелях и ресторанах?",
+    "Опрос 519 руководителей во Вьетнаме; проверены «зелёный» путь и путь гибкости",
+    "общего эффекта шло косвенно через два пути, примерно поровну",
+    "Ответы руководителей из одной страны: видны связи, но не причины"
+   ]
+  }
+ },
+ "https://openalex.org/W7255400885": {
+  "by": "Claude",
+  "figure": "33.4%",
+  "flow": {
+   "ar": [
+    "كيف تُكشف عيوب سطح الفولاذ بدقة ودون نموذج ثقيل؟",
+    "نموذج كشف يتدرب بفروع كثيرة ثم يدمجها في واحد أخف عند التشغيل",
+    "أقل في حجم النموذج، مع دقة أعلى من النموذج الأساسي على مجموعتي بيانات",
+    "تدرب على كل مجموعة وحدها، ولم يُذكر اختبار في مصنع"
+   ],
+   "de": [
+    "Wie erkennt man Oberflächenfehler auf Stahl genau, aber ohne schweres Modell?",
+    "Ein Detektor lernt mit vielen Zweigen, die für den Einsatz zu einem leichteren verschmelzen",
+    "weniger Modellparameter bei höherer Genauigkeit als das Ausgangsmodell auf zwei Datensätzen",
+    "Für jeden Datensatz getrennt trainiert; ein Test im Werk wird nicht erwähnt"
+   ],
+   "en": [
+    "How to detect steel surface defects accurately without a heavy model?",
+    "A detector trained with many branches, which are merged into one lighter branch for use",
+    "fewer model parameters, with better accuracy than the baseline on two datasets",
+    "Trained separately for each dataset, and no factory test is mentioned"
+   ],
+   "hi": [
+    "भारी मॉडल के बिना स्टील की सतह के दोष सटीक कैसे पकड़ें?",
+    "कई शाखाओं से प्रशिक्षित डिटेक्टर, जिन्हें उपयोग के समय एक हल्की शाखा में मिलाया जाता है",
+    "कम मॉडल पैरामीटर, और दो डेटासेट पर आधार मॉडल से बेहतर सटीकता",
+    "हर डेटासेट पर अलग प्रशिक्षण; कारखाने के परीक्षण का उल्लेख नहीं"
+   ],
+   "id": [
+    "Bagaimana mendeteksi cacat permukaan baja secara akurat tanpa model yang berat?",
+    "Detektor dilatih dengan banyak cabang, lalu digabung menjadi satu cabang ringan saat dipakai",
+    "parameter model lebih sedikit, dengan akurasi di atas model dasar pada dua dataset",
+    "Dilatih terpisah untuk tiap dataset, dan uji di pabrik tidak disebut"
+   ],
+   "ru": [
+    "Как точно находить дефекты поверхности стали без тяжёлой модели?",
+    "Детектор обучают со многими ветвями, а для работы их сливают в одну лёгкую",
+    "меньше параметров модели при точности выше базовой на двух наборах данных",
+    "Для каждого набора обучали отдельно; испытания на заводе не упомянуты"
+   ]
+  }
+ },
+ "https://openalex.org/W7255369681": {
+  "by": "Claude",
+  "figure": "0.73",
+  "flow": {
+   "ar": [
+    "هل تقدم المستشفيات الحكومية في جنوب البرازيل أفضل ما يمكن بمواردها؟",
+    "قياس كفاءة 127 مستشفى من 2018 إلى 2024 مع مقارنتها حسب الحجم",
+    "متوسط الكفاءة، أي أن هناك مجالًا للتحسن بنحو 27% بالموارد نفسها",
+    "ولاية برازيلية واحدة، والعوامل المذكورة مرتبطة بالكفاءة وليست أسبابًا مثبتة"
+   ],
+   "de": [
+    "Holen öffentliche Krankenhäuser in Südbrasilien das Beste aus ihren Mitteln heraus?",
+    "Effizienz von 127 Krankenhäusern von 2018 bis 2024, verglichen nach Größe",
+    "mittlere Effizienz; mit denselben Mitteln wären etwa 27 % Verbesserung möglich",
+    "Ein Bundesstaat Brasiliens; die Faktoren hängen mit Effizienz zusammen, Ursachen sind nicht belegt"
+   ],
+   "en": [
+    "Do public hospitals in southern Brazil get the most from their resources?",
+    "Efficiency of 127 hospitals from 2018 to 2024, compared by hospital size",
+    "average efficiency, which leaves room to improve by roughly 27% with the same resources",
+    "One Brazilian state, and the listed factors are linked to efficiency, not proven causes"
+   ],
+   "hi": [
+    "क्या दक्षिणी ब्राज़ील के सरकारी अस्पताल अपने संसाधनों का पूरा उपयोग करते हैं?",
+    "2018 से 2024 तक 127 अस्पतालों की दक्षता, आकार के अनुसार तुलना",
+    "औसत दक्षता; उन्हीं संसाधनों से लगभग 27% सुधार की गुंजाइश",
+    "ब्राज़ील का एक ही राज्य; कारक दक्षता से जुड़े हैं, सिद्ध कारण नहीं"
+   ],
+   "id": [
+    "Apakah rumah sakit umum di Brasil selatan memakai sumber dayanya secara maksimal?",
+    "Efisiensi 127 rumah sakit dari 2018 sampai 2024, dibandingkan menurut ukuran",
+    "efisiensi rata-rata; masih ada ruang perbaikan sekitar 27% dengan sumber daya yang sama",
+    "Satu negara bagian Brasil; faktor yang disebut berkaitan dengan efisiensi, bukan sebab terbukti"
+   ],
+   "ru": [
+    "Используют ли государственные больницы юга Бразилии свои ресурсы полностью?",
+    "Эффективность 127 больниц с 2018 по 2024 год, сравнение по размеру",
+    "средняя эффективность; при тех же ресурсах можно улучшить работу примерно на 27%",
+    "Один штат Бразилии; факторы связаны с эффективностью, но причинность не доказана"
+   ]
+  }
+ },
+ "https://openalex.org/W7255414455": {
+  "by": "Claude",
+  "figure": "93.3%",
+  "flow": {
+   "ar": [
+    "هل تتغير نتيجة تحليل تأخر المشروع إذا غيّرنا حدود الفترات الزمنية؟",
+    "مشروع خرسانة حقيقي فيه 327 نشاطًا، مع تجربة كل التقسيمات الممكنة لثلاث فترات",
+    "من الحركات المتعاكسة في مواعيد الإنجاز تختفي إذا نظرنا لنهاية الفترة الوسطى فقط",
+    "مشروع واحد، والطريقة لا تحدد سبب التأخر ولا المسؤول عنه"
+   ],
+   "de": [
+    "Ändert sich eine Verzugsanalyse, wenn man die Zeiträume anders schneidet?",
+    "Ein echtes Betonfertigteil-Projekt mit 327 Vorgängen; alle zulässigen Aufteilungen in drei Zeiträume geprüft",
+    "der gegenläufigen Terminänderungen bleiben verborgen, wenn man nur die Enden des mittleren Zeitraums vergleicht",
+    "Ein einzelnes Projekt; Ursache und Verantwortung für den Verzug klärt die Methode nicht"
+   ],
+   "en": [
+    "Does a project delay analysis change when the time periods are cut differently?",
+    "A real precast concrete project with 327 activities, testing every allowed split into three periods",
+    "of opposing date changes are hidden when only the ends of the middle period are compared",
+    "One project, and the method does not settle cause or responsibility for delay"
+   ],
+   "hi": [
+    "क्या समय-अवधियाँ अलग बाँटने से परियोजना की देरी का विश्लेषण बदल जाता है?",
+    "327 गतिविधियों वाली असली प्रीकास्ट कंक्रीट परियोजना; तीन अवधियों के सभी मान्य बँटवारे जाँचे",
+    "विपरीत तिथि-बदलाव छिप जाते हैं, यदि मध्य अवधि के केवल सिरों की तुलना हो",
+    "एक ही परियोजना; विधि देरी का कारण या ज़िम्मेदार तय नहीं करती"
+   ],
+   "id": [
+    "Apakah analisis keterlambatan proyek berubah jika batas periodenya diubah?",
+    "Proyek beton pracetak nyata dengan 327 aktivitas, menguji semua pembagian tiga periode yang diizinkan",
+    "perubahan tanggal yang berlawanan tersembunyi bila hanya ujung periode tengah yang dibandingkan",
+    "Satu proyek, dan metode ini tidak menentukan sebab atau penanggung jawab keterlambatan"
+   ],
+   "ru": [
+    "Меняется ли анализ задержек проекта, если иначе разбить периоды?",
+    "Реальный проект из сборного бетона с 327 работами; проверены все допустимые разбиения на три периода",
+    "встречных сдвигов сроков не видно, если сравнивать только границы среднего периода",
+    "Один проект; метод не устанавливает причину задержки и ответственного"
+   ]
+  }
+ },
+ "https://openalex.org/W7225839367": {
+  "by": "Claude",
+  "figure": "29%",
+  "flow": {
+   "ar": [
+    "كيف نتوقع أفضل زمن لجدولة الورشة بسرعة، دون حل المسألة كاملة؟",
+    "مقارنة نماذج تنبؤ وطرق اختيار عينات التدريب على مسائل جدولة الورش",
+    "كحد أقصى لتفوق النماذج غير الخطية، مثل الغابات العشوائية، على الخطية في خفض الخطأ",
+    "النتائج على مسائل مولّدة حاسوبيًا، لا على بيانات مصنع"
+   ],
+   "de": [
+    "Wie schätzt man die beste Durchlaufzeit einer Werkstattplanung schnell, ohne sie ganz zu lösen?",
+    "Vergleich von Vorhersagemodellen und Stichprobenwahl an Werkstattproblemen",
+    "höchstens: Vorsprung nichtlinearer Modelle wie Random Forest vor linearen beim Fehler",
+    "Beruht auf erzeugten Aufgaben, nicht auf Daten aus einem Werk"
+   ],
+   "en": [
+    "How to estimate the best job shop schedule time quickly, without solving the full problem?",
+    "Comparing prediction models and ways of choosing training samples on job shop problems",
+    "at most: the lead of non-linear models such as random forests over linear ones in error",
+    "Based on generated problems, not on data from a factory"
+   ],
+   "hi": [
+    "पूरी समस्या हल किए बिना जॉब शॉप का सर्वोत्तम समय जल्दी कैसे आँकें?",
+    "जॉब शॉप समस्याओं पर पूर्वानुमान मॉडलों और प्रशिक्षण नमूने चुनने के तरीकों की तुलना",
+    "अधिकतम: त्रुटि घटाने में रैंडम फ़ॉरेस्ट जैसे अरैखिक मॉडलों की रैखिक मॉडलों पर बढ़त",
+    "कंप्यूटर से बनी समस्याओं पर आधारित, कारखाने के डेटा पर नहीं"
+   ],
+   "id": [
+    "Bagaimana memperkirakan waktu jadwal job shop terbaik dengan cepat tanpa menyelesaikan seluruh masalah?",
+    "Membandingkan model prediksi dan cara memilih sampel latih pada masalah job shop",
+    "paling tinggi: keunggulan model non-linear seperti random forest atas model linear dalam galat",
+    "Berdasarkan masalah buatan komputer, bukan data pabrik"
+   ],
+   "ru": [
+    "Как быстро оценить лучшее время расписания цеха, не решая задачу целиком?",
+    "Сравнение моделей прогноза и способов отбора обучающих примеров на задачах цеха",
+    "максимум: выигрыш нелинейных моделей, например случайного леса, над линейными по ошибке",
+    "Основано на сгенерированных задачах, а не на данных завода"
+   ]
+  }
+ },
+ "https://openalex.org/W7255379628": {
+  "by": "Claude",
+  "figure": "35%",
+  "flow": {
+   "ar": [
+    "أين تضيع الطاقة في المناجم، وما التحسين المناسب لكل موقع؟",
+    "تقييم من ثماني مراحل مبني على ISO 50001 في خمسة مناجم أوروبية",
+    "العائد المتوقع للطاقة الشمسية في أحد موقعين مجديين، مقابل 11% في الآخر",
+    "خمسة مواقع فقط، وأولويات التحسين تختلف من موقع لآخر"
+   ],
+   "de": [
+    "Wo verlieren Bergwerke Energie, und welche Verbesserung passt zu welchem Standort?",
+    "Eine achtstufige Bewertung nach ISO 50001 an fünf europäischen Bergbaustandorten",
+    "erwartete Rendite von Solarstrom an einem von zwei lohnenden Standorten, gegenüber 11 % am anderen",
+    "Nur fünf Standorte, und die Prioritäten unterscheiden sich je Standort"
+   ],
+   "en": [
+    "Where do mines lose energy, and which improvement suits each site?",
+    "An eight-stage assessment based on ISO 50001 at five European mines",
+    "expected return on solar power at one of two viable sites, against 11% at the other",
+    "Only five sites, and the priorities differ from one site to the next"
+   ],
+   "hi": [
+    "खदानें ऊर्जा कहाँ खोती हैं और हर स्थल के लिए कौन-सा सुधार ठीक है?",
+    "पाँच यूरोपीय खदानों में ISO 50001 पर आधारित आठ चरणों का आकलन",
+    "दो लाभकारी स्थलों में से एक पर सौर ऊर्जा का अनुमानित प्रतिफल; दूसरे पर 11%",
+    "केवल पाँच स्थल, और हर स्थल की प्राथमिकताएँ अलग हैं"
+   ],
+   "id": [
+    "Di mana tambang kehilangan energi, dan perbaikan apa yang cocok untuk tiap lokasi?",
+    "Penilaian delapan tahap berbasis ISO 50001 di lima tambang Eropa",
+    "perkiraan imbal hasil tenaga surya di satu dari dua lokasi layak, dibanding 11% di lokasi lain",
+    "Hanya lima lokasi, dan prioritasnya berbeda di setiap lokasi"
+   ],
+   "ru": [
+    "Где шахты и карьеры теряют энергию и какое улучшение подходит каждому объекту?",
+    "Оценка из восьми этапов на основе ISO 50001 на пяти европейских объектах",
+    "ожидаемая доходность солнечной энергии на одном из двух выгодных объектов против 11% на другом",
+    "Только пять объектов, и приоритеты у каждого свои"
+   ]
+  }
  }
 }
